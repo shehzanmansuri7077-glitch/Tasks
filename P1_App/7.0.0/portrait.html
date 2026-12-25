@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Portrait lab · P1 Studio v7.0.0</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#1f2036;--sub:#66687d;--line:#e2e3eb;--accent:#5543ce;--pale:#f0eefe;--green:#12604d}
+body{margin:0;background:#f6f7fa;color:var(--ink);font:15px/1.5 'Segoe UI',-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+h1,h2,h3,p{margin:0}button,select,input{font:inherit;accent-color:var(--accent);color:inherit}
+button,select{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:white;border-radius:10px;padding:10px 15px;font-weight:600;font-size:14px;transition:background .14s ease}
+button:hover,select:hover{background:#f4f3fc}button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a49df9;outline-offset:3px}
+[hidden]{display:none!important}
+main,.nav{width:min(1210px,92%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}.nav,.row,.brand,.tabs,.actions,.pill,.metrics,.badge,.seg,.foot,.line,.guide{display:flex;align-items:center;gap:10px}
+.nav{min-height:70px;justify-content:space-between}.brand{font-size:18px;font-weight:700;letter-spacing:-.55px;white-space:nowrap}.logo{width:35px;height:35px;background:var(--accent);border-radius:11px;color:white;padding:6px;flex-shrink:0}.minor{font-size:12px;color:var(--sub);font-weight:600;letter-spacing:.04em}
+.ic{width:19px;height:19px;vertical-align:middle;display:inline-block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.pill,.badge{font-size:12px;font-weight:650;border-radius:99px;padding:6px 11px;background:var(--pale);color:var(--accent);gap:7px;width:fit-content;white-space:nowrap}
+.pill:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}.ok{color:var(--green);background:#dcf5ed}.warn{background:#fff1db;color:#8c5017}
+.title{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:30px 0 23px}
+h1{font-size:clamp(29px,3.1vw,38px);line-height:1.2;letter-spacing:-1.5px;font-weight:700}
+.title p{margin-top:6px;color:var(--sub)}.quiet{background:transparent;border-color:transparent;color:var(--sub);padding:8px 10px}
+.grid{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(335px,1fr);gap:22px;align-items:start}.card{background:white;border-radius:20px;border:1px solid var(--line);box-shadow:0 3px 8px #1e1d4505,0 12px 32px #1e1d4504;min-width:0}.viewer{padding:17px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#f4f4f9;gap:3px;border-radius:13px;padding:4px;margin:0 0 15px}
+.tabs button{border:1px solid transparent;color:var(--sub);background:transparent;padding:10px 3px;white-space:nowrap}
+.tabs button[aria-pressed=true]{box-shadow:0 1px 5px #34344714;border-color:#e3e2ec;background:white;color:var(--accent)}
+.stage{position:relative;background:#efedf9;border-radius:14px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center;isolation:isolate}
+.stage.active{background:#19192a}.stage canvas,.stage>img,.stage>video{display:block;object-fit:contain;width:100%;height:100%;position:absolute;inset:0}
+#overlay{pointer-events:none}#overlay.drag{touch-action:none;cursor:crosshair;pointer-events:auto}
+.stamp{position:absolute;top:14px;left:14px;background:#242038db;color:white;border-radius:7px;padding:5px 10px;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;pointer-events:none}.stamp i{width:7px;height:7px;background:#b9acf6;border-radius:50%}
+#guideToggle{position:absolute;right:14px;top:14px;background:#242038ce;border:none;color:white;padding:7px 9px;border-radius:8px;font-size:12px}
+.empty{text-align:center;width:92%;max-width:360px;margin:auto;padding:15px;z-index:1}
+.empty .big{display:grid;place-items:center;width:72px;height:72px;background:white;color:var(--accent);border:1px solid #dfdcf4;border-radius:22px;margin:0 auto 18px;box-shadow:0 5px 10px #514caa12}.big .ic{width:34px;height:34px}
+h2{font-size:21px;line-height:1.3;letter-spacing:-.6px}h3{font-size:16px}.empty p{margin:8px 0 20px;color:#626079;font-size:14px}.primary{background:var(--accent);border-color:var(--accent);color:white;padding:12px 21px}.primary:hover{background:#4432ba}
+.actions{justify-content:space-between;flex-wrap:wrap;gap:9px;margin-top:15px}.seg{gap:5px;flex-wrap:wrap}.seg button{padding:8px 13px;border-radius:9px;font-size:13px}.seg button[aria-pressed=true]{border-color:#d7d2ff;color:var(--accent);background:var(--pale)}.caption{color:var(--sub);font-size:13px}
+.guide{margin-top:12px;flex-wrap:wrap;font-size:13px}.guide input{width:125px}.hint{font-size:13px;color:var(--sub);margin-top:9px}.hint:empty{display:none}
+#right{padding:23px}.row{justify-content:space-between}.metrics{gap:14px;margin:21px 0}.metric{min-width:0;flex:1}.metric+.metric{border-left:1px solid var(--line);padding-left:18px}.metric span,.eyebrow{display:block;font-size:13px;color:var(--sub);font-weight:500}.metric strong{font-size:clamp(23px,2.35vw,31px);letter-spacing:-1px;display:block;line-height:1.3;margin:4px 0 0;font-variant-numeric:tabular-nums}.metric small{font-size:14px;letter-spacing:0;color:var(--sub);font-weight:500}
+.out{background:#edeafb;color:#34247f;border:1px solid #e2defa;padding:18px 19px;border-radius:15px;position:relative;overflow:hidden}.out .eyebrow{color:#5a48b9;text-transform:uppercase;letter-spacing:.105em;font-size:11px;font-weight:750}.out h2{font-size:32px;letter-spacing:-1px;line-height:1.2;margin:6px 0}.out p{font-size:14px;color:#554a86}.out .sign{float:right;color:#5a48b9;width:32px;height:32px}
+.line{justify-content:space-between;padding:13px 0;border-bottom:1px solid #edeef3;font-size:14px}.line span{color:var(--sub)}.line b{font-weight:650;text-align:right}
+#why{margin:11px 0 0}.controls{margin:20px 0 0}.controls label{font-size:14px;font-weight:600}.num{height:34px;width:74px;border:1px solid #dcd9ec;border-radius:8px;padding:5px 7px;text-align:center;background:#faf9fe}#ageRange{width:100%;margin:10px 0 0;cursor:pointer}.rail{display:flex;justify-content:space-between;font-size:11px;color:var(--sub)}.rail b{color:var(--accent)}
+#labelChoice{padding:7px 12px;min-width:102px}.legend{margin-top:19px;padding:13px 15px;border-radius:12px;background:#f6f6fa;font-size:13px;color:#606176}.legend b{color:#33344a}.foot{padding:18px 2px 28px;font-size:13px;color:var(--sub);align-items:flex-start}.foot .ic{height:17px}
+#banner{display:block;margin:0 0 15px;padding:12px 14px;font-size:14px;border-radius:10px}
+dialog{border:1px solid var(--line);color:var(--ink);border-radius:18px;padding:24px;width:min(475px,92vw)}dialog::backdrop{background:#14132a66}dialog p{margin-top:13px;font-size:14px;color:var(--sub)}dialog b{color:var(--ink)}#close{margin-left:auto}code{font-size:13px;word-break:break-word}
+@media(max-width:860px){main,.nav{width:min(94%,650px)}.grid{grid-template-columns:1fr;gap:16px}.title{margin:22px 0 18px}.title p{font-size:14px}.viewer{padding:13px}#right{padding:19px}.metric strong{font-size:28px}}
+@media(max-width:510px){.brand{font-size:16px;gap:7px}.nav{min-height:58px}.logo{width:30px;height:30px}.tabs{gap:0}.tabs button{flex-direction:column;font-size:12px;gap:3px;padding:7px 0}.viewer{padding:10px}.empty{padding:6px}.empty .big{display:none}.empty p{font-size:13px;margin:8px 0 11px}.empty h2{font-size:18px}.seg button{padding:7px 10px}.title .quiet{padding:6px}.title .quiet span{display:none}.caption{font-size:12px}.actions{gap:7px}.pill{font-size:11px}.title p{max-width:310px}.out h2{font-size:28px}.metric+.metric{padding-left:11px}.metric strong{font-size:25px}#guideToggle{font-size:0;gap:0}.primary{padding:10px 14px}.foot{font-size:12px}}
+.version{display:inline-block;background:#e9e5ff;vertical-align:middle;font-weight:650;letter-spacing:0;padding:6px 10px;border-radius:8px;font-size:14px;color:#4732ae}
+.stats{font-size:12px;color:#565675;font-variant-numeric:tabular-nums;margin-top:14px}
+.stats:empty{display:none}
+#engine{font-size:12px;letter-spacing:0;text-align:right;max-width:190px}
+#right .minor{letter-spacing:0;font-variant-numeric:tabular-nums}
+#right .row{flex-wrap:wrap}
+@media(max-width:560px){.title{flex-wrap:wrap}.title p{font-size:13px}#engine{text-align:left}}
+.switch{color:#5440bc;font-size:14px;font-weight:650;text-decoration:none}.switch:hover{text-decoration:underline}@media(max-width:680px){.nav,.nav>.row{flex-wrap:wrap;padding:6px 0;gap:8px}}
+html{font-size:16px}.switch{font-weight:650;font-size:13px;white-space:nowrap}.legend,.hint,.caption,.minor,.line,.badge,.pill{font-size:14px}select{appearance:none;padding-right:32px;background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 18px center/6px 6px no-repeat,linear-gradient(135deg,currentColor 50%,transparent 50%) right 12px center/6px 6px no-repeat,#fff}
+@media(max-width:640px){.nav,.nav .row{flex-wrap:wrap;gap:8px}.nav{padding:10px 0}.switch{font-size:14px}.tabs button{padding-inline:4px}.nav .brand{font-size:16px}}
+#manualNote{margin:0 0 18px;padding:14px 18px;background:#eeebff;color:#39306b;border:1px solid #ded9fc;border-radius:14px;font-size:14px;line-height:1.5}#manualNote b{margin-right:10px}#manualNote details{margin-top:6px}#manualNote summary{cursor:pointer;color:#5141b7;font-weight:600}#manualNote p{margin:6px 0}
+.guide input[type=checkbox]{width:auto}#overlay.drag{touch-action:none}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="pic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m3 17 5-4 4 4 5-6 4 5"/></symbol>
+<symbol id="cam" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10 22 6v12l-6-4z"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8v8l6-4z"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="m10 3 2.3 7L19 12.4l-6.7 2.2-2.3 7-2.3-7L1 12.4 7.7 10zM19 2v6m-3-3h6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><path d="M5 4 12 2l8 3v6q0 7-8 11Q4 18 4 11V4zM8.5 12l2.5 2.5 5-5"/></symbol>
+<symbol id="frame" viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M3 15v5h5M16 20h5v-5"/><circle cx="12" cy="10" r="3"/><path d="M7 17q5-5 10 0"/></symbol>
+<symbol id="helpIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3M12 17h.1"/></symbol>
+</defs></svg>
+<header><div class="nav"><div class="brand"><svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 8V4Q2 2 4 2h4m8 0h4q2 0 2 2v4M2 16v4q0 2 2 2h4m8 0h4q2 0 2-2v-4"/><circle cx="12" cy="10" r="3"/><path d="M7 17q5-5 10 0"/></svg> P1 <span class="minor">v7.0.0</span></div>
+<nav class="row" style="gap:10px;flex-wrap:nowrap"><span class="switch" style="border-bottom:2px solid var(--accent);padding:4px 2px">Task 1 · Hair &amp; Gender</span><a href="./index.html" id="back" class="switch" style="color:var(--sub)">Task 2 · Senior Visits</a><a href="./voice.html" class="switch" style="color:var(--sub)">Task 3 · Voice</a><a href="./sign.html" class="switch" style="color:var(--sub)">Task 4 · Sign Language</a><a href="./traffic.html" class="switch" style="color:var(--sub)">Task 5 · Car Colour</a><a href="./nationality.html" class="switch" style="color:var(--sub)">Task 6 · Nationality</a></nav>
+<div class="row" style="gap:6px"><span class="pill" id="status">Starting model…</span><button class="quiet" id="help" aria-label="How to use the app"><svg class="ic"><use href="#helpIcon"/></svg> Help</button></div></div></header>
+<main>
+<div class="title"><div><h1>Portrait lab </h1><p id="intro">Keep the full head and shoulders visible in the frame.</p></div><div id="engine" class="minor">TASK 1</div></div>
+<div id="manualNote" role="status" hidden><b>Manual face box</b> <span id="explain"></span>
+<details><summary>Enable automatic visit counts</summary><p id="reasonCode"></p><p>This version uses your existing P1 face detector. Check your P1 environment and relaunch P1_Video_641.cmd.</p></details></div>
+<div id="banner" role="alert" class="warn" hidden></div>
+<section id="loading" class="card" style="padding:30px;margin-bottom:18px" role="status">
+<h2 id="loadingTitle">Connecting to your saved model…</h2><p id="loadingNote" style="margin:10px 0 18px">Keep the P1 command window open. The first start can take a moment.</p><button id="retry" hidden>Check again</button></section>
+<div class="grid" id="studio" hidden><section class="card viewer" aria-label="Portrait source">
+<div class="tabs" id="modes">
+
+<button data-mode="photo" aria-pressed="false"><svg class="ic"><use href="#pic"/></svg>Photo</button>
+<button data-mode="camera" aria-pressed="false"><svg class="ic"><use href="#cam"/></svg>Camera</button>
+<button data-mode="video" aria-pressed="false"><svg class="ic"><use href="#film"/></svg>Video</button></div>
+<div class="stage" id="stage">
+
+<video id="video" muted playsinline hidden></video>
+<canvas id="screen" hidden></canvas>
+<canvas id="overlay" hidden></canvas>
+<div id="empty" class="empty" hidden><div class="big"><svg class="ic"><use id="sourceIcon" href="#pic"/></svg></div><h2 id="pickTitle">Choose a photo</h2><p id="pickNote"></p><button id="pick" class="primary">Choose photo</button></div>
+<div class="stamp" id="stamp"><i></i><span id="sourceName">Photo</span></div>
+<button id="guideToggle" aria-pressed="true" title="Toggle face box"><svg class="ic"><use href="#frame"/></svg><span>Face box</span></button>
+</div>
+<input id="file" type="file" hidden>
+
+<div id="liveActions" class="actions" hidden><div class="row"><button id="replace">Change photo</button><button id="freeze" hidden>Pause</button><button id="rescan" hidden>Recheck</button></div><button id="stop">Clear</button></div>
+<div id="framing" hidden><div class="guide"><label><input type="checkbox" id="manual"> Manual face box</label><input type="range" aria-label="Face box size" id="size" min="12" max="90" value="52" hidden><b id="zoomText" hidden>52%</b></div><button id="centerBox" hidden>Center face box</button><p id="guideText" class="hint" hidden>Drag the box over one face, forehead to chin. Adjust its size with the slider.</p></div>
+<p id="message" class="hint" role="status"></p>
+</section>
+<section class="card" id="right">
+<div class="row"><h2>Result</h2><div class="row"><span class="minor" id="timing" title="Elapsed time"></span><span id="kind" class="badge">Epoch 5</span></div></div>
+<div class="metrics">
+<div class="metric"><span id="ageTitle">Estimated age</span><strong><span id="age" style="display:inline;color:inherit;font:inherit">—</span> <small>yrs</small></strong></div>
+<div class="metric"><span>Visible hair</span><strong id="hair">—</strong></div></div>
+<div class="out" aria-live="polite"><span class="eyebrow">Course result</span><h2 id="answer">Ready</h2><p id="reason">Choose a single portrait to start.</p></div>
+<div class="actions" id="recover" hidden>
+<span id="chooseBox" hidden><button class="primary" id="useBox">Use face box</button></span>
+<button id="again">Retry</button></div>
+<div class="line"><span id="originalText">Model label</span><b id="base">—</b></div>
+<div class="line"><span>Decision uses</span><b id="route">—</b></div>
+<p id="why" class="caption"></p>
+<div id="confirm" hidden class="controls">
+<div class="row"><label for="hairChoice">Hair length</label><select id="hairChoice">
+<option value="">Auto</option><option value="Short">Short · manual</option><option value="Long">Long · manual</option><option value="Unclear">Unclear · manual</option></select></div>
+<p class="hint">Use a manual choice only if you can verify the hair length. The original model label stays visible.</p></div>
+<p class="stats" id="runtime"></p><div class="legend" id="details">Local predictions from your saved model.</div>
+</section></div>
+<div class="foot"><svg class="ic"><use href="#lock"/></svg><span>Local processing only. Use photos and video with permission. Course labels are exercise outputs and cannot establish anyone’s gender identity.</span></div>
+</main>
+<dialog id="about"><div class="row"><h2>How to use P1</h2><button id="close">Close</button></div>
+
+<p><b>For real estimates</b>, use your P1 launcher in <code>C:\P1</code>. Open <code>P1_Video_641.cmd</code> there. Keep the terminal open. The app reads your own trusted epoch 5 checkpoint on this PC. The time beside each photo result includes reading the file and processing it after model startup. For a clear still photo, you can correct a hair result manually. In camera mode, use Freeze to review one frame.</p>
+<p><b>Photo, Camera and Video</b> work best with one person facing forward in even light, a plain background and the hair ends visible. Use the manual box if framing fails. Video and camera use several frames to lock one estimate per visit. Use Recheck when changing people, especially with a manual face box. Brief turns can keep the same reading for up to five seconds. The camera starts only on request. Stop releases it.</p>
+<p><b>Rule</b> uses the full age estimate. From 20 through 30, visible long hair selects Female and short hair selects Male for the exercise. Unclear hair leaves this decision open. Other ages use the original model label.</p>
+<p><b>v6.4.1</b> runs one prediction at a time. Changing a crop or a photo keeps only the newest pending request. A slow prediction can restart once. The timer includes local processing and browser work.</p>
+<p><b>Model check</b> compares both unrounded outputs against your saved model on three synthetic patterns. These checks test numerical agreement only. If the CPU comparison fails, the app uses the original Keras model.</p>
+<p><b>Limits</b> include errors in age estimation and face framing. An experimental colour check follows the visible hair beside the face. It can mistake shadows, head coverings or clothing for hair and miss tied or low-contrast hair. Results need human review.</p>
+</dialog>
+<script>
+'use strict';
+const SESSION='__P1_SESSION__', connected=SESSION.length>28 && location.hostname==='127.0.0.1';
+// Begin shared tracking
+// The only age decision. Preserve the checkpoint's original label separately.
+function route(age, label, hair) {
+  if(!Number.isFinite(age)||age<0||![0,1].includes(label))return {label:null,branch:'missing'};
+  if(age<20||age>30)return {label,branch:'base'};
+  return {label:hair==='Long'?1:hair==='Short'?0:null,branch:'hair'};
+}
+// Sample relative to a frontal face box. Follow colour connected to the top of
+// the head down each side. Insufficient framing or contrast yields no decision.
+function hairCheck(pixels,w,h,box) {
+  const [x,y,s]=box, unsure=why=>({hair:'Unclear',why});
+  if(s<50||x<.32*s||x+1.32*s>w||y<.28*s||y+1.34*s>h)
+    return unsure('Include the crown, both sides and shoulders.');
+  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+  const at=(u,v)=>{
+    const i=4*(Math.min(h-1,Math.max(0,Math.round(y+v*s)))*w+Math.min(w-1,Math.max(0,Math.round(x+u*s))));
+    return [pixels[i],pixels[i+1],pixels[i+2]];
+  };
+  const mid=arr=>[0,1,2].map(k=>arr.map(a=>a[k]).sort((a,b)=>a-b)[Math.floor(arr.length/2)]);
+  const patch=(u,v)=>mid([at(u,v),at(u-.02,v),at(u+.02,v),at(u,v-.02),at(u,v+.02)]);
+  const skin=mid([patch(.22,.55),patch(.76,.55),patch(.5,.47)]);
+  // Exclude background and forehead when the detector shifts the crown up or down.
+  const surround=mid([-.30,1.30].flatMap(u=>[-.2,0,.18,.38].map(v=>patch(u,v))));
+  const bands=[-.23,-.17,-.11,-.05,.01,.07].map(v=>{
+    const strip=[.26,.38,.5,.62,.74].map(u=>patch(u,v));
+    const tone=mid(strip);
+    return {tone,coverage:strip.filter(c=>dist(c,tone)<46).length,
+      separation:Math.min(dist(tone,skin),dist(tone,surround))}
+  });
+  const candidates=bands.filter(b=>b.coverage>=3&&b.separation>=36);
+  if(candidates.length<2)return unsure('The crown is hard to separate from its surroundings.');
+  const crown=mid(candidates.map(b=>b.tone));
+  if(dist(crown,skin)<38)return unsure('Too little contrast at the crown.');
+  const tol=Math.min(66,Math.max(30,dist(crown,skin)*.50));
+  function trace(dir) {
+    const dot=(u,v)=>patch(dir===1?u:1-u,v);
+    let run=0,last=-1,base=0,bg=0,gap=0,late=0,prior=null;
+    for(let j=0;j<=38;j++) {
+      const v=-.2+.04*j;
+      if(dist(dot(-.32,v),crown)<tol)bg++;
+      let start=-1,span=0,center=0;
+      for(let k=0;k<=20;k++){
+        const u=-.28+k*.025;
+        const hit=k<20&&u<=(v<.22?.22:.10)&&dist(dot(u,v),crown)<tol;
+        if(hit&&start<0)start=k;
+        if(!hit&&start>=0){
+          let c=(start+k-1)/2;
+          if(k-start>span&&(prior===null||Math.abs(c-prior)<=7)){span=k-start;center=c}
+          start=-1;
+        }
+      }
+      if(span>=3){
+        if(j<13)base++;
+        if(j>=27)late++;
+        if(gap<=2||last<0){run++;last=j;prior=center;gap=0}
+      } else if(last>=0)gap++;
+    }
+    if(bg>=17||base<5)return 'unknown';
+    if(last>=35&&run>=31)return 'long';
+    if(last>=7&&last<=26&&late<4&&gap>=4)return 'short';
+    return 'unknown';
+  }
+  const sides=[trace(1),trace(-1)];
+  if(sides.includes('long'))return {hair:'Long',why:'A continuous band reaches below the chin.'};
+  if(sides.every(x=>x==='short'))return {hair:'Short',why:'Both visible sides end above the chin.'};
+  return unsure('Try a plain background and even light.');
+}
+
+// Keep the actual model crop fixed. Only vary the hair sampling regions.
+// Weak or divided evidence leaves the hair outcome open for review.
+// Conservative second check for a visible gap between crown and shoulders.
+// Only a uniform, contrasting surround and two clear side gaps can qualify.
+function exposedSides(px,w,h,box){
+  const [x,y,s]=box;
+  const point=(u,v)=>{
+    const i=4*(Math.round(y+v*s)*w+Math.round(x+u*s));
+    return [px[i],px[i+1],px[i+2]];
+  };
+  const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+  const levels=[.24,.35,.45,.54,.63,.72,.81,.90];
+  const bg=levels.flatMap(v=>[point(-.265,v),point(1.265,v)]);
+  const med=[0,1,2].map(k=>bg.map(c=>c[k]).sort((a,b)=>a-b)[8]);
+  if(bg.filter(c=>distance(c,med)<34).length<14)return false;
+  const count=(p)=>p.filter(Boolean).length;
+  let top=false;
+  for(let v=-.23;v<=.17;v+=.04){
+    const cap=[.28,.38,.48,.58,.68].map(u=>point(u,v));
+    if(count(cap.map(c=>distance(c,med)>110))>=4 && count(cap.map(c=>distance(c,point(.5,.52))>58))>=4){top=true;break}
+  }
+  if(!top)return false;
+  // Require a visible interior on both sides to reject loose background-only framing.
+  for(const side of [0,1]){
+    const at=(u,v)=>point(side?1-u:u,v);
+    let gap=0,best=0,interior=0;
+    for(let i=0;i<12;i++){
+      const v=.5+i*.035;
+      if(distance(at(.26,v),med)>42)interior++;
+      const clear=[-.22,-.17,-.12,-.07,-.02,.03].map(u=>distance(at(u,v),med)<38);
+      gap=count(clear)>=5?gap+1:0;best=Math.max(best,gap);
+    }
+    if(best<7||interior<6)return false;
+  }
+  return true;
+}
+
+function inspectHair(pixels,w,h,box) {
+  const [x,y,s]=box;
+  const original=hairCheck(pixels,w,h,box);
+  if(s<50 || x<.32*s || x+1.32*s>w-1 || y<.28*s || y+1.34*s>h-1)
+    return {hair:'Unclear',why:'Hair outside the sampling area. Use a wider photo or confirm the hair length below.'};
+  const tests=[original];
+  for(const f of [.92,1.08,1.16,.84]){
+    const side=Math.round(f*s);
+    const test=hairCheck(pixels,w,h,[Math.round(x+(s-side)/2),Math.round(y+(s-side)/2),side]);
+    tests.push(test);
+  }
+  const known=tests.filter(t=>t.hair!=='Unclear');
+  if(known.length>=2 && known.every(t=>t.hair===known[0].hair))return known[0];
+  // An extreme crop can cut off the ends. Require the original and three other views.
+  if(original.hair!=='Unclear'&&known.filter(t=>t.hair===original.hair).length>=4)return original;
+  if(known.some(t=>t.hair==='Long')&&known.some(t=>t.hair==='Short'))
+    return {hair:'Unclear',why:'The visible hair changes with the crop. Check the ends.'};
+  if(!known.some(t=>t.hair==='Long')&&exposedSides(pixels,w,h,box))
+    return {hair:'Short',why:'Visible gaps on both sides against a contrasting background. Verify if hair is tied back.'};
+  return {hair:'Unclear',why:'The hair samples are inconclusive. Use the manual choice if you can see the ends.'};
+}
+
+
+// Temporary visit tracking. No face templates, cross-session IDs or stored images.
+const HOLD_MS=5000, TARGET=5;
+function median(xs){
+  const a=xs.slice().sort((a,b)=>a-b);
+  return a[Math.floor(a.length/2)]
+}
+// Use coarse clothing colours below the face only as a local motion cue.
+function frameCues(px,w,h,[x,y,s]){
+  const at=(u,v)=>4*((y+Math.round(v*s))*w+x+Math.round(u*s));
+  const zones=[];
+  for(const cx of [.12,.5,.88]){
+    const group=[[],[],[]];
+    for(const u of [-.1,0,.1])for(const v of [1.38,1.49,1.6,1.72]){
+      if(y+Math.round(v*s)>=h)continue;
+      const k=at(cx+u,v);
+      for(let c=0;c<3;c++)group[c].push(px[k+c])
+    }
+    if(group[0].length>=6)zones.push(...group.map(median))
+  }
+  let light=0,contrast=0;
+  const lum=i=>(px[i]+px[i+1]*2+px[i+2])/4;
+  const delta=Math.max(1,Math.round(s/50));
+  for(let i=0;i<10;i++)for(let j=0;j<10;j++){
+    const k=at(.15+i*.07,.15+j*.07),l=lum(k);
+    light+=l;
+    contrast+=Math.abs(l-lum(k+4*delta))+Math.abs(l-lum(k+4*w*delta))
+  }
+  return {shirt:zones.length===9?zones:null,quality:light>1200&&light<24400?
+    Math.min(1,s/75)*Math.min(1,contrast/1600):0}
+}
+function colourGap(a,b){
+  if(!a||!b)return null;
+  const changes=[];
+  for(let i=0;i<9;i+=3)changes.push(Math.hypot(a[i]-b[i],a[i+1]-b[i+1],a[i+2]-b[i+2]));
+  return median(changes)
+}
+// Follow a small grid below the head while a frontal detection is missing.
+// It expires with the track. Motion hints cannot create a visit or a new reading.
+function shoulderGrid(frame,box){
+  const {data,w,h}=frame,[x,y,s]=box;
+  if(y+1.74*s>=h||x<0||x+s>=w)return null;
+  const grid=[];
+  for(let j=0;j<6;j++)for(let i=0;i<9;i++){
+    const k=4*(Math.round(y+s*(1.14+j*.11))*w+Math.round(x+s*(.06+i*.11)));
+    for(let c=0;c<3;c++)grid.push(data[k+c])
+  }
+  return grid
+}
+function shoulderAnchor(frame,box){
+  const grid=shoulderGrid(frame,box);
+  if(!grid)return null;
+  let texture=0;
+  for(let i=3;i<grid.length;i++)if(i%27>=3)texture+=Math.abs(grid[i]-grid[i-3]);
+  return texture>=820?{grid,box}:null
+}
+function carry(tr,frame,people){
+  if(!tr.anchor||tr.confirmedAt===null)return null;
+  const {grid,box:[x,y,s]}=tr.anchor,step=Math.max(2,Math.round(s*.08));
+  let best=Infinity,result=null;
+  for(let i=-6;i<=6;i++)for(let j=-3;j<=3;j++){
+    const box=[x+i*step,y+j*step,s];
+    if(box[1]<0)continue;
+    const patch=shoulderGrid(frame,box);
+    if(!patch)continue;
+    let error=0;
+    for(let k=0;k<grid.length;k++)error+=Math.min(70,Math.abs(grid[k]-patch[k]));
+    const score=error/grid.length+.68*Math.hypot(i,j);
+    if(score<best){result=box;best=score}
+  }
+  if(!result||best>17)return null;
+  if(people.some(p=>Math.hypot(p.box[0]-result[0],p.box[1]-result[1])<.78*s))return null;
+  tr.anchor.box=result;
+  return result
+}
+function motionCost(tr,p,t,step){
+  const [x,y,s]=tr.box,[u,v,w]=p.box,dt=t-tr.last;
+  const dx=u-x+(w-s)/2,dy=v-y+(w-s)/2,unit=Math.max(w,s);
+  const gap=tr.step<step-1||dt>800;
+  const change=Math.abs(Math.log(w/s)),colour=colourGap(tr.shirt,p.shirt);
+  const look=Math.min(dt,650);
+  const dist=Math.hypot(dx,dy)/unit;
+  const predict=Math.hypot(dx-tr.dx*look,dy-tr.dy*look)/unit;
+  const carried=tr.carried?Math.hypot(u-tr.carried[0]+(w-s)/2,v-tr.carried[1]+(w-s)/2)/unit:Infinity;
+  const d=gap ? Math.min(dist,predict+.12,carried) : .8*predict+.2*dist;
+  const similar=colour!==null&&colour<48;
+  if(change>(gap ? .54 : .65))return Infinity;
+  if(gap&&colour!==null&&colour>114&&carried>.42)return Infinity;
+  if(d>(gap?(similar?2.35:1.18):1.04+Math.min(dt,500)*.00088))return Infinity;
+  // Favour continuous tracks over dormant ones. Use clothing to break crossing ties.
+  return .82*d+.55*change+(colour===null ? .15 : Math.min(1.45,colour/100))+
+    (gap ? .34+dt*.00005:0)
+}
+// One-to-one association, with an explicit cost for starting a new track.
+function match(tracks,people,t,step){
+  let table=new Map([[0,{cost:0,pairs:[]}]]);
+  for(const tr of tracks){
+    const edges=people.map(p=>motionCost(tr,p,t,step));
+    const next=new Map(table);
+    for(const [mask,state] of table){
+      for(let j=0;j<edges.length;j++){
+        const bit=1<<j;
+        if((mask&bit)||!Number.isFinite(edges[j]))continue;
+        const k=mask|bit,cost=state.cost+edges[j]-2.75;
+        if(!next.has(k)||cost<next.get(k).cost)next.set(k,{cost,pairs:[...state.pairs,[j,tr]]})
+      }
+    }
+    table=next
+  }
+  let best=table.get(0);
+  for(const v of table.values())if(v.cost<best.cost)best=v;
+  return new Map(best.pairs)
+}
+function follow(tr,p,t,step){
+  const dt=Math.max(70,t-tr.last),fresh=step===tr.step+1&&dt<800;
+  const vel=i=>(p.box[i]-tr.box[i]+(p.box[2]-tr.box[2])/2)/dt;
+  const distance=Math.hypot(vel(0),vel(1))*dt/tr.box[2];
+  const gain=!fresh||distance>.32 ? 1 : distance>.09 ? .79 : .38;
+  tr.draw=p.box.map((z,i)=>tr.draw[i]+gain*(z-tr.draw[i]));
+  tr.dx=fresh ? .34*tr.dx+.66*vel(0):0;
+  tr.dy=fresh ? .34*tr.dy+.66*vel(1):0;
+  if(p.shirt){
+    tr.shirt=tr.shirt?p.shirt.map((z,i)=>.72*tr.shirt[i]+.28*z):p.shirt
+  }
+  tr.hits=step===tr.step+1?tr.hits+1:1;
+  tr.box=p.box;tr.last=t;tr.step=step;
+  if(tr.hits>=2&&tr.confirmedAt===null)tr.confirmedAt=t
+}
+function newTrack(p,t,step,id){
+  return {id,box:p.box,draw:p.box,dx:0,dy:0,last:t,first:t,step,hits:1,confirmedAt:null,
+    shirt:p.shirt||null,readings:[],fixed:null,hair:null,votes:[],logged:false}
+}
+// Select a real frame. Neither its original label nor its raw age is modified.
+function settle(tr,force=false){
+  if(tr.fixed||tr.confirmedAt===null)return;
+  const a=tr.readings;
+  if(!force&&a.filter(r=>r.q>=.32).length<TARGET&&a.length<8&&tr.last-tr.first<1750)return;
+  const good=a.slice().sort((x,y)=>y.q-x.q).slice(0,TARGET);
+  if(good.length%2===0)good.pop();
+  good.sort((x,y)=>x.age-y.age);
+  const mid=good[Math.floor(good.length/2)], raw=a.map(r=>r.age);
+  const review=good.filter(r=>r.q>=.32).length<3||
+    (raw.some(age=>age>60)&&raw.some(age=>age<=60))||
+    (raw.some(age=>age>=20&&age<=30)&&raw.some(age=>age<20||age>30))||
+    Math.max(...raw)-Math.min(...raw)>12;
+  tr.fixed={age:mid.age,label:mid.label,review};
+  tr.readings=[]
+}
+function observeHair(tr,hair){
+  if(tr.hair)return;
+  tr.votes.push(hair==='Short'||hair==='Long'?hair:null);
+  if(tr.votes.length>7)tr.votes.shift();
+  const n=tr.votes.filter(Boolean),long=n.filter(x=>x==='Long').length;
+  if(n.length>=3&&Math.max(long,n.length-long)>=n.length*.75)tr.hair=long>n.length/2?'Long':'Short'
+}
+function collect(tr,p,hair){
+  if(!tr.fixed){
+    if(tr.readings.length===8)tr.readings.shift();
+    tr.readings.push({age:p.age,label:p.label,q:p.quality??1});
+    settle(tr)
+  }else if(!tr.fixed.review&&(p.quality??1)>=.32){
+    // A later disagreement warrants review, never another visit or a moving age.
+    const nearRule=a=>a>=20&&a<=30;
+    const changesGate=(p.age>60)!==(tr.fixed.age>60)||nearRule(p.age)!==nearRule(tr.fixed.age);
+    tr.disagreement=changesGate?(tr.disagreement||0)+1:0;
+    if(tr.disagreement>=3)tr.fixed.review=true
+  }
+  if(!tr.hair&&(tr.fixed===null||tr.fixed.age>=20&&tr.fixed.age<=30)){
+    observeHair(tr,p.hair??hair?.(p.box))
+  }
+}
+function reading(tr){
+  const r=tr.fixed||tr.readings[0];
+  return {id:tr.id,box:tr.draw,age:r.age,label:r.label,hair:tr.hair||'Unclear',
+    locked:!!tr.fixed,review:!!r.review,confirmed:tr.confirmedAt!==null,
+    samples:Math.min(TARGET,tr.readings.length)}
+}
+class VisitBook{
+  constructor(){
+    this.tracks=[];this.rows=[];this.next=1;this.step=0;this.time=-1;
+    this.review=new Set();this.excluded=new Set()
+  }
+  record(tr,force=false){
+    settle(tr,force);
+    if(!tr.fixed)return;
+    if(tr.fixed.review)this.review.add(tr.id);
+    if(tr.logged)return;
+    if(this.rows.length>=10000)throw Error('limit');
+    const {age,label}=tr.fixed;
+    const item=[tr.id,tr.confirmedAt,age,label];
+    let i=this.rows.length;
+    while(i>0&&this.rows[i-1][1]>item[1])i--;
+    this.rows.splice(i,0,item);
+    tr.logged=true
+  }
+  observe(people,t,hair,frame){
+    if(!Number.isSafeInteger(t)||t<=this.time||t>604800000||people.length>8)throw Error('time');
+    if(this.time>=0&&t-this.time>HOLD_MS)throw Error('gap');
+    this.time=t;this.step++;
+    this.tracks=this.tracks.filter(tr=>{
+      if(t-tr.last>(tr.confirmedAt===null?750:HOLD_MS)){this.record(tr,true);return false}
+      return true
+    });
+    if(frame)for(const tr of this.tracks){
+      if(tr.step!==this.step-1)tr.carried=carry(tr,frame,[])
+    }
+    const pairs=match(this.tracks,people,t,this.step);
+    const current=people.map((p,j)=>{
+      let tr=pairs.get(j);
+      if(!tr){
+        tr=newTrack(p,t,this.step,this.next++);
+        this.tracks.push(tr)
+      }else follow(tr,p,t,this.step);
+      tr.anchor=frame?shoulderAnchor(frame,p.box):null;
+      tr.carried=null;
+      collect(tr,p,hair);
+      this.record(tr);
+      return reading(tr)
+    });
+    for(const tr of this.tracks)if(tr.step!==this.step){
+      if(frame&&tr.step===this.step-1)tr.carried=carry(tr,frame,people);
+      if(t-tr.last>=1000)this.record(tr,true)
+    }
+    this.tracks.sort((a,b)=>b.last-a.last);
+    for(const tr of this.tracks.splice(48))this.record(tr,true);
+    return current.sort((a,b)=>a.id-b.id)
+  }
+  held(){
+    return this.tracks.filter(tr=>tr.step!==this.step&&tr.confirmedAt!==null)
+      .map(tr=>tr.id).sort((a,b)=>a-b)
+  }
+  finalize(){
+    for(const tr of this.tracks)this.record(tr,true)
+  }
+  included(){return this.rows.filter(row=>!this.excluded.has(row[0]))}
+}
+
+
+const $=id=>document.getElementById(id);
+const txt=(id,t)=>{$(id).textContent=t}, show=(id,on)=>{$(id).hidden=!on};
+const names=['Male','Female'], ov=$('overlay'), screenView=$('screen'), vid=$('video');
+
+const buffer=document.createElement('canvas'), pix=buffer.getContext('2d',{willReadFrequently:true});
+let mode='photo', state='idle', token=0, timer, pending, stream, mediaUrl, frozen=false;
+let source=null, ready=false, auto=false, startup='', manual=true, showBox=true, box=null;
+let subject=null,lastTime=-1,missed=false;
+function forgetSubject(){subject=null;lastTime=-1;missed=false;show('rescan',false)}
+function portraitReading(result,rgba,w,h,hair,stamp){
+  const p={...result,...frameCues(rgba,w,h,result.box),hair:hair.hair};
+  const t=Math.max(lastTime+1,stamp),step=(subject?.step??0)+(missed?2:1);
+  if(missed&&subject)subject.carried=carry(subject,{data:rgba,w,h},[]);
+  missed=false;
+  if(!subject||t-subject.last>HOLD_MS||motionCost(subject,p,t,step)>2.75){
+    subject=newTrack(p,t,step,1)
+  }else follow(subject,p,t,step);
+  subject.anchor=shoulderAnchor({data:rgba,w,h},result.box);
+  subject.carried=null;
+  lastTime=t;
+  collect(subject,p);
+  if(frozen)settle(subject,true);
+  const current=reading(subject);
+  // In the single-person viewer continue collecting hair evidence outside the gate too.
+  if(subject.fixed&&(current.age<20||current.age>30))observeHair(subject,p.hair);
+  const visible=subject.hair??(frozen?hair.hair:'Unclear');
+  return {...current,box:manual?result.box:current.box,
+    hair:{hair:visible,why:subject.hair?'Several frames agree on the visible length.':hair.why}}
+}
+let anchor=[.5,.5], boxScale=.52, dragging=false, lastResult=null;
+const onMode=(key)=>mode===key;
+const info={
+ photo:['pic','Choose a portrait','Use a JPG, opaque PNG or still WebP up to 12 MB. Include the shoulders and full head.','Choose photo'],
+ camera:['cam','Start your camera','Frame one person with both shoulders visible. Your microphone stays off.','Start camera'],
+ video:['film','Choose a video','Select a local MP4 or WebM with one person. Playback is muted.','Choose video']
+};
+function pressed(sel,fn){document.querySelectorAll(sel).forEach(el=>el.setAttribute('aria-pressed',String(fn(el))))}
+function display(age,label,test) {
+  const valid=Number.isFinite(age)&&age>=0&&[0,1].includes(label);
+  let ageStr='—';
+  if(valid){
+    ageStr=String(+age.toFixed(2));
+    if(age<20&&+ageStr===20)ageStr='<20';
+    if(age>30&&+ageStr===30)ageStr='>30';
+    if(age!==60&&+ageStr===60)ageStr=age>60?'>60':'<60';
+  }
+  txt('age',ageStr);$('age').title=valid?String(age):'';
+  txt('hair',test?.hair||'—');txt('base',valid?names[label]:'—');txt('why',test?.why||'');
+  const decision=route(age,label,test?.hair);
+  txt('route',decision.branch==='hair'?'Hair length':decision.branch==='base'?'Original label':'—');
+  txt('answer',names[decision.label]??(valid?'Check hair':'Ready'));
+  let why;
+  if(!valid)why=mode==='video'?'Select a video to see the result.':mode==='camera'?'Start the camera to see the result.':'Choose a photo to see the result.';
+  else if(decision.branch==='base')why='Outside 20–30. The original label stays unchanged.';
+  else if(decision.label===null)why='The age estimate is in range. Confirm the hair length below, or freeze a live frame to check it.';
+  else why='Age is within 20–30. '+test.hair+' hair selects the course label “'+names[decision.label]+'”.';
+  txt('reason',why);
+}
+function blank(note=''){
+  txt('runtime','');lastResult=null;$('hairChoice').value='';show('confirm',false);
+  display(null,null,null);txt('message',note);box=null;ov.getContext('2d').clearRect(0,0,ov.width,ov.height);
+}
+function banner(s){show('banner',!!s);txt('banner',s||'')}
+function paint(rect,w,h) {
+  ov.width=w;ov.height=h;show('overlay',showBox||(manual));
+  if(!rect)return;
+  const ctx=ov.getContext('2d'),[x,y,s]=rect,L=s*.15;
+  ctx.strokeStyle='#ffffff';ctx.lineWidth=Math.max(2,w*.004);ctx.lineCap='round';ctx.lineJoin='round';
+  ctx.shadowColor='#20144499';ctx.shadowBlur=5;
+  for(const a of [0,1])for(const b of [0,1]){
+    let left=x+s*a,top=y+s*b;
+    ctx.beginPath();ctx.moveTo(left+L*(1-a*2),top);ctx.lineTo(left,top);ctx.lineTo(left,top+L*(1-b*2));ctx.stroke()
+  }
+}
+function analyzeHair(canvas,rect){
+  const c=canvas.getContext('2d',{willReadFrequently:true});
+  return inspectHair(c.getImageData(0,0,canvas.width,canvas.height).data,canvas.width,canvas.height,rect);
+}
+function showPrediction(){
+  if(!lastResult)return;
+  const {age,label,hair}=lastResult, chosen=$('hairChoice').value;
+  const canEdit=mode==='photo'||frozen;
+  show('confirm',canEdit);
+  if(canEdit&&chosen){
+    display(age,label,{hair:chosen,why:'Manual selection · Automatic estimate was '+hair.hair.toLowerCase()+'.'});
+    if(age>=20&&age<=30)txt('route','Hair · manual');
+  }else{
+    display(age,label,hair);
+    if(hair.hair==='Unclear')txt('why',canEdit?'Hair length is uncertain. You can select the visible length below.':'Hair length is uncertain. Freeze to review this frame.');
+  }
+}
+$('hairChoice').onchange=showPrediction;
+function cancel(){
+  ++token;clearTimeout(timer);if(pending)pending.abort();pending=null;return token
+}
+function release(){
+  forgetSubject();cancel();clearTimeout(watch);stableFrame=null;dragging=false;
+  show('recover',false);show('chooseBox',false);txt('timing','');
+  vid.onerror=vid.onended=vid.onloadeddata=vid.onwaiting=vid.onplaying=null;
+  if(stream){stream.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null}
+  vid.pause();vid.srcObject=null;vid.removeAttribute('src');vid.load();
+  if(mediaUrl){URL.revokeObjectURL(mediaUrl);mediaUrl=null}
+  if(source&&source!==vid&&source.close)source.close();
+  source=null;frozen=false;state='idle';$('file').value='';
+  buffer.width=screenView.width=ov.width=1;
+  blank()
+}
+function setupManual(){
+  $('manual').checked=manual;$('manual').disabled=!ready||!auto;
+  show('guideText',manual);show('size',manual);show('zoomText',manual);show('centerBox',manual);
+  ov.classList.toggle('drag',manual);
+  $('guideToggle').disabled=manual;
+  $('guideToggle').setAttribute('aria-pressed',String(showBox||(manual)));
+}
+function selectMode(m){
+  mode=m;release();const isCamera=m==='camera';
+  manual=!ready||!auto;anchor=[.5,.5];boxScale=.52;$('size').value=52;txt('zoomText','52%');showBox=true;
+  pressed('[data-mode]',b=>b.dataset.mode===m);
+  ['stamp','guideToggle'].forEach(id=>show(id,false));
+  ['video','screen','overlay','liveActions','framing'].forEach(id=>show(id,false));
+  show('empty',true);$('stage').classList.toggle('active',false);banner('');setupManual();
+  txt('kind','Epoch 5');
+  txt('details','Estimates use the face crop. Hair length uses a wider view and can be affected by shadows, clothes or a tight crop.');
+  const [ico,title,desc,action]=info[m];
+  $('sourceIcon').setAttribute('href','#'+ico);txt('pickTitle',title);txt('pickNote',desc);
+  $('pick').disabled=false;txt('pick',action);show('replace',!isCamera);show('freeze',m==='video'||isCamera);
+  txt('replace',m==='photo'?'Change photo':'Change video');txt('stop',isCamera?'Stop camera':'Clear');
+  txt('freeze',isCamera?'Freeze':'Pause');$('file').accept=m==='photo'?'image/jpeg,image/png,image/webp':'video/mp4,video/webm';
+}
+function fail(msg){
+  if(source&&(mode==='photo'||frozen)){reportProblem('Retry needed',msg,!manual);return}
+  const which=mode;selectMode(which);banner(msg);txt('answer','Input error');txt('reason',msg);
+}
+function mark(input,at=clock()){
+  source=input;state='active';show('freeze',input===vid);show('empty',false);show('liveActions',true);show('framing',true);
+  show('screen',true);show('video',false);show('stamp',true);show('guideToggle',true);
+  $('stage').classList.add('active');
+  txt('sourceName',onMode('photo')?'Photo':onMode('camera')?'Camera · sampled':'Video · sampled');
+  setupManual();restart(0,at)
+}
+function bounds(w,h){
+  const side=Math.max(36,Math.round(boxScale*Math.min(w,h)));
+  // Crop anywhere inside the image. Hair checks abstain if the surrounding view is too tight.
+  const left=0,top=0,maxX=w-side,maxY=h-side;
+  return [Math.max(left,Math.min(maxX,Math.round(anchor[0]*w-side/2))),Math.max(top,Math.min(maxY,Math.round(anchor[1]*h-side/2))),side]
+}
+function drawFrame(){
+  const input=source,w=input.videoWidth||input.width,h=input.videoHeight||input.height;
+  if(!w||!h||Math.min(w,h)<96)throw Error('dimensions');
+  const r=Math.min(1,(onMode('photo')?1024:800)/Math.max(w,h));
+  buffer.width=Math.round(w*r);buffer.height=Math.round(h*r);
+  if(Math.min(buffer.width,buffer.height)<96)throw Error('dimensions');
+  pix.drawImage(input,0,0,buffer.width,buffer.height);
+  if(input!==vid||frozen||screenView.width<2){
+    screenView.width=buffer.width;screenView.height=buffer.height;
+    screenView.getContext('2d').drawImage(buffer,0,0)
+  }
+}
+let started=0,watch=0,stableFrame=null;
+const clock=()=>performance.now();
+function busy(text,at=clock()){
+  clearTimeout(watch);started=at;
+  txt('answer',text);txt('reason','Working on this device…');txt('timing','');
+  show('recover',false);show('chooseBox',false);banner('');
+  watch=setTimeout(()=>{txt('reason','Still processing locally. Keep the app window open.');},1900);
+}
+function finished(){
+  clearTimeout(watch);
+  if(started)txt('timing',((clock()-started)/1000).toFixed(2)+' s');
+}
+function reportProblem(title,message,guide=false){
+  forgetSubject();txt('kind','Epoch 5');
+  cancel();clearTimeout(watch);
+  blank(message);txt('answer',title);txt('reason',message);
+  show('recover',!!source);show('chooseBox',!!source&&guide);
+  if(source&&manual&&buffer.width>1)paint(bounds(buffer.width,buffer.height),buffer.width,buffer.height);
+  if(source===vid&&!frozen){
+    if(mode==='camera'&&vid.readyState>=2){
+      captureStill();
+    }else if(mode==='camera'){
+      selectMode('camera');txt('answer',title);txt('reason',message);
+    }else {frozen=true;vid.pause();txt('freeze','Resume')}
+  }
+}
+function captureStill(){
+  const still=document.createElement('canvas');still.width=buffer.width;still.height=buffer.height;
+  still.getContext('2d').drawImage(buffer,0,0);
+  vid.onerror=vid.onended=vid.onplaying=vid.onwaiting=null;
+  if(stream){stream.getTracks().forEach(t=>{t.onended=null;t.stop()});stream=null}
+  vid.pause();vid.srcObject=null;frozen=true;source=still;stableFrame=null;
+  show('video',false);show('screen',true);txt('sourceName','Frame frozen · Camera off');txt('freeze','Restart camera');txt('stop','Clear');
+  screenView.width=still.width;screenView.height=still.height;
+  screenView.getContext('2d').drawImage(still,0,0);
+}
+function restart(delay=0,at=clock(),reset=false){
+  if(reset)forgetSubject();
+  const id=cancel();if(!source)return;
+  blank('');busy(manual?'Analyzing face…':'Finding face…',at);
+  if(manual&&buffer.width>1)paint(bounds(buffer.width,buffer.height),buffer.width,buffer.height);
+  timer=setTimeout(()=>tick(id),delay)
+}
+const sessionTab=Array.from(crypto.getRandomValues(new Uint32Array(3))).join('-');
+let requestSerial=0;
+async function requestFrame(data,w,h,manualBox,id){
+  const serial=++requestSerial;
+  const headers={'X-P1':SESSION,'Content-Type':'application/octet-stream','X-Size':w+'x'+h,'X-Tab':sessionTab,'X-Seq':String(serial)};
+  if(manual)headers['X-Guide']=[manualBox[0]/w,manualBox[1]/h,manualBox[2]/Math.min(w,h)].join(',');
+  const ctl=new AbortController();pending=ctl;
+  const timeout=setTimeout(()=>ctl.abort(),121000);
+  let monitor;
+  async function progress(){
+    if(id!==token||pending!==ctl)return;
+    try{
+      const r=await fetch('/state',{headers:{'X-P1':SESSION},cache:'no-store',signal:ctl.signal});
+      const s=await r.json();
+      if(id!==token||pending!==ctl)return;
+      clearTimeout(watch);
+      const recovering=s.phase?.includes('Restarting');
+      if(source===vid&&!frozen){
+         blank('Waiting for the current frame…');
+         screenView.width=buffer.width;screenView.height=buffer.height;
+         screenView.getContext('2d').drawImage(buffer,0,0);
+      }
+      txt('timing',((clock()-started)/1000).toFixed(1)+' s');
+      txt('answer',recovering?'Recovering…':s.queued?'Queued…':'Analyzing…');
+      txt('reason',recovering?'The predictor took too long. Restarting it once with the same image.':
+          s.queued?'Your newest photo will run next. No need to click Retry.':'Processing on this PC. Your image stays here.');
+    }catch{}
+    if(id===token&&pending===ctl)monitor=setTimeout(progress,650);
+  }
+  monitor=setTimeout(progress,700);
+  try{
+    const resp=await fetch('/frame',{method:'POST',headers,body:data,signal:ctl.signal,cache:'no-store'});
+    if(id!==token)return;
+    if(resp.status===403||resp.status===503)throw Error('server');
+    const result=await resp.json();
+    if(!resp.ok)return {state:'error',error:result.error||'Cannot process the photo. Try manual framing.'};
+    return result;
+  }finally{
+    clearTimeout(monitor);clearTimeout(timeout);
+    if(pending===ctl)pending=null;
+  }
+}
+async function tick(id){
+  if(id!==token||!source)return;
+  if(source===vid&&vid.readyState<2){
+    blank('Waiting for a new frame…');txt('answer','Buffering…');txt('reason','Waiting for a video frame.');
+    timer=setTimeout(()=>tick(id),180);return
+  }
+  const streaming=source===vid&&!frozen;
+  const frameTime=mode==='video'?(source===vid?Math.round(vid.currentTime*1000):lastTime+1):Math.round(clock());
+  if(streaming)started=clock();
+  let result,rgba,step='frame';
+  try{
+    if(!stableFrame||streaming)drawFrame();
+    const w=buffer.width,h=buffer.height,guide=bounds(w,h);
+    if(manual&&!streaming)paint(guide,w,h);
+    rgba=stableFrame||pix.getImageData(0,0,w,h).data;
+    if(source!==vid)stableFrame=rgba;
+    step='connection';
+    result=await requestFrame(rgba,w,h,guide,id);
+    if(id!==token)return;
+    step='response';
+    if(streaming){
+      screenView.width=w;screenView.height=h;
+      screenView.getContext('2d').drawImage(buffer,0,0);
+      ov.getContext('2d').clearRect(0,0,ov.width,ov.height);
+    }
+    if(result.state==='superseded'){
+      reportProblem('Newer photo selected','A newer request replaced this one. Keep just one P1 tab in use.');return
+    }
+    if(result.state==='error'){reportProblem('Try again',result.error,!manual);return}
+    if(result.state==='ok'){
+      if(!Number.isFinite(result.age)||result.age<0||![0,1].includes(result.label)
+        ||!Array.isArray(result.box)||result.box.length!==3||!result.box.every(Number.isFinite))
+        throw Error('invalid');
+      let hair;
+      try{hair=inspectHair(rgba,w,h,result.box)}catch{hair={hair:'Unclear',why:'Hair estimate unavailable.'}}
+      const p=mode==='photo'?{...result,hair}:portraitReading(result,rgba,w,h,hair,frameTime);
+      box=p.box;paint(box,w,h);
+      finished();show('recover',false);show('chooseBox',false);show('rescan',streaming);
+      if(streaming&&!p.locked){
+        lastResult=null;display(null,null,null);
+        txt('answer','Measuring…');txt('reason','Keep one face in view while the estimates settle.');
+        txt('message','Collecting clear frames…');txt('kind','Measuring');
+      }else{
+        lastResult={age:p.locked?p.age:result.age,label:p.locked?p.label:result.label,hair:p.hair};
+        showPrediction();
+        txt('kind',p.locked?'Locked':'Epoch 5');
+        txt('message',p.locked?(p.review?'Estimates varied or the view was brief. Check the age.':
+          'Estimate locked for this view.')+(streaming?' Use Recheck for a new person.':''):
+          manual?'Manual crop · Adjust the guide if it misses the face.':'Automatic crop · Check the box around the face.');
+      }
+      if(Number.isFinite(result.model_ms)){
+        txt('runtime','Queue '+result.queue_ms+' ms · Face crop '+result.prepare_ms+' ms · Model '+result.model_ms+' ms');
+        $('timing').title='Time from selection to display, including the browser.';
+      }
+    }else if(['empty','multiple','guide'].includes(result.state)){
+      if(result.state!=='empty'||subject&&frameTime-subject.last>HOLD_MS)forgetSubject();
+      if(subject&&result.state==='empty'&&streaming){
+        missed=true;
+        subject.carried=carry(subject,{data:rgba,w,h},[]);
+        blank('Looking for the face again.');txt('kind','Searching');clearTimeout(watch);
+        txt('answer','Looking for face…');txt('reason','The previous reading is held for up to five seconds.');
+        timer=setTimeout(()=>tick(id),190);return
+      }
+      txt('kind','Epoch 5');
+      const title={empty:'Face not found',multiple:'Several faces',guide:'Check framing'}[result.state];
+      const hint=streaming?'Face the camera alone or turn on the manual face box.':'Use the face box below and place it on one face. The photo stays here.';
+      if(!streaming){reportProblem(title,hint,true);return}
+      blank(hint);clearTimeout(watch);txt('answer',title);txt('reason',hint);
+    }else throw Error('invalid');
+  }catch(e){
+    if(id!==token)return;
+    if(e.message==='dimensions')reportProblem('Image size','The short side must be at least 96 pixels after resizing.');
+    else if(e.name==='AbortError')reportProblem('Slow response','B03 · Retry this photo. Close other busy programs if needed.',!manual);
+    else if(step==='connection')reportProblem('Check connection','C01 · Keep the P1 command window open. Retry here or use the new tab from P1_Video_641.cmd.');
+    else if(step==='frame')reportProblem('Frame error','F06 · Could not read the frame. Retry, or choose a different photo.');
+    else reportProblem('Result unavailable','M03 · No usable prediction came back. Retry with the face box.',!manual);
+    return
+  }
+  if(id===token&&streaming)timer=setTimeout(()=>tick(id),190)
+}
+$('again').onclick=$('rescan').onclick=()=>restart(0,clock(),true);
+$('useBox').onclick=()=>{
+  manual=true;showBox=true;setupManual();restart(0,clock(),true)
+};
+function checkImage(bytes){
+  const a=new Uint8Array(bytes),d=new DataView(bytes);
+  const u16=i=>d.getUint16(i),u32=i=>d.getUint32(i);
+  const dimensions=(w,h)=>{if(Math.min(w,h)<96||w*h>24000000||Math.max(w,h)>12000)throw Error('size')};
+  if(a.length>=30&&u32(0)===0x52494646&&u32(8)===0x57454250){
+    const le24=i=>a[i]+(a[i+1]<<8)+(a[i+2]<<16);
+    const size=d.getUint32(4,true)+8;
+    if(size!==a.length)throw Error('bad');
+    let primary=false;
+    for(let i=12;i+8<=size;){
+      const type=u32(i),n=d.getUint32(i+4,true),b=i+8;
+      if(b+n>size)throw Error('bad');
+      if(type===0x414e494d||type===0x414e4d46)throw Error('format');
+      if(type===0x56503858){
+        if(n!==10||(a[b]&2))throw Error('format');
+        dimensions(1+le24(b+4),1+le24(b+7));
+      }else if(type===0x56503820){
+        if(n<10||primary)throw Error('bad');
+        dimensions(d.getUint16(b+6,true)&16383,d.getUint16(b+8,true)&16383);primary=true;
+      }else if(type===0x5650384c){
+        if(n<5||a[b]!==47||primary)throw Error('bad');
+        const flags=d.getUint32(b+1,true);
+        dimensions(1+(flags&16383),1+((flags>>>14)&16383));primary=true;
+      }
+      i=b+n+(n&1)
+    }
+    if(!primary)throw Error('bad');
+    return 'image/webp'
+  }
+  if(a.length>=33&&u32(0)===0x89504e47&&u32(4)===0x0d0a1a0a&&u32(8)===13&&u32(12)===0x49484452){
+    dimensions(u32(16),u32(20));
+    if(a[24]!==8||![0,2,3,4,6].includes(a[25]))throw Error('format');
+    let idat=false;
+    for(let i=8;i+12<=a.length;){
+      const n=u32(i),type=u32(i+4);
+      if(i+n+12>a.length)throw Error('bad');
+      if(type===0x74524e53||type===0x6163544c)throw Error('format');
+      if(typeof crcTable==='undefined'||crc32(a,i+4,i+8+n)!==u32(i+n+8))throw Error('bad');
+      if(type===0x49444154)idat=true;
+      if(type===0x49454e44&&n===0&&idat&&i+12===a.length)return 'image/png';
+      i+=12+n;
+    }
+  }else if(a.length>12&&u16(0)===0xffd8&&u16(a.length-2)===0xffd9){
+    for(let i=2;i+10<a.length;){
+      if(a[i++]!==255)break;
+      while(a[i]===255)i++;
+      const m=a[i++],l=u16(i);
+      if(l<2||i+l>a.length||m===0xda)break;
+      if([0xc0,0xc1,0xc2].includes(m)){
+        dimensions(u16(i+5),u16(i+3));
+        if(a[i+2]!==8||![1,3].includes(a[i+7]))throw Error('format');
+        return 'image/jpeg'
+      }i+=l
+    }
+  }
+  throw Error('bad')
+}
+const crcTable=Array.from({length:256},(_,i)=>{let c=i;for(let k=0;k<8;k++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0});
+function crc32(a,i,n){let c=0xffffffff;while(i<n)c=crcTable[(c^a[i++])&255]^(c>>>8);return (c^0xffffffff)>>>0}
+async function loadFile(f){
+  if(!f||!ready)return;
+  const at=clock(),which=mode;selectMode(which);const id=token;state='loading';
+  busy('Opening…',at);txt('message','Reading your file…');
+  try{
+    if(which==='photo'){
+      if(f.size>12*1024*1024)throw Error('size');
+      const bytes=await f.arrayBuffer();if(id!==token)return;
+      const type=checkImage(bytes);
+      const blob=new Blob([bytes],{type});
+      let media;
+      try{media=await createImageBitmap(blob,{imageOrientation:'from-image'})}
+      catch{
+        const link=URL.createObjectURL(blob);
+        try{
+          const image=new Image();image.src=link;await image.decode();media=image;
+        }finally{URL.revokeObjectURL(link)}
+      }
+      if(id!==token){media.close?.();return}
+      if(type==='image/webp'||(type==='image/png'&&[4,6].includes(new Uint8Array(bytes)[25]))){
+        // Check original alpha before resizing. Accept an opaque alpha channel.
+        const probe=document.createElement('canvas');probe.width=media.width;probe.height=Math.min(media.height,128);
+        const ctx=probe.getContext('2d',{willReadFrequently:true});
+        for(let y=0;y<media.height;y+=probe.height){
+          let rows=Math.min(media.height-y,probe.height);
+          ctx.clearRect(0,0,probe.width,probe.height);ctx.drawImage(media,0,-y);
+          const data=ctx.getImageData(0,0,probe.width,rows).data;
+          for(let j=3;j<data.length;j+=4)if(data[j]!==255){media.close?.();throw Error('format')}
+        }
+      }
+      mark(media,at)
+    }else if(which==='video'){
+      const bin=new Uint8Array(await f.slice(0,16).arrayBuffer());if(id!==token)return;
+      if(bin.length<12)throw Error('bad');
+      const sig=new DataView(bin.buffer);
+      const type=sig.getUint32(0)===0x1a45dfa3?'video/webm':sig.getUint32(4)===0x66747970?'video/mp4':'';
+      if(!type)throw Error('bad');
+      mediaUrl=URL.createObjectURL(f.slice(0,f.size,type));vid.src=mediaUrl;await startMedia(id)
+    }
+  }catch(e){
+    if(id!==token)return;
+    fail(which==='video'?'Cannot read this video. Try a browser-compatible MP4 or WebM.':
+      e.message==='size'?'Choose a photo up to 12 MB and 24 megapixels, at least 96 pixels on each side.':
+      e.message==='format'?'Choose a still, opaque JPG, 8-bit PNG or WebP.':
+      'Cannot read this image. Choose a valid JPG, PNG or WebP.')
+  }
+}
+async function startMedia(id){
+  const current=()=>id===token||source===vid&&state==='active'&&vid.dataset.owner===String(id);
+  vid.dataset.owner=String(id);
+  vid.onerror=()=>{if(current())fail('The stream could not be decoded. Choose a different source.')};
+  vid.onended=()=>{
+    if(!current()||frozen||source!==vid)return;
+    cancel();
+    try{
+      drawFrame();captureStill();
+      txt('sourceName','Last video frame');show('freeze',false);
+      if(mediaUrl){vid.removeAttribute('src');vid.load();URL.revokeObjectURL(mediaUrl);mediaUrl=null}
+      restart()
+    }catch{fail('Unable to read the final video frame. Choose another video.')}
+  };
+  vid.onwaiting=()=>{if(current()&&source===vid&&!frozen){cancel();blank('Waiting for media…');txt('answer','Buffering…');txt('reason','Waiting for a new frame.')}};
+  vid.onplaying=()=>{if(current()&&source===vid&&!frozen)restart()};
+  vid.muted=true;await vid.play();
+  if(id!==token)return;
+  mark(vid);
+}
+async function camera(){
+  const id=cancel();$('pick').disabled=true;txt('pick','Waiting for camera…');state='loading';banner('');
+  show('liveActions',true);show('freeze',false);
+  try{
+    if(!navigator.mediaDevices?.getUserMedia)throw Error();
+    const s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:960},height:{ideal:720},facingMode:'user'},audio:false});
+    if(id!==token){s.getTracks().forEach(t=>t.stop());return}
+    stream=s;s.getVideoTracks().forEach(t=>{t.onended=()=>{if(stream===s)fail('Camera disconnected. Reconnect it and try again.')}});
+    vid.srcObject=s;await startMedia(id)
+  }catch(e){
+    if(id===token)fail('Camera unavailable. Open the app in Chrome or Edge, allow camera access and close other camera apps.')
+  }
+}
+function choose(){
+  if(!ready)return;
+  if(onMode('camera')){camera();return}
+  // Canceling the picker keeps the current portrait and its result.
+  $('file').value='';$('file').click()
+}
+$('help').onclick=()=>$('about').showModal();$('close').onclick=()=>$('about').close();
+document.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>{if(mode!==el.dataset.mode)selectMode(el.dataset.mode)});
+$('pick').onclick=$('replace').onclick=choose;
+$('stop').onclick=()=>selectMode(mode);
+$('file').onchange=()=>loadFile($('file').files[0]);
+$('freeze').onclick=async()=>{
+  if(!source)return;
+  if(frozen){
+    blank('Resuming…'); frozen=false;txt('freeze',mode==='camera'?'Freeze':'Pause');
+    if(mode==='camera'){selectMode('camera');await camera();return}
+    try{await vid.play()}catch{if(source===vid)fail('Playback could not resume.')}
+  }else if(mode==='camera'){
+    if(vid.readyState<2)return;
+    cancel();drawFrame();captureStill();
+    restart()
+  }else{frozen=true;vid.pause();txt('freeze','Resume');restart()}
+};
+$('centerBox').onclick=()=>{anchor=[.5,.5];boxScale=.52;$('size').value=52;txt('zoomText','52%');restart(0,clock(),true)};
+$('manual').onchange=()=>{manual=$('manual').checked;showBox=true;setupManual();restart(0,clock(),true)};
+function stageGuide(){
+  forgetSubject();
+  if(!source)return;
+  cancel();clearTimeout(watch);blank('Release the face box to analyze.');
+  txt('timing','');txt('answer','Framing…');txt('reason','Release to run one prediction.');show('recover',false);banner('');
+  if(buffer.width>1)paint(bounds(buffer.width,buffer.height),buffer.width,buffer.height);
+}
+$('size').oninput=()=>{boxScale=Number($('size').value)/100;txt('zoomText',$('size').value+'%');stageGuide()};
+$('size').onchange=()=>{if(source)restart(70)};
+$('size').onpointerup=()=>{if(source)restart(70)};
+$('size').onpointercancel=()=>{if(source)restart(70)};
+$('guideToggle').onclick=()=>{
+  showBox=!showBox;$('guideToggle').setAttribute('aria-pressed',String(showBox));
+  show('overlay',showBox&&!!box)
+};
+function move(e){
+  if(!manual||!source||buffer.width<2)return;
+  const r=ov.getBoundingClientRect(),scale=Math.min(r.width/buffer.width,r.height/buffer.height);
+  anchor=[.5+(e.clientX-r.left-r.width/2)/(scale*buffer.width),.5+(e.clientY-r.top-r.height/2)/(scale*buffer.height)];
+  stageGuide();
+}
+ov.onpointerdown=e=>{if(manual&&source){dragging=true;ov.setPointerCapture(e.pointerId);move(e)}};
+ov.onpointermove=e=>{if(dragging)move(e)};
+ov.onpointerup=ov.onpointercancel=ov.onlostpointercapture=()=>{
+  if(dragging){dragging=false;restart(70)}
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='camera'&&state!=='idle'){selectMode(mode);txt('message','Camera stopped because the tab was hidden.')}});
+window.addEventListener('pagehide',()=>{if(ready)selectMode(mode)});
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+function modelError(msg){
+  release();ready=false;
+  show('studio',false);show('loading',true);show('retry',true);banner('');
+  txt('loadingTitle','Model unavailable');txt('loadingNote',msg);txt('status','Model offline');$('status').className='pill warn'
+}
+async function statusCheck(){
+  if(!connected){modelError('Open P1_Video_641.cmd from your P1 folder. Only its browser tab can load your checkpoint.');show('retry',false);return}
+  show('retry',false);
+  try{
+    const r=await fetch('/state',{headers:{'X-P1':SESSION},cache:'no-store'});
+    if(!r.ok)throw Error();
+    const data=await r.json();
+    if(data.state==='loading'){if(data.message)txt('loadingNote',data.message);txt('status','Starting model…');setTimeout(statusCheck,850);return}
+    if(data.state==='ready'){
+      if(data.version!=='7.0.0'){modelError('Open Start P1 v7.0.0.cmd to use the current app.');return}
+      txt('engine',data.backend==='cpu'?(data.check?'CPU · 3 model checks passed':'CPU'):'Original Keras model');
+      if(data.check)$('engine').title='Maximum differences on three synthetic checks · label score '+data.check[0].toExponential(2)+' · age '+data.check[1].toExponential(2)+' years';
+      ready=true;auto=!!data.auto;txt('status',auto?'Epoch 5 ready':'Epoch 5 · Manual framing');$('status').className='pill ok';
+      show('loading',false);show('studio',true);show('manualNote',!auto);
+      if(!auto){
+        $('back').href='./index.html#visits';txt('back','Visit example');
+        txt('explain','Your model is ready. Choose a file or camera, then drag the white box over one face. Automatic visit counting is paused.');
+        const reasons={
+          missing:'OpenCV was not found in the P1 environment.',
+          cascade:'OpenCV could not load its face detection data.',
+          download:'The OpenCV download or verification failed. Check your connection and available disk space.',
+          runtime:'Windows could not load the OpenCV libraries. Check the Windows x64 runtime.',
+          worker:'The model worker could not initialize the detector.'
+        };
+        txt('reasonCode',reasons[data.detector]||'The automatic face detector did not pass its startup check.');
+      }
+      const initial=location.hash.slice(1);
+      selectMode(['camera','video'].includes(initial)?initial:'photo');return;
+    }
+    modelError(data.message||'Check your local checkpoint and reopen P1_Video_641.cmd.')
+  }catch{modelError('No connection. Reopen P1_Video_641.cmd and use its new tab.')}
+}
+$('retry').onclick=statusCheck;
+statusCheck();
+
+</script></body></html>

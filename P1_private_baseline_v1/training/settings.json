@@ -1,0 +1,1 @@
+{"architecture":"course_128_two_heads_v1","batch":8,"input":"gray_bilinear_128_float32","keras":"3.16.0","losses":["binary_crossentropy","mae"],"numpy":"2.4.6","optimizer":"Adam","pillow":"13.0.0","python":"3.11.9","seed":42,"sklearn":"1.9.1","split_digest":"0a51a79567cf44c88a8b625fd4ee8cba79d2a9de851ec24e3e91ccb794a351bc","tensorflow":"2.22.0"}

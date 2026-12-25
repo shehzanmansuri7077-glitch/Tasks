@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Voice Age &amp; Emotion · P1 Studio v7.0.0</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{font-family:'Segoe UI',system-ui,sans-serif;color:#1d223c;background:#f4f5fa;--accent:#5542c8;--pale:#f0edff;--ink:#1d223c;--muted:#61677e;--rule:#e1e4ee;--green:#09644d;--mint:#e0f6ed;--warn:#8c5017;--warnbg:#fff0d9}
+body,p,h1,h2,h3{margin:0}
+body{line-height:1.45}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #dadeea;border-radius:10px;font-size:14px;padding:10px 15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover:not(:disabled){background:#f7f7fc;border-color:#aba5ca}
+button:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.primary:hover:not(:disabled){background:#4633b7}
+button.danger{background:#b42318;color:#fff;border-color:#b42318}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+.nav,main{max-width:1210px;width:92%;margin:auto}
+.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:8px 0}
+.name{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.45px;font-size:18px;white-space:nowrap}
+.brand{background:var(--accent);width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff}
+.tabs{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.tabs a,.tabs span{text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;padding:8px 3px;font-size:14px;font-weight:600;white-space:nowrap}
+.tabs span{color:var(--accent);border-color:var(--accent)}
+.tabs a:hover{color:var(--accent)}
+.status,.pill{padding:6px 11px;border-radius:50px;font-size:13px;font-weight:650;background:var(--pale);color:var(--accent);display:inline-flex;align-items:center;gap:7px}
+.status:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.good{background:var(--mint);color:var(--green)}
+.warn{background:var(--warnbg);color:var(--warn)}
+.heading{margin:24px 0 18px}
+.eyebrow{font-size:12px;text-transform:uppercase;color:var(--accent);font-weight:750;letter-spacing:1.2px}
+h1{font-size:clamp(28px,3vw,36px);letter-spacing:-1.2px;margin:4px 0}
+.minor{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(330px,1fr);gap:20px;align-items:start}
+.card{background:#fff;border:1px solid var(--rule);border-radius:19px;padding:22px;box-shadow:0 3px 6px #20243803,0 10px 25px #262a4b04}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.drop{border:2px dashed #cbc6ee;border-radius:14px;background:#f8f7ff;padding:26px;text-align:center;margin-top:12px}
+.drop p{color:var(--muted);font-size:14px;margin-top:6px}
+.wavebox{margin-top:16px;background:#171d2f;border-radius:12px;padding:12px;color:#fff}
+canvas{width:100%;height:110px;display:block}
+audio{width:100%;margin-top:12px}
+.rule{background:#f2f0ff;color:#3d2f87;padding:14px;border-radius:12px;font-size:14px;margin-top:14px}
+.result-box{background:#f7f7fc;border:1px solid var(--rule);border-radius:15px;padding:18px;margin-top:12px}
+.result-box.rejected{background:#fff1ef;border-color:#f4b7ae;color:#8e1f14}
+.result-box.senior{background:#eaf8f3;border-color:#b2e5d4;color:#085540}
+.big-val{font-size:34px;font-weight:750;letter-spacing:-1px;margin:4px 0}
+.kv{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eceef5;font-size:14px}
+.kv:last-child{border-bottom:0}
+.bar-row{display:grid;grid-template-columns:80px 1fr 48px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.bar-track{height:8px;background:#e6e8f2;border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:99px}
+footer{font-size:13px;color:var(--muted);margin:20px 0 32px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="name"><div class="brand">P1</div>P1 Studio <span class="minor">v7.0.0</span></div>
+  <nav class="tabs">
+    <a href="./portrait.html">Task 1 · Hair &amp; Gender</a>
+    <a href="./index.html">Task 2 · Senior Visits</a>
+    <span aria-current="page">Task 3 · Voice</span>
+    <a href="./sign.html">Task 4 · Sign Language</a>
+    <a href="./traffic.html">Task 5 · Car Colour</a>
+    <a href="./nationality.html">Task 6 · Nationality</a>
+  </nav>
+  <span class="status" id="statusBadge">Checking models…</span>
+</div></header>
+
+<main>
+  <section class="heading">
+    <div class="eyebrow">Task 3 · Voice Age &amp; Emotion (Male-Only Gate)</div>
+    <h1>Voice Age &amp; Emotion Detection</h1>
+    <p class="minor">Upload a voice note or record from your microphone. Female voices are rejected with “Upload male voice.” Male voices over 60 are marked as Senior Citizen with emotion recognition; 60 or below show age only.</p>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1. Voice Note Input</h2>
+      <div class="drop">
+        <p><strong>Upload an audio file</strong> (WAV, MP3, WebM, OGG, M4A) or <strong>record a voice note</strong></p>
+        <div class="controls" style="justify-content:center">
+          <button type="button" class="primary" id="pickAudioBtn">Choose Audio File</button>
+          <button type="button" id="recordBtn">Start Recording</button>
+          <button type="button" id="analyzeBtn" disabled>Analyze Voice Note</button>
+        </div>
+        <input type="file" id="audioFile" accept="audio/*,.wav,.mp3,.webm,.ogg,.m4a" hidden>
+        <p id="fileInfo">No voice note loaded yet.</p>
+      </div>
+
+      <div class="wavebox">
+        <canvas id="waveCanvas" width="720" height="110"></canvas>
+      </div>
+      <audio id="audioPlayer" controls hidden></audio>
+
+      <div class="rule">
+        <b>Processing Rule:</b> Audio is decoded locally to 16 kHz mono WAV and sent only to your local Python model. Trained on CREMA-D (7,442 clips with verified actor age, sex, and emotion).
+      </div>
+    </section>
+
+    <aside class="card">
+      <h2>2. Prediction Output</h2>
+      <div id="outCard" class="result-box">
+        <div class="eyebrow">Status</div>
+        <div class="big-val" id="outTitle">Ready</div>
+        <p class="minor" id="outMsg">Upload or record a voice note, then click Analyze Voice Note.</p>
+      </div>
+
+      <div id="detailsBox" hidden style="margin-top:14px">
+        <div class="kv"><span>Detected Voice Gender</span><b id="resGender">—</b></div>
+        <div class="kv"><span>Predicted Age</span><b id="resAge">—</b></div>
+        <div class="kv"><span>Senior Citizen (&gt; 60)</span><b id="resSenior">—</b></div>
+        <div class="kv" id="emoRow" hidden><span>Detected Emotion</span><b id="resEmotion">—</b></div>
+      </div>
+
+      <div id="emoBars" hidden style="margin-top:14px">
+        <div class="eyebrow" style="margin-bottom:8px">Senior Emotion Confidence</div>
+        <div id="emoList"></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>Local processing only · P1 Studio v7.0.0 · Task 3 Voice Age &amp; Emotion Model</footer>
+</main>
+
+<script>
+'use strict';
+const SESSION = '__P1_SESSION__';
+const $ = id => document.getElementById(id);
+
+let currentWavBytes = null;
+let audioUrl = null;
+let mediaRecorder = null;
+let recChunks = [];
+let recStream = null;
+let isRecording = false;
+
+function drawWaveform(samples) {
+  const c = $('waveCanvas'), ctx = c.getContext('2d');
+  const w = c.width, h = c.height;
+  ctx.fillStyle = '#171d2f';
+  ctx.fillRect(0, 0, w, h);
+  if (!samples || !samples.length) return;
+  ctx.strokeStyle = '#9b8cff';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  const step = Math.max(1, Math.floor(samples.length / w));
+  for (let x = 0; x < w; x++) {
+    const start = x * step;
+    let mn = 1, mx = -1;
+    for (let i = 0; i < step && start + i < samples.length; i++) {
+      const v = samples[start + i];
+      if (v < mn) mn = v;
+      if (v > mx) mx = v;
+    }
+    const y1 = ((1 - mx) / 2) * h;
+    const y2 = ((1 - mn) / 2) * h;
+    ctx.moveTo(x, y1);
+    ctx.lineTo(x, Math.max(y1 + 1, y2));
+  }
+  ctx.stroke();
+}
+
+function encodeWav16kMono(floatSamples) {
+  const n = floatSamples.length;
+  const buf = new ArrayBuffer(44 + n * 2);
+  const v = new DataView(buf);
+  const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+  writeStr(0, 'RIFF');
+  v.setUint32(4, 36 + n * 2, true);
+  writeStr(8, 'WAVE');
+  writeStr(12, 'fmt ');
+  v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true);
+  v.setUint16(22, 1, true);
+  v.setUint32(24, 16000, true);
+  v.setUint32(28, 32000, true);
+  v.setUint16(32, 2, true);
+  v.setUint16(34, 16, true);
+  writeStr(36, 'data');
+  v.setUint32(40, n * 2, true);
+  let off = 44;
+  for (let i = 0; i < n; i++) {
+    const s = Math.max(-1, Math.min(1, floatSamples[i]));
+    v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+    off += 2;
+  }
+  return new Uint8Array(buf);
+}
+
+async function decodeBlobTo16kWav(blob, label) {
+  $('fileInfo').textContent = 'Decoding audio locally…';
+  $('analyzeBtn').disabled = true;
+  const arr = await blob.arrayBuffer();
+  const ac = new (window.AudioContext || window.webkitAudioContext)();
+  const decoded = await ac.decodeAudioData(arr);
+  await ac.close();
+
+  const targetLen = Math.max(1, Math.round(decoded.duration * 16000));
+  const off = new OfflineAudioContext(1, targetLen, 16000);
+  const src = off.createBufferSource();
+  // Mix channels down cleanly
+  const mono = off.createBuffer(1, decoded.length, decoded.sampleRate);
+  const dst = mono.getChannelData(0);
+  for (let ch = 0; ch < decoded.numberOfChannels; ch++) {
+    const chData = decoded.getChannelData(ch);
+    for (let i = 0; i < decoded.length; i++) dst[i] += chData[i] / decoded.numberOfChannels;
+  }
+  src.buffer = mono;
+  src.connect(off.destination);
+  src.start();
+  const rendered = await off.startRendering();
+  const samples = rendered.getChannelData(0);
+  drawWaveform(samples);
+  currentWavBytes = encodeWav16kMono(samples);
+
+  if (audioUrl) URL.revokeObjectURL(audioUrl);
+  audioUrl = URL.createObjectURL(new Blob([currentWavBytes], { type: 'audio/wav' }));
+  $('audioPlayer').src = audioUrl;
+  $('audioPlayer').hidden = false;
+  $('fileInfo').textContent = `${label} · ${decoded.duration.toFixed(2)}s · Ready`;
+  $('analyzeBtn').disabled = false;
+}
+
+$('pickAudioBtn').onclick = () => { $('audioFile').value = ''; $('audioFile').click(); };
+$('audioFile').onchange = async () => {
+  const f = $('audioFile').files[0];
+  if (!f) return;
+  try {
+    await decodeBlobTo16kWav(f, f.name);
+  } catch {
+    $('fileInfo').textContent = 'Could not decode this audio file. Try WAV, MP3, OGG, or WebM.';
+  }
+};
+
+$('recordBtn').onclick = async () => {
+  if (!isRecording) {
+    try {
+      recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      recChunks = [];
+      mediaRecorder = new MediaRecorder(recStream);
+      mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+      mediaRecorder.onstop = async () => {
+        recStream.getTracks().forEach(t => t.stop());
+        const blob = new Blob(recChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+        try { await decodeBlobTo16kWav(blob, 'Recorded voice note'); }
+        catch { $('fileInfo').textContent = 'Recording failed to decode. Please retry.'; }
+      };
+      mediaRecorder.start();
+      isRecording = true;
+      $('recordBtn').textContent = 'Stop Recording';
+      $('recordBtn').classList.add('danger');
+      $('fileInfo').textContent = 'Recording from microphone… Speak clearly for 2–5 seconds.';
+    } catch {
+      $('fileInfo').textContent = 'Microphone permission denied or unavailable.';
+    }
+  } else {
+    isRecording = false;
+    $('recordBtn').textContent = 'Start Recording';
+    $('recordBtn').classList.remove('danger');
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+  }
+};
+
+$('analyzeBtn').onclick = async () => {
+  if (!currentWavBytes) return;
+  $('analyzeBtn').disabled = true;
+  $('outCard').className = 'result-box';
+  $('outTitle').textContent = 'Analyzing…';
+  $('outMsg').textContent = 'Running voice gender, age, and emotion models…';
+  $('detailsBox').hidden = true;
+  $('emoBars').hidden = true;
+  try {
+    const res = await fetch('/voice/predict', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/octet-stream', 'X-P1': SESSION },
+      body: currentWavBytes,
+      cache: 'no-store'
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Prediction failed.');
+
+    if (data.state === 'rejected') {
+      $('outCard').className = 'result-box rejected';
+      $('outTitle').textContent = data.message; // "Upload male voice."
+      $('outMsg').textContent = `Female voice detected (male score ${(data.male_confidence * 100).toFixed(1)}%). Only male voices are processed.`;
+      $('detailsBox').hidden = false;
+      $('resGender').textContent = 'Female (Rejected)';
+      $('resAge').textContent = 'Not processed';
+      $('resSenior').textContent = '—';
+      $('emoRow').hidden = true;
+      return;
+    }
+
+    $('detailsBox').hidden = false;
+    $('resGender').textContent = `Male (${(data.male_confidence * 100).toFixed(1)}%)`;
+    $('resAge').textContent = `${data.age} years`;
+    $('resSenior').textContent = data.senior_citizen ? 'Yes (Over 60)' : 'No (60 or below)';
+
+    if (data.senior_citizen) {
+      $('outCard').className = 'result-box senior';
+      $('outTitle').textContent = `Senior Citizen · ${data.emotion}`;
+      $('outMsg').textContent = `Male speaker estimated at ${data.age} years (> 60). Emotion detected: ${data.emotion}.`;
+      $('emoRow').hidden = false;
+      $('resEmotion').textContent = `${data.emotion} (${(data.emotion_confidence * 100).toFixed(1)}%)`;
+      $('emoBars').hidden = false;
+      const list = $('emoList');
+      list.innerHTML = '';
+      Object.entries(data.emotion_scores || {}).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => {
+        const pct = (v * 100).toFixed(1);
+        const row = document.createElement('div');
+        row.className = 'bar-row';
+        row.innerHTML = `<span>${k}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div><span>${pct}%</span>`;
+        list.appendChild(row);
+      });
+    } else {
+      $('outCard').className = 'result-box';
+      $('outTitle').textContent = `${data.age} years`;
+      $('outMsg').textContent = data.note || 'Male speaker aged 60 or below: age estimate only.';
+      $('emoRow').hidden = true;
+      $('emoBars').hidden = true;
+    }
+  } catch (err) {
+    $('outCard').className = 'result-box rejected';
+    $('outTitle').textContent = 'Error';
+    $('outMsg').textContent = err.message;
+  } finally {
+    $('analyzeBtn').disabled = false;
+  }
+};
+
+async function initStatus() {
+  try {
+    const r = await fetch('/tasks/status', { headers: { 'X-P1': SESSION }, cache: 'no-store' });
+    const d = await r.json();
+    if (d.task3_ready) {
+      $('statusBadge').textContent = 'Task 3 Voice Models Ready';
+      $('statusBadge').className = 'status good';
+    } else {
+      $('statusBadge').textContent = 'Models Missing';
+      $('statusBadge').className = 'status warn';
+    }
+  } catch {
+    $('statusBadge').textContent = 'Offline';
+    $('statusBadge').className = 'status warn';
+  }
+}
+initStatus();
+</script>
+</body>
+</html>

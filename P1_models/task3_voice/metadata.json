@@ -1,0 +1,31 @@
+{
+  "dataset": "CREMA-D (cfahlgren1/crema-d + VideoDemographics.csv)",
+  "samples_total": 7441,
+  "male_samples": 3930,
+  "female_samples": 3511,
+  "male_senior_samples": 410,
+  "gender_model": {
+    "type": "rbf_svm",
+    "actor_disjoint_acc": 0.9182
+  },
+  "age_model": {
+    "type": "ridge",
+    "actor_disjoint_cv_mae_years": 12.17
+  },
+  "senior_model": {
+    "type": "balanced_logreg",
+    "actor_disjoint_cv_acc": 0.77
+  },
+  "emotion_model": {
+    "type": "rbf_svm",
+    "actor_disjoint_acc": 0.5341,
+    "classes": [
+      "Angry",
+      "Disgust",
+      "Fear",
+      "Happy",
+      "Neutral",
+      "Sad"
+    ]
+  }
+}

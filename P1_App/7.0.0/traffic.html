@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Car Colour &amp; Traffic Count · P1 Studio v7.0.0</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{font-family:'Segoe UI',system-ui,sans-serif;color:#1d223c;background:#f4f5fa;--accent:#5542c8;--pale:#f0edff;--ink:#1d223c;--muted:#61677e;--rule:#e1e4ee;--green:#09644d;--mint:#e0f6ed;--warn:#8c5017;--warnbg:#fff0d9}
+body,p,h1,h2,h3{margin:0}
+body{line-height:1.45}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #dadeea;border-radius:10px;font-size:14px;padding:10px 15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover:not(:disabled){background:#f7f7fc;border-color:#aba5ca}
+button:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.primary:hover:not(:disabled){background:#4633b7}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+.nav,main{max-width:1210px;width:92%;margin:auto}
+.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:8px 0}
+.name{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.45px;font-size:18px;white-space:nowrap}
+.brand{background:var(--accent);width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff}
+.tabs{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.tabs a,.tabs span{text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;padding:8px 3px;font-size:14px;font-weight:600;white-space:nowrap}
+.tabs span{color:var(--accent);border-color:var(--accent)}
+.tabs a:hover{color:var(--accent)}
+.status{padding:6px 11px;border-radius:50px;font-size:13px;font-weight:650;background:var(--pale);color:var(--accent);display:inline-flex;align-items:center;gap:7px}
+.status:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.good{background:var(--mint);color:var(--green)}
+.warn{background:var(--warnbg);color:var(--warn)}
+.heading{margin:24px 0 18px}
+.eyebrow{font-size:12px;text-transform:uppercase;color:var(--accent);font-weight:750;letter-spacing:1.2px}
+h1{font-size:clamp(28px,3vw,36px);letter-spacing:-1.2px;margin:4px 0}
+.minor{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:20px;align-items:start}
+.card{background:#fff;border:1px solid var(--rule);border-radius:19px;padding:20px;box-shadow:0 3px 6px #20243803,0 10px 25px #262a4b04}
+.stage{background:#171d2f;border-radius:13px;min-height:300px;position:relative;overflow:hidden;display:grid;place-items:center}
+.stage canvas,.stage img{max-width:100%;max-height:420px;display:block}
+.previews{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pane-lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:var(--muted);margin-bottom:6px}
+@media(max-width:700px){.previews{grid-template-columns:1fr}}
+.stage-msg{color:#e2e5f5;padding:24px;text-align:center;font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-top:12px}
+.dotbox{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.swatch{width:14px;height:14px;border-radius:3px;border:2px solid}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.stat{background:#f7f7fc;border:1px solid var(--rule);border-radius:12px;padding:12px}
+.stat span{font-size:12px;color:var(--muted);display:block}
+.stat strong{font-size:28px;font-weight:750;letter-spacing:-1px}
+.car-list{max-height:260px;overflow:auto;margin-top:10px}
+.car-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eceef5;font-size:14px}
+.car-row:last-child{border-bottom:0}
+.pill{padding:3px 9px;border-radius:99px;font-size:12px;font-weight:650}
+.pill.redbox{background:#fee4e2;color:#b42318}
+.pill.bluebox{background:#dbeafe;color:#1d4ed8}
+footer{font-size:13px;color:var(--muted);margin:20px 0 32px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="name"><div class="brand">P1</div>P1 Studio <span class="minor">v7.0.0</span></div>
+  <nav class="tabs">
+    <a href="./portrait.html">Task 1 · Hair &amp; Gender</a>
+    <a href="./index.html">Task 2 · Senior Visits</a>
+    <a href="./voice.html">Task 3 · Voice</a>
+    <a href="./sign.html">Task 4 · Sign Language</a>
+    <span aria-current="page">Task 5 · Car Colour</span>
+    <a href="./nationality.html">Task 6 · Nationality</a>
+  </nav>
+  <span class="status" id="statusBadge">Checking…</span>
+</div></header>
+
+<main>
+  <section class="heading">
+    <div class="eyebrow">Task 5 · Car Colour &amp; Traffic Signal Counting</div>
+    <h1>Car Colour &amp; Traffic Signal Detection</h1>
+    <p class="minor">Detects cars and people at a traffic signal, predicts each car’s colour, draws a <b>red rectangle for blue cars</b> and <b>blue rectangles for other colour cars</b>, and reports total counts.</p>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <div class="previews">
+        <div>
+          <div class="pane-lbl">Input Image Preview</div>
+          <div class="stage">
+            <img id="inputPreview" hidden alt="Uploaded traffic input preview">
+            <div id="inPrompt" class="stage-msg">Preview of uploaded image appears here.</div>
+          </div>
+        </div>
+        <div>
+          <div class="pane-lbl">Detection Output</div>
+          <div class="stage">
+            <canvas id="trafficCanvas" hidden></canvas>
+            <div id="stagePrompt" class="stage-msg">Annotated rectangles (Red = Blue car, Blue = Other colour) appear here.</div>
+          </div>
+        </div>
+      </div>
+      <input type="file" id="imgFile" accept="image/jpeg,image/png,image/webp" hidden>
+      <div class="controls">
+        <button type="button" class="primary" id="pickBtn">Upload Traffic Image</button>
+        <span class="minor" id="fileStatus">No image selected.</span>
+      </div>
+      <div class="legend">
+        <span class="dotbox"><span class="swatch" style="border-color:#ef4444;background:#ef444422"></span>Blue Car → Red Rectangle</span>
+        <span class="dotbox"><span class="swatch" style="border-color:#3b82f6;background:#3b82f622"></span>Other Colour Car → Blue Rectangle</span>
+        <span class="dotbox"><span class="swatch" style="border-color:#10b981;background:#10b98122"></span>Person Present</span>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h2>Traffic Signal Summary</h2>
+      <div class="metrics">
+        <div class="stat"><span>Total Cars</span><strong id="carTotal">0</strong></div>
+        <div class="stat"><span>People Present</span><strong id="peopleTotal">0</strong></div>
+        <div class="stat"><span>Blue Cars (Red Box)</span><strong id="blueTotal" style="color:#b42318">0</strong></div>
+        <div class="stat"><span>Other Cars (Blue Box)</span><strong id="otherTotal" style="color:#1d4ed8">0</strong></div>
+      </div>
+      <div class="eyebrow">Detected Vehicles</div>
+      <div id="carList" class="car-list">
+        <p class="minor" style="padding:12px 0">Upload an image to see per-vehicle colours.</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer>Local processing only · P1 Studio v7.0.0 · YOLOv8n + Trained Car Colour Classifier</footer>
+</main>
+
+<script>
+'use strict';
+const SESSION = '__P1_SESSION__';
+const $ = id => document.getElementById(id);
+
+function drawDetections(img, data) {
+  const c = $('trafficCanvas'), ctx = c.getContext('2d');
+  c.width = img.naturalWidth || img.width;
+  c.height = img.naturalHeight || img.height;
+  ctx.drawImage(img, 0, 0);
+  c.hidden = false;
+  $('stagePrompt').hidden = true;
+
+  const lw = Math.max(2, Math.round(Math.max(c.width, c.height) / 260));
+  const fs = Math.max(12, Math.round(Math.max(c.width, c.height) / 48));
+  ctx.font = `700 ${fs}px Segoe UI, sans-serif`;
+
+  (data.cars || []).forEach((car, idx) => {
+    const [x, y, w, h] = car.box;
+    const stroke = car.is_blue ? '#ef4444' : '#3b82f6'; // Red rect for blue cars, Blue rect for other cars
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = lw;
+    ctx.strokeRect(x, y, w, h);
+
+    const label = `#${idx + 1} ${car.color}`;
+    const tw = ctx.measureText(label).width + 10;
+    const ty = Math.max(fs + 6, y);
+    ctx.fillStyle = stroke;
+    ctx.fillRect(x, ty - fs - 6, tw, fs + 6);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(label, x + 5, ty - 5);
+  });
+
+  (data.people || []).forEach((p, idx) => {
+    const [x, y, w, h] = p.box;
+    ctx.save();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = '#10b981';
+    ctx.lineWidth = Math.max(2, lw - 1);
+    ctx.strokeRect(x, y, w, h);
+    ctx.restore();
+    const label = `Person ${idx + 1}`;
+    const tw = ctx.measureText(label).width + 8;
+    const ty = Math.max(fs + 4, y);
+    ctx.fillStyle = '#09644d';
+    ctx.fillRect(x, ty - fs - 4, tw, fs + 4);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(label, x + 4, ty - 4);
+  });
+}
+
+$('pickBtn').onclick = () => { $('imgFile').value = ''; $('imgFile').click(); };
+$('imgFile').onchange = async () => {
+  const f = $('imgFile').files[0];
+  if (!f) return;
+  $('fileStatus').textContent = 'Analyzing traffic image…';
+  const url = URL.createObjectURL(f);
+  const img = new Image();
+  img.onload = async () => {
+    $('inputPreview').src = url;
+    $('inputPreview').hidden = false;
+    $('inPrompt').hidden = true;
+    // Also show base image in output stage while inference runs
+    const c = $('trafficCanvas');
+    c.width = img.naturalWidth; c.height = img.naturalHeight;
+    c.getContext('2d').drawImage(img, 0, 0);
+    c.hidden = false; $('stagePrompt').hidden = true;
+
+    try {
+      const res = await fetch('/traffic/predict', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/octet-stream', 'X-P1': SESSION },
+        body: f,
+        cache: 'no-store'
+      });
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.error || 'Traffic detection failed.');
+      drawDetections(img, d);
+
+      $('carTotal').textContent = d.car_count;
+      $('peopleTotal').textContent = d.people_count;
+      $('blueTotal').textContent = d.blue_car_count;
+      $('otherTotal').textContent = d.other_car_count;
+      $('fileStatus').textContent = `${f.name} · ${d.car_count} cars, ${d.people_count} people`;
+
+      const list = $('carList');
+      list.innerHTML = '';
+      if (!d.cars.length) {
+        list.innerHTML = '<p class="minor" style="padding:10px 0">No cars detected in this image.</p>';
+      } else {
+        d.cars.forEach((car, i) => {
+          const row = document.createElement('div');
+          row.className = 'car-row';
+          row.innerHTML = `<span>Car #${i + 1} · <b>${car.color}</b></span><span class="pill ${car.is_blue ? 'redbox' : 'bluebox'}">${car.is_blue ? 'Red Box (Blue Car)' : 'Blue Box (Other)'}</span>`;
+          list.appendChild(row);
+        });
+      }
+    } catch (err) {
+      $('fileStatus').textContent = err.message;
+    }
+  };
+  img.src = url;
+};
+
+async function initStatus() {
+  try {
+    const r = await fetch('/tasks/status', { headers: { 'X-P1': SESSION }, cache: 'no-store' });
+    const d = await r.json();
+    $('statusBadge').textContent = d.task5_ready ? 'Traffic & Car Model Ready' : 'Model Missing';
+    $('statusBadge').className = 'status ' + (d.task5_ready ? 'good' : 'warn');
+  } catch {
+    $('statusBadge').textContent = 'Offline';
+    $('statusBadge').className = 'status warn';
+  }
+}
+initStatus();
+</script>
+</body>
+</html>

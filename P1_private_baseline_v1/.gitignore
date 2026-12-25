@@ -1,0 +1,6 @@
+# Track final baseline model checkpoint + training metadata; ignore intermediate epoch weights
+training/epoch_001.keras
+training/epoch_002.keras
+training/epoch_003.keras
+training/epoch_004.keras
+training/resume.weights.h5

@@ -1,0 +1,16 @@
+{
+  "dataset": "duyan2803/vqa-cars-balanced-color (YOLOv8n cropped)",
+  "samples": 1635,
+  "classes": [
+    "Black",
+    "Blue",
+    "Brown/Beige",
+    "Green",
+    "Grey/Silver",
+    "Red",
+    "White",
+    "Yellow/Orange"
+  ],
+  "best_model": "hgb",
+  "test_accuracy_8class": 0.6575
+}

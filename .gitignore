@@ -1,0 +1,47 @@
+# Python / Virtual Environment
+.venv/
+__pycache__/
+*.py[cod]
+*.tmp
+
+# Jupyter
+.ipynb_checkpoints/
+Untitled.ipynb
+
+# Large Raw Datasets (stored separately in Google Drive dataset bundle)
+UTKFace/
+P1_datasets/
+P1_Drive_Datasets/
+
+# Local runtime state & private exports
+__pycache__/
+P1_App/**/__pycache__/
+P1_scripts/__pycache__/
+P1_App/.active*
+P1_App/**/.p1_keras/
+P1_private_visits/*.csv
+*.p1mem
+
+# Older intermediate P1 course builds & launchers (superseded by P1_App/7.0.0 + Start P1 v7.0.0.cmd)
+P1_fast/
+P1_files/
+P1_v4/
+P1_App/6.*/
+P1_App/Tracking-*/
+P1_App/Video-*/
+P1_App/face-detection-*/
+P1_App/current.json
+P1_App/launcher-v1.py
+643.cmd
+Open P1.cmd
+P1_Tracking_*.cmd
+P1_Video_*.cmd
+Run P1 Fast.cmd
+Setup-P1.cmd
+Start P1 Studio.cmd
+Start P1 v4.0.0.cmd
+Start P1.cmd
+Update P1 Studio.cmd
+P1_Live_Demo.html
+P1_Studio.py
+Readme_P1.txt

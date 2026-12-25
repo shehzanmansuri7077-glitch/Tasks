@@ -1,0 +1,1790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Portraits &amp; visits · P1 Studio v7.0.0</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{font-family:'Segoe UI',system-ui,sans-serif;color:#20243a;background:#f5f6fb;--accent:#5542c8;--pale:#f0edff;--ink:#20243a;--muted:#61677e;--rule:#e1e4ee;--green:#09644d;--mint:#e0f6ed}
+html{font-size:15px}
+body,p,h1,h2,h3{margin:0}
+body{line-height:1.45}
+[hidden]{display:none!important}
+svg{display:block}
+button,input,select{font:inherit;color:inherit}
+button,a,select,input{outline-offset:4px}
+button,a,select{cursor:pointer}
+button,select,input{background:#fff;border:1px solid #dadeea;border-radius:10px;font-size:14px;padding:10px 15px;font-weight:600}
+button:hover:not(:disabled),select:hover{background:#f7f7fc;border-color:#aba5ca}
+button:disabled{opacity:.48;cursor:default}
+button,.inline,.nav,.name,.tools,.tabs,.status,.heading,.actions,.hrow,.numbers,.controls,.caption,.savebar,footer,.source{display:flex;align-items:center;gap:10px}
+button{justify-content:center;white-space:nowrap}
+button.primary{background:var(--accent);color:white;border-color:var(--accent)}
+button.primary:hover:not(:disabled){background:#4633b7}
+.quiet{background:transparent;color:var(--muted);border:1px solid transparent;padding:8px 9px}
+.small{font-size:13px}
+.icon{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+header{background:white;border-bottom:1px solid var(--rule)}
+.nav,main{max-width:1170px;width:92%;margin:auto}
+.nav,.hrow,.heading,.actions,.caption,.savebar{justify-content:space-between}
+.nav{min-height:70px;flex-wrap:wrap}
+.name{font-weight:750;letter-spacing:-.45px;font-size:18px}
+.brand{background:var(--accent);width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:white}
+.brand svg{width:25px;height:25px}
+.tabs{align-self:stretch;gap:16px;flex-wrap:wrap}.tabs a,.tabs span{display:flex;align-items:center;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;padding:4px 3px 1px;font-size:13px;font-weight:600;height:100%;white-space:nowrap}
+.tabs span{color:var(--accent);border-color:var(--accent)}
+.tabs a:hover{color:var(--accent)}
+.status,.tag,.pill{padding:6px 11px;border-radius:50px;font-size:12px;font-weight:650;background:var(--pale);color:var(--accent)}
+.status:before,.dot{content:'';border-radius:50%;width:7px;height:7px;background:currentColor}
+.good,.senior{background:var(--mint);color:var(--green)}
+.warn{background:#fff0d9;color:#88510e}
+.heading{margin:27px 0 20px;gap:16px}
+.eyebrow{font-size:11px;text-transform:uppercase;color:var(--accent);font-weight:750;letter-spacing:1.4px}
+h1{font-size:clamp(30px,3vw,39px);letter-spacing:-1.35px;line-height:1.22;margin:4px 0}
+h2{font-size:20px;letter-spacing:-.55px}
+h3{font-size:15px}
+p,.minor,footer{color:var(--muted)}
+.minor{font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(325px,1fr);gap:20px;align-items:start}
+.card{background:white;border:1px solid var(--rule);border-radius:19px;box-shadow:0 3px 6px #20243803,0 10px 25px #262a4b04;min-width:0}
+.viewer{padding:16px}
+.source{background:#f1f2f8;border-radius:12px;padding:4px;margin-bottom:13px;gap:4px}
+.source button{flex:1 1 auto;background:transparent;color:#60657b;border:1px solid transparent;padding:9px 6px}
+.source button[aria-pressed=true]{background:white;color:var(--accent);border-color:#e1e3ee;box-shadow:0 2px 4px #20243a0b}
+#stage{background:#171d2f;position:relative;border-radius:13px;overflow:hidden;display:grid;place-items:center;aspect-ratio:16/9;isolation:isolate}
+#stage canvas,#stage>svg{position:absolute;width:100%;height:100%;inset:0;object-fit:contain}
+#empty{position:absolute;inset:0;background:linear-gradient(0deg,#13193287,transparent 66%);display:grid;place-content:center;text-align:center;justify-items:center;gap:9px;padding-top:14%}
+#summary{color:#fff;background:#161933ed;border-radius:12px;padding:12px 16px;font-size:clamp(14px,1.4vw,20px);font-weight:650}#empty button{padding:12px 19px;border:1px solid #ffffff40;background:#ffffff;color:#292052;box-shadow:0 5px 30px #0a0d2440}
+#empty button:hover:not(:disabled){background:#f4f1ff}
+#empty p{color:#fff;font-size:13px;font-weight:500;text-shadow:0 1px 6px #141634}
+#playback{position:absolute;top:12px;left:12px;background:#161a30e0;border:1px solid #ffffff23;color:white;font-size:12px;font-variant-numeric:tabular-nums;padding:5px 9px;border-radius:8px}
+.caption,.actions{flex-wrap:wrap}
+.caption{margin-top:12px;font-size:13px;color:var(--muted);gap:6px}
+#speed,#elapsed,.mono{font-variant-numeric:tabular-nums}
+#groupMode{display:flex;gap:11px;align-items:center;cursor:pointer;background:#f5f4ff;padding:11px 13px;margin:12px 0;border-radius:11px;color:#312b67;font-size:14px}
+#groupMode input{margin:0;width:19px;height:19px;flex-shrink:0;accent-color:#5344bf}
+#groupMode small{display:block;color:#524e70;font-size:13px;line-height:1.45}
+#stamp{margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#stamp input{font-weight:400;padding:7px 9px;max-width:100%}
+#actions{margin-top:13px}
+#progress{display:block;width:100%;height:5px;accent-color:var(--accent);margin-top:11px}
+#message{background:#f6f6fb;font-size:13px;border-radius:10px;padding:11px 13px;margin-top:13px;overflow-wrap:anywhere}
+#message.error{background:#fff0e7;color:#902c16}
+aside{padding:20px}
+.numbers{gap:0;margin:20px 0}
+.numbers>div{flex:1;border-left:1px solid var(--rule);padding-left:16px}
+.numbers>div:first-child{border:0;padding:0}
+.numbers strong{font-size:31px;line-height:1.22;display:block;font-weight:680;font-variant-numeric:tabular-nums;letter-spacing:-1px;margin-top:4px}
+.numbers span{color:var(--muted);font-size:13px}
+#seniors{color:var(--green)}
+.rule{background:#f2f0ff;color:#4c3b9d;padding:14px;border-radius:12px;font-size:13px;display:flex;align-items:flex-start;gap:10px}
+.rule b{display:block;font-size:14px;margin-bottom:3px}
+#now{margin-top:19px}
+#people{max-height:208px;overflow:auto;margin-top:8px}
+#people:empty:after{display:block;content:"Detected faces appear here.";font-size:14px;color:var(--muted);padding:15px 0 25px}
+.person{display:flex;gap:8px;align-items:center;font-size:13px;padding:11px 0;border-bottom:1px solid #eeeff6}
+.person b{min-width:37px}.person span:last-child{margin-left:auto}
+.pill{display:inline-block;padding:4px 9px;white-space:nowrap}
+.pill.senior{background:var(--mint);color:var(--green)}
+#hint{font-size:13px;margin-top:14px}
+#log{margin-top:20px;padding:20px 22px}
+.controls,.savebar{flex-wrap:wrap}
+.controls{justify-content:flex-end}
+#log p{font-size:13px;margin-top:4px}
+.table{overflow:auto;max-height:340px;margin:15px 0 4px}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr{border-bottom:1px solid #ebedf5}
+td,th{padding:10px 12px}
+th{font-size:12px;color:var(--muted);background:#f6f7fb;font-weight:600;position:sticky;top:0}
+.note{text-align:center;font-size:14px;color:#747991;padding:23px}
+#saved{color:var(--green);overflow-wrap:anywhere;font-size:13px;margin:10px 0}
+#saved.error{color:#923316}
+footer{font-size:13px;margin:17px 0 30px}
+dialog{border-radius:20px;border:1px solid var(--rule);padding:24px;max-width:min(92vw,530px);color:var(--ink)}
+dialog p{font-size:14px;margin-top:13px}dialog::backdrop{background:#16172a77}dialog b{color:var(--ink)}
+@media(max-width:960px){.grid{grid-template-columns:1fr}main,.nav{width:94%;max-width:760px}.nav{padding:12px 0;gap:8px}.tabs{order:3;width:100%;height:37px;justify-content:center}.caption{align-items:baseline}.heading{margin-top:20px}.numbers>div{padding-left:22px}.heading p{font-size:14px}}
+@media(max-width:580px){.heading{align-items:flex-start;flex-direction:column;gap:9px}.tools .quiet{font-size:0;gap:0}.name{font-size:16px}.tools{gap:1px}.status{font-size:11px;padding:6px 9px}.source button{font-size:13px}.tabs{gap:18px}.viewer{padding:10px}.actions{gap:6px}.actions button{padding:9px 10px}.controls{justify-content:flex-start;gap:8px}.controls select,.controls button{font-size:13px;padding:9px}#log,aside{padding:15px}#empty{padding-top:5%}#empty button{padding:9px 14px}#empty p{font-size:11px}.caption{font-size:12px}#playback{font-size:10px;left:6px;top:6px}}
+html{font-size:16px}
+body{background:#f4f5fa;color:#1d223c}
+header{box-shadow:0 1px 3px #28204805}
+.nav,main{max-width:1210px}
+.status,.tag,.pill,.minor,.eyebrow{font-size:13px}
+h1{font-size:clamp(30px,3vw,38px);letter-spacing:-1.5px}
+h2{font-size:21px}
+.heading{margin:22px 0 18px}
+.heading p{font-size:16px}
+.eyebrow{font-size:12px;letter-spacing:1.15px;margin-bottom:2px}
+.grid{grid-template-columns:minmax(0,1.75fr) minmax(370px,1fr);align-items:stretch}
+.viewer{align-self:start}
+.source button{padding:9px 6px;font-size:15px}
+aside{padding:22px 23px;display:flex;flex-direction:column}
+.explain,#hint,#message,#log p,.numbers span,.person,.caption,#testCase,#people:empty:after{font-size:14px}
+.explain{margin-top:8px}
+.summaryLine{height:1px;background:var(--rule);margin:16px 0 18px}
+#people{margin-top:14px;max-height:220px;min-height:95px}
+#people:empty:after{content:"Portrait estimates appear here when a face is visible.";padding:18px;background:#f7f8fc;border-radius:12px}
+#now{margin:10px 0 0;color:var(--muted)}
+#now h3,#now .minor{font-size:14px;font-weight:450}
+#count{margin-left:4px;color:var(--ink);font-weight:680}
+.person{gap:12px;padding:12px 0;border:0}
+.person+.person{border-top:1px solid #e7e9f2}
+.track{padding:7px 8px;background:#efebff;color:#513cae;font-size:13px;border-radius:8px}
+.older .track{color:var(--green);background:var(--mint)}
+.reading{display:grid;gap:2px}
+.reading strong{font-size:17px;letter-spacing:-.4px}
+.reading span{font-size:14px;color:var(--muted);margin-left:0!important}
+.course{font-size:16px;font-weight:650}
+.numbers{margin:11px 0 8px}
+.numbers strong{font-size:34px}
+#hint{margin-top:5px}
+#testCase{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted)}
+#testCase label{font-weight:600}
+select{appearance:none;background:linear-gradient(45deg,transparent 50%,currentColor 50%) right 18px center/6px 6px no-repeat,linear-gradient(135deg,currentColor 50%,transparent 50%) right 12px center/6px 6px no-repeat,#fff;padding:8px 35px 8px 12px;color:#343957;max-width:100%}
+select:hover{background-color:#f8f7ff}
+#log{padding:19px 22px}
+#log th{font-size:13px}
+#message{padding:12px;background:#f3f1ff;color:#443b7f}
+#message.error,#notice{background:#fff0d9;color:#723a05}
+#notice{border-radius:11px;margin:0 0 15px;padding:12px 17px;font-size:14px}
+#stage{background:#272345}
+#stage #feed{width:1px;height:1px;position:absolute}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.nav,main{max-width:760px}.tabs{order:3}.numbers{margin-bottom:8px}.heading{margin-top:18px}aside{padding:18px}}
+@media(max-width:580px){.source button{font-size:14px}.controls select{padding-right:32px}.tabs{gap:15px}.viewer{padding:11px}#log{padding:16px}.name{gap:6px}.brand{width:30px;height:30px}.nav{gap:6px}.tools{gap:0}.status{font-size:12px}.tools .quiet{padding-inline:6px}.source .icon{display:none}.heading p{font-size:15px}#testCase label{font-size:13px}#testCase select{max-width:100%}.minor{font-size:12px}.person{gap:8px}}
+
+#stage:has(#empty:not([hidden])) #art{display:none!important}
+#stage:has(#empty:not([hidden])){background:radial-gradient(ellipse at 50% 85%,#423678,#241f45 83%)}
+#empty{padding:8% 18px 0}
+#empty button{font-size:17px;color:#463398}
+#empty button:disabled{opacity:.74}
+#empty p{max-width:430px}
+#empty:before{content:"";width:60px;height:42px;border:2px solid #ded8ff;border-radius:9px;background:linear-gradient(90deg,transparent 45%,#ded8ff 45% 55%,transparent 55%) 50% 50%/20px 19px no-repeat,linear-gradient(#ded8ff,#ded8ff) center/19px 2px no-repeat;margin-bottom:9px}
+#stage #empty:has(#summary:not([hidden])):before{display:none}
+#photo{color:var(--accent)}
+@media(max-width:650px){.source{display:grid;grid-template-columns:repeat(2,1fr)}#empty{padding:8px;gap:5px}#empty:before{display:none}#empty p{font-size:12px}#empty button{font-size:14px;padding:10px}}
+#holding{margin-top:9px;padding:9px 12px;border-radius:10px;background:#f3f1ff;color:#50418d;font-size:13px}
+#people .reading span{font-size:13px}
+#people .pending .reading strong{font-size:15px;color:#595471}
+#people .pending .course{font-size:13px;color:var(--accent)}
+#log .skip td:not(:last-child){color:#767b8c;text-decoration:line-through}
+#log .reviewBtn{display:inline-flex;padding:5px 9px;font-size:13px;margin-left:8px}
+#log .reviewFlag{color:#875111;font-size:13px}
+#log td{padding:8px 10px}
+#log .reviewBtn:disabled{opacity:.65}
+#recorded:invalid{outline:2px solid #bc6522}
+#memoryPanel{margin-top:18px;padding:20px}#memoryPanel p{font-size:14px;line-height:1.5;color:#535970;margin:5px 0}#memoryPanel h2{font-size:19px}#memoryBox .controls{margin-top:16px}#memoryError{color:#8a4705}#memoryBox input[type=checkbox]{vertical-align:middle}
+#visitCheck{width:min(94vw,720px);max-width:94vw;max-height:94vh;overflow:auto;padding:clamp(14px,3vw,24px);box-shadow:0 18px 90px #14103744}
+#visitCheck::backdrop{background:#10152bbf}
+#visitCheck .checkTop{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:750;color:#5542b7;letter-spacing:1px;margin:0 0 8px}
+#visitCheck h2{margin:0;color:#1e2340;font-size:clamp(19px,3vw,24px)}
+#visitCheck p{line-height:1.48;margin:9px 0;color:#373b58}
+#checkFrame{display:block;width:100%;height:auto;max-height:43vh;object-fit:contain;background:#0d1428;border-radius:12px}
+#visitCheck .controls{margin:16px 0 10px;display:flex;gap:9px;flex-wrap:wrap}
+#visitCheck button{min-height:42px;flex-grow:1;white-space:normal}
+#visitCheck small,.checkedVisit{display:block;color:#515572;font-size:12px;line-height:1.5}
+#visitCheck button:focus-visible{outline:3px solid #9284ee}
+#visitCheck button:disabled{opacity:.55}
+
+#sealGroup{margin-top:9px;color:#383091;background:#f4f3ff;border-color:#cdc8f7}
+#reviewResult{line-height:1.5;color:#383091}
+#reuseChoice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#f4f3ff;padding:12px;border-radius:12px}
+#reuseChoice select{min-width:145px;flex:1;max-width:100%;padding:8px;border-radius:8px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true"><defs>
+<symbol id="brand" viewBox="0 0 24 24"><path d="M3 8V4h4M17 4h4v4M3 16v4h4m10 0h4v-4"/><circle cx="12" cy="10" r="3"/><path d="M7 17c1-4 9-4 10 0"/></symbol>
+<symbol id="cam" viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="14" rx="3"/><path d="m15 10 6-3v10l-6-3"/></symbol>
+<symbol id="film" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m10 8 6 4-6 4z"/></symbol>
+<symbol id="saveIcon" viewBox="0 0 24 24"><path d="M4 15v5h16v-5m-8-12v12m-5-5 5 5 5-5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8c-.8.4-1 1-1 2M12 17h.01"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="m12 3 8 3v5c0 5-3 8-8 10-5-2-8-5-8-10V6zM8 12l3 3 5-6"/></symbol>
+<symbol id="sampleicon" viewBox="0 0 24 24"><path d="m12 3 2.6 6.4L21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6z"/></symbol>
+</defs></svg>
+<header><div class="nav">
+<div class="name"><div class="brand"><svg class="icon"><use href="#brand"/></svg></div>P1 Studio <span class="minor">v7.0.0</span></div>
+<nav class="tabs"><a id="portrait" href="./portrait.html">Task 1 · Hair &amp; Gender</a><span aria-current="page">Task 2 · Senior Visits</span><a href="./voice.html">Task 3 · Voice</a><a href="./sign.html">Task 4 · Sign Language</a><a href="./traffic.html">Task 5 · Car Colour</a><a href="./nationality.html">Task 6 · Nationality</a></nav>
+<div class="tools"><span class="status" id="ready">Starting model</span><button class="quiet" id="openHelp" aria-label="Help"><svg class="icon"><use href="#help"/></svg>Help</button></div>
+</div></header>
+<main>
+<section class="heading"><div><h1>Portraits &amp; visits</h1><p>Choose a photo for one portrait, or use a camera or video to run both tasks.</p></div></section>
+<div id="notice" role="alert" hidden></div><div class="grid"><section class="card viewer">
+<div class="source"><button id="photo"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m4 17 5-4 3 2 4-5 5 6"/></svg>Photo</button><button id="sample" aria-pressed="false"><svg class="icon"><use href="#brand"/></svg>Example</button><button id="camera" aria-pressed="true"><svg class="icon"><use href="#cam"/></svg>Camera</button><button id="clip" aria-pressed="false"><svg class="icon"><use href="#film"/></svg>Video file</button></div>
+<label id="groupMode" hidden><input id="group" type="checkbox" autocomplete="off">
+<span><b>Manual group confirmation mode (optional)</b><small>Off by default for automatic store counting. Enable only if you want to manually confirm returning visitors via popup and lock a fixed group.</small></span></label>
+<div id="stage">
+<svg viewBox="0 0 800 450" id="art" role="img" aria-label="Illustrated shop entrance">
+<defs>
+<linearGradient id="wall" x2=".9" y2="1"><stop stop-color="#454067"/><stop offset="1" stop-color="#232441"/></linearGradient>
+<linearGradient id="sky" x2=".1" y2="1"><stop stop-color="#a5b0dc"/><stop offset="1" stop-color="#f6d8bf"/></linearGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#655b83"/><stop offset="1" stop-color="#353153"/></linearGradient>
+<linearGradient id="shirt" x2="1" y2=".8"><stop stop-color="#b4a2ff"/><stop offset="1" stop-color="#6753b7"/></linearGradient>
+<pattern id="shelf" width="120" height="85" patternUnits="userSpaceOnUse"><path d="M0 79h120v6H0" fill="#151830"/><path d="M7 29h22v49H7zm52-8h20v57H59z" fill="#8582ae"/><path d="M32 42h21v36H32zm52-5h26v41H84z" fill="#d39b83"/></pattern>
+</defs>
+<path fill="url(#wall)" d="M0 0h800v450H0z"/><path d="M0 320h800v130H0" fill="url(#floor)"/>
+<g opacity=".55"><path fill="#2e304c" d="M145 30h510v300H145z"/><path fill="url(#sky)" d="M162 45h476v273H162z"/>
+<path d="M160 242q70-87 158-48 59 34 128 2 104-71 196-15v140H160" fill="#8884a3"/>
+<circle cx="493" cy="128" r="46" fill="#fbe2cc"/><path d="M156 124h488m-246-83v280M268 41v280M530 41v280" stroke="#343455" stroke-width="9"/>
+<path d="M0 81h131v261H0m670-260h130v259H670" fill="url(#shelf)" opacity=".7"/>
+<path d="m162 322-103 128h680L633 322z" fill="#edd8da" opacity=".16"/><path d="M0 374h800M396 321v129m-127-129-51 129m312-129 51 129" stroke="#b1a9d1" stroke-width="2" opacity=".32"/></g>
+<g fill="#24253f"><path d="M70 0v59m655-59v59" stroke="#24253f" stroke-width="4"/><path d="M32 71q37-64 76 0zm655 0q37-64 76 0z"/></g>
+<g fill="#f1d4bd"><ellipse cx="70" cy="71" rx="38" ry="4"/><ellipse cx="725" cy="71" rx="38" ry="4"/></g>
+<g id="figures">
+<path d="M73 450q1-128 52-154l94-37h48l81 39q46 28 53 152" fill="url(#shirt)"/>
+<path d="m213 221-4 49 33 36 33-37-5-54" fill="#aa6b58"/>
+<path d="M180 151q-6 79 60 100 58-9 60-94 0-83-61-83t-59 77" fill="#c99177"/>
+<path d="M176 176q-23-75 24-99 60-41 99 6 27 21 3 88l-10-38-13-18q-27 27-88 26l-5 34" fill="#2b243f"/>
+<path d="M209 174h12m39 0h12m-45 40q12 8 27 0" stroke="#593933" fill="none" stroke-linecap="round" stroke-width="5"/>
+<path d="m156 288 50-24 35 43-34 38zm120-24 45 24-52 57-28-38" fill="#dacfff"/>
+<path d="M420 450q0-103 49-128l69-30h65l78 30q49 28 55 128" fill="#50a69e"/>
+<path d="M535 254v44q27 28 61 0l-2-49" fill="#cf8862"/>
+<path d="M500 190q4 95 67 93 57-3 61-88t-62-83q-66 0-66 78" fill="#efb891"/>
+<path d="M500 209q-31-48 2-87 15-28 42-14 36-36 70 2 43 26 15 95l-7-40q-69 8-97-17l-19 25" fill="#d8d8e9"/>
+<g fill="none" stroke="#403953" stroke-width="5"><circle cx="537" cy="203" r="21"/><circle cx="593" cy="203" r="21"/><path d="M558 201h14m-21 43q16 9 28 0"/></g>
+<path d="m480 319 49-22q31 39 76 0l50 22-60 131h-58" fill="#287f80"/>
+</g>
+<g id="exampleBoxes" style="display:none" font-family="Segoe UI, sans-serif" font-size="17" font-weight="bold">
+<g stroke-width="4" fill="none"><rect x="151" y="56" width="175" height="207" rx="9" stroke="#cdc0ff"/><rect x="476" y="92" width="177" height="208" rx="9" stroke="#70f5ce"/></g>
+<rect x="149" y="33" width="173" height="32" rx="6" fill="#483ca5"/><rect x="451" y="69" width="230" height="32" rx="6" fill="#086b58"/>
+<text id="sampleAge" x="162" y="55" fill="white">V001 · 24 yrs</text><text x="459" y="91" fill="white">V002 · 68.5 yrs · Over 60</text>
+</g>
+</svg>
+<video id="feed" muted playsinline hidden></video>
+<canvas id="display" hidden></canvas>
+<div id="empty"><div id="summary" hidden></div><button id="start" disabled>Start camera</button><p id="prompt">Use only with permission from everyone on camera.</p></div>
+<span id="playback" hidden></span>
+</div>
+<input type="file" id="file" accept="video/mp4,video/webm" hidden>
+<progress id="progress" value="0" max="1" hidden></progress>
+<div class="caption"><span id="elapsed">Waiting for input</span><span id="speed"></span></div>
+<div id="testCase" hidden><label for="case">Example</label><select id="case"><option value="24">24 years · short hair</option><option value="30">30 years · short hair</option><option value="31">31 years · original label</option><option value="60">60 years · exactly at cutoff</option><option value="60.01">60.01 years · above cutoff</option></select></div>
+<div id="stamp" hidden><label for="recorded" class="minor">Next clip start · optional, local time</label><input type="datetime-local" step="1" id="recorded" autocomplete="off"></div>
+<button id="another" type="button" style="margin-top:12px" hidden>Choose another video</button>
+<div id="actions" class="actions" hidden><button id="pause">Pause</button><button id="stop">End session</button></div>
+<p id="message" role="status">Starting your saved model. Try the sample while you wait.</p>
+<p id="reviewResult" role="status" hidden class="explain"></p>
+<button type="button" hidden id="sealGroup" title="Stop adding visits for the rest of this clip. Clear matches still use saved results.">Lock group</button>
+</section>
+<aside class="card"><div class="hrow"><div><div class="eyebrow">Task 1</div><h2>Portrait results</h2></div><span id="session" class="tag">Idle</span></div>
+<p class="explain">Ages 20–30 use visible hair. Other ages keep the original model label.</p>
+<div id="people" aria-live="off"></div>
+<div class="hrow" id="now"><h3>In frame <b id="count">0</b></h3><span class="minor" id="frame"></span></div>
+<div id="holding" role="status" hidden></div><div class="summaryLine"></div>
+<div class="eyebrow">Task 2</div><h2>Visitor counts</h2>
+<div class="numbers"><div><span>Confirmed visits</span><strong id="total">0</strong></div><div><span>Over 60</span><strong id="seniors">0</strong></div></div>
+<p id="hint">After a shared gap, IDs wait for three samples. “Check ID” means a match is uncertain. Only confirmed visitors receive numbers.</p></aside></div>
+<section class="card" id="log">
+<div class="savebar"><div><h2>Visit log</h2><p id="logNote">Each row records the estimate at confirmation.</p></div>
+<div class="controls"><select id="filter" aria-label="Log filter"><option value="all">All visits</option><option value="senior">Seniors only</option></select><button id="save" class="primary" disabled><svg class="icon"><use href="#saveIcon"/></svg>Save CSV</button><button id="reset" class="quiet" disabled>Clear log</button></div></div>
+<p class="explain">Task 1 uses the hair rule at ages 20–30. The CSV keeps the original model label. Single estimates stay flagged for review. Check ID continuity separately.</p>
+<p id="saved" role="status" hidden></p>
+<div class="table" tabindex="0" aria-label="Visit rows"><table><thead><tr><th>Visit</th><th>Age estimate</th><th>Task 1 result</th><th>Model label</th><th>Senior</th><th>Visit time</th><th>Source</th><th>Review</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p id="folder">Save CSV writes a new file to C:\P1\P1_private_visits. Closing the page clears unsaved rows.</p>
+</section>
+<dialog id="visitCheck" aria-labelledby="visitCheckTitle" aria-describedby="checkEvidence">
+  <div class="checkTop"><span>VIDEO • TASK 2</span><span id="checkAt"></span></div>
+  <h2 id="visitCheckTitle">Check this visitor</h2>
+  <p id="checkEvidence"></p>
+  <canvas id="checkFrame" width="1" height="1" aria-label="Current frame. The possible new visitor has a yellow outline with a question mark."></canvas>
+  <p><b>Did the person in yellow turn back?</b> Reuse their ID if you recognise them. Only add someone you know is new.</p>
+  <div id="reuseChoice" hidden><label for="pickSaved">Saved ID</label><select id="pickSaved"></select><button type="button" id="linkSaved" class="primary" disabled>Reuse result</button></div>
+  <div class="controls">
+    <button type="button" id="checkSkip" autofocus>Unsure</button>
+    <button type="button" id="checkKnown">Already counted</button>
+    <button type="button" id="checkAdd">Add new visitor</button>
+  </div>
+  <small>Only Add new visitor requests an estimate. Already counted and Unsure leave the box unassigned. IDs in use cannot be assigned twice.</small>
+</dialog>
+<section class="card" id="memoryPanel">
+<div class="savebar"><div><h2>Visitor memory</h2><p id="memoryState" role="status">On for this session. A match reuses the first result and keeps one visit.</p></div>
+<div class="controls"><button type="button" id="openMemory">Open memory</button><button type="button" id="writeMemory">Save memory</button><button type="button" id="forgetMemory" hidden>Unload</button></div></div>
+<input type="file" accept=".p1mem" hidden id="memFile">
+<p class="explain">Optional across sessions. With consent, save a protected file after stopping, then open it before the next session. Keep this file private. CSV is a separate report.</p>
+</section>
+<dialog id="memoryBox" aria-labelledby="memoryTitle">
+<form id="memoryForm">
+<h2 id="memoryTitle">Visitor memory</h2>
+<p>The file contains appearance features for matching, visitor IDs, age estimates, model labels and hair results. It contains no video frames. A match may be wrong. Use only with permission.</p>
+<p><label>Private passphrase · at least 12 characters<input type="password" id="keyText" minlength="12" maxlength="256" required autocomplete="new-password" style="display:block;width:100%;padding:11px;margin:9px 0;border-radius:9px;border:1px solid #888"></label></p>
+<p>Keep the passphrase safe. It cannot be recovered here. Delete the file when you no longer need it.</p>
+<p><label><input id="consented" type="checkbox" required> Everyone included agreed to saving and reusing their results.</label></p>
+<p id="memoryError" role="status"></p>
+<div class="controls"><button type="button" id="memCancel">Cancel</button><button type="submit" class="primary" id="commitMemory">Save</button></div>
+</form>
+</dialog>
+<footer><svg class="icon"><use href="#shield"/></svg>Local processing only. Age and dataset labels are estimates. Use this for practice with consent. Never use it to decide access, discounts or eligibility.</footer>
+</main>
+<dialog id="info"><div class="hrow"><h2>Using P1 Studio</h2><button id="closeHelp">Close</button></div>
+<p><b>Start with a sample.</b> The illustration uses invented ages, hair and model labels. Change the example to test each cutoff. They exercise the visit log without using a model or camera. Sample exports carry a sample label.</p>
+<p><b>Camera or video.</b> Use a well-lit frontal view of up to eight people with permission. Choose MP4 or WebM for a file. The video is sampled four times per second of clip time when possible. The camera runs at the speed of this PC. The picture and its boxes update together.</p>
+<p><b>One visit per person.</b> New visitors need three matching sightings. P1 compares the current view with this session’s visitors before requesting an estimate. After a result is stored, a clear return uses the same ID, original age, label and hair result. The count stays unchanged. A weak match may say Check ID. Different people can look similar and the same person may look different, so verify the log.</p>
+<p><b>Video files with Same group on.</b> Three clear sightings in five samples establish a candidate. The first group receives one estimate each, from the clearest of those samples. Age and label stay flagged because one reading cannot establish agreement. A wrong estimate stays wrong. A clear return reuses the saved ID and original values. An uncertain box stays unassigned. Choose a saved ID only when sure, or Add new visitor only for a different person. Lock group stops all new estimates and additions for this clip. Leave it unlocked until everyone is recorded.</p>
+<p><b>Timing.</b> Time to lock starts at the first qualifying sample and excludes manual review. It does not include delays before detection. Keep the two-second target separate from this measure. Turn group mode off for changing visitors. Camera and group-off videos use the earlier multi-reading method.</p>
+<p><b>Across sessions.</b> Save memory after stopping to export up to 1,000 profiles with usable matching features. Use Open memory before the next clip or camera session. IDs carry over and the count starts at zero for that session. A saved visitor adds one row on first sighting only. Excluded rows are omitted when saving. The protected file is separate from the CSV. Unload drops the imported list for future sessions. Delete saved files separately.</p>
+<p><b>Time.</b> Camera rows use your PC clock. Video uses elapsed time unless you enter the recording start in your local time zone before opening the clip. No file creation or upload date is assumed.</p>
+<p><b>Accuracy.</b> The original model can underestimate older ages. The course dataset has two labels, which do not establish a person's gender identity. The hair rule affects Task 1 only. Short hair selects Male, long hair selects Female, and an unclear view needs review. These are exercise rules.</p>
+<p><b>Privacy.</b> No photos or video are written by this app. Keep exported CSVs private and outside any shared or synced folder. Stop before switching tasks and save any rows you want to keep.</p>
+</dialog>
+<script>
+'use strict';
+const SESSION='__P1_SESSION__';
+const local=SESSION.length>28 && location.hostname==='127.0.0.1';
+// Begin shared tracking
+// The only age decision. Preserve the checkpoint's original label separately.
+function route(age, label, hair) {
+  if(!Number.isFinite(age)||age<0||![0,1].includes(label))return {label:null,branch:'missing'};
+  if(age<20||age>30)return {label,branch:'base'};
+  return {label:hair==='Long'?1:hair==='Short'?0:null,branch:'hair'};
+}
+// Sample relative to a frontal face box. Follow colour connected to the top of
+// the head down each side. Insufficient framing or contrast yields no decision.
+function hairCheck(pixels,w,h,box) {
+  const [x,y,s]=box, unsure=why=>({hair:'Unclear',why});
+  if(s<50||x<.32*s||x+1.32*s>w||y<.28*s||y+1.34*s>h)
+    return unsure('Include the crown, both sides and shoulders.');
+  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+  const at=(u,v)=>{
+    const i=4*(Math.min(h-1,Math.max(0,Math.round(y+v*s)))*w+Math.min(w-1,Math.max(0,Math.round(x+u*s))));
+    return [pixels[i],pixels[i+1],pixels[i+2]];
+  };
+  const mid=arr=>[0,1,2].map(k=>arr.map(a=>a[k]).sort((a,b)=>a-b)[Math.floor(arr.length/2)]);
+  const patch=(u,v)=>mid([at(u,v),at(u-.02,v),at(u+.02,v),at(u,v-.02),at(u,v+.02)]);
+  const skin=mid([patch(.22,.55),patch(.76,.55),patch(.5,.47)]);
+  // Exclude background and forehead when the detector shifts the crown up or down.
+  const surround=mid([-.30,1.30].flatMap(u=>[-.2,0,.18,.38].map(v=>patch(u,v))));
+  const bands=[-.23,-.17,-.11,-.05,.01,.07].map(v=>{
+    const strip=[.26,.38,.5,.62,.74].map(u=>patch(u,v));
+    const tone=mid(strip);
+    return {tone,coverage:strip.filter(c=>dist(c,tone)<46).length,
+      separation:Math.min(dist(tone,skin),dist(tone,surround))}
+  });
+  const candidates=bands.filter(b=>b.coverage>=3&&b.separation>=36);
+  if(candidates.length<2)return unsure('The crown is hard to separate from its surroundings.');
+  const crown=mid(candidates.map(b=>b.tone));
+  if(dist(crown,skin)<38)return unsure('Too little contrast at the crown.');
+  const tol=Math.min(66,Math.max(30,dist(crown,skin)*.50));
+  function trace(dir) {
+    const dot=(u,v)=>patch(dir===1?u:1-u,v);
+    let run=0,last=-1,base=0,bg=0,gap=0,late=0,prior=null;
+    for(let j=0;j<=38;j++) {
+      const v=-.2+.04*j;
+      if(dist(dot(-.32,v),crown)<tol)bg++;
+      let start=-1,span=0,center=0;
+      for(let k=0;k<=20;k++){
+        const u=-.28+k*.025;
+        const hit=k<20&&u<=(v<.22?.22:.10)&&dist(dot(u,v),crown)<tol;
+        if(hit&&start<0)start=k;
+        if(!hit&&start>=0){
+          let c=(start+k-1)/2;
+          if(k-start>span&&(prior===null||Math.abs(c-prior)<=7)){span=k-start;center=c}
+          start=-1;
+        }
+      }
+      if(span>=3){
+        if(j<13)base++;
+        if(j>=27)late++;
+        if(gap<=2||last<0){run++;last=j;prior=center;gap=0}
+      } else if(last>=0)gap++;
+    }
+    if(bg>=17||base<5)return 'unknown';
+    if(last>=35&&run>=31)return 'long';
+    if(last>=7&&last<=26&&late<4&&gap>=4)return 'short';
+    return 'unknown';
+  }
+  const sides=[trace(1),trace(-1)];
+  if(sides.includes('long'))return {hair:'Long',why:'A continuous band reaches below the chin.'};
+  if(sides.every(x=>x==='short'))return {hair:'Short',why:'Both visible sides end above the chin.'};
+  return unsure('Try a plain background and even light.');
+}
+
+// Keep the actual model crop fixed. Only vary the hair sampling regions.
+// Weak or divided evidence leaves the hair outcome open for review.
+// Conservative second check for a visible gap between crown and shoulders.
+// Only a uniform, contrasting surround and two clear side gaps can qualify.
+function exposedSides(px,w,h,box){
+  const [x,y,s]=box;
+  const point=(u,v)=>{
+    const i=4*(Math.round(y+v*s)*w+Math.round(x+u*s));
+    return [px[i],px[i+1],px[i+2]];
+  };
+  const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+  const levels=[.24,.35,.45,.54,.63,.72,.81,.90];
+  const bg=levels.flatMap(v=>[point(-.265,v),point(1.265,v)]);
+  const med=[0,1,2].map(k=>bg.map(c=>c[k]).sort((a,b)=>a-b)[8]);
+  if(bg.filter(c=>distance(c,med)<34).length<14)return false;
+  const count=(p)=>p.filter(Boolean).length;
+  let top=false;
+  for(let v=-.23;v<=.17;v+=.04){
+    const cap=[.28,.38,.48,.58,.68].map(u=>point(u,v));
+    if(count(cap.map(c=>distance(c,med)>110))>=4 && count(cap.map(c=>distance(c,point(.5,.52))>58))>=4){top=true;break}
+  }
+  if(!top)return false;
+  // Require a visible interior on both sides to reject loose background-only framing.
+  for(const side of [0,1]){
+    const at=(u,v)=>point(side?1-u:u,v);
+    let gap=0,best=0,interior=0;
+    for(let i=0;i<12;i++){
+      const v=.5+i*.035;
+      if(distance(at(.26,v),med)>42)interior++;
+      const clear=[-.22,-.17,-.12,-.07,-.02,.03].map(u=>distance(at(u,v),med)<38);
+      gap=count(clear)>=5?gap+1:0;best=Math.max(best,gap);
+    }
+    if(best<7||interior<6)return false;
+  }
+  return true;
+}
+
+function inspectHair(pixels,w,h,box) {
+  const [x,y,s]=box;
+  const original=hairCheck(pixels,w,h,box);
+  if(s<50 || x<.32*s || x+1.32*s>w-1 || y<.28*s || y+1.34*s>h-1)
+    return {hair:'Unclear',why:'Hair outside the sampling area. Use a wider photo or confirm the hair length below.'};
+  const tests=[original];
+  for(const f of [.92,1.08,1.16,.84]){
+    const side=Math.round(f*s);
+    const test=hairCheck(pixels,w,h,[Math.round(x+(s-side)/2),Math.round(y+(s-side)/2),side]);
+    tests.push(test);
+  }
+  const known=tests.filter(t=>t.hair!=='Unclear');
+  if(known.length>=2 && known.every(t=>t.hair===known[0].hair))return known[0];
+  // An extreme crop can cut off the ends. Require the original and three other views.
+  if(original.hair!=='Unclear'&&known.filter(t=>t.hair===original.hair).length>=4)return original;
+  if(known.some(t=>t.hair==='Long')&&known.some(t=>t.hair==='Short'))
+    return {hair:'Unclear',why:'The visible hair changes with the crop. Check the ends.'};
+  if(!known.some(t=>t.hair==='Long')&&exposedSides(pixels,w,h,box))
+    return {hair:'Short',why:'Visible gaps on both sides against a contrasting background. Verify if hair is tied back.'};
+  return {hair:'Unclear',why:'The hair samples are inconclusive. Use the manual choice if you can see the ends.'};
+}
+
+
+// Local practice. Cross-session matching requires explicit file import.
+const TARGET=5;
+function median(a){const b=[...a].sort((x,y)=>x-y);return b[b.length>>1]}
+function frameCues(pixels,w,h,[x,y,s]){
+  // Three broad clothing patches. Discard missing / cropped observations.
+  const colour=[], at=(i,j)=>4*(j*w+i);
+  if(y+1.71*s<h-1){
+    for(const side of [.13,.5,.87]){
+      const rgb=[[],[],[]];
+      for(const u of [-.09,0,.09])for(const v of [1.33,1.44,1.55,1.66]){
+        const offset=at(Math.round(x+s*(side+u)),Math.round(y+s*v));
+        for(let k=0;k<3;k++)rgb[k].push(pixels[offset+k])
+      }
+      colour.push(...rgb.map(median))
+    }
+  }
+  // Only broad colour above the face box, never a crop or face template.
+  let cap=null;
+  if(y>=s*.23&&s>=50){
+    const bands=[];
+    for(const u of [.31,.5,.69]){
+      const rgb=[[],[],[]];
+      for(const dx of [-.05,0,.05])for(const v of [-.19,-.14,-.09,-.04]){
+        const k=at(Math.round(x+(u+dx)*s),Math.round(y+v*s));
+        for(let z=0;z<3;z++)rgb[z].push(pixels[k+z])
+      }
+      bands.push(...rgb.map(median))
+    }
+    cap=bands
+  }
+  let sharp=0,lit=0;
+  const luminance=k=>(pixels[k]+2*pixels[k+1]+pixels[k+2])/4;
+  for(let i=0;i<10;i++)for(let j=0;j<10;j++){
+    const k=at(Math.round(x+s*(.14+i*.075)),Math.round(y+s*(.14+j*.075)));
+    const a=luminance(k),stride=4*Math.max(1,Math.round(.02*s));
+    sharp+=Math.min(65,Math.abs(luminance(k+stride)-a)+Math.abs(luminance(k+stride*w)-a));
+    if(a>15&&a<244)lit++;
+  }
+  return {cap,shirt:colour.length===9?colour:null,quality:Math.min(1,sharp/1250)*Math.min(1,s/74)*Math.min(1,lit/70)}
+}
+function shadeCost(a,b){
+  if(!a||!b)return null;
+  let cost=[];
+  for(let k=0;k<9;k+=3){
+    let dr=a[k]-b[k],dg=a[k+1]-b[k+1],db=a[k+2]-b[k+2],bias=(dr+dg+db)/3;
+    cost.push(Math.hypot(dr-bias,dg-bias,db-bias,1.27*bias))
+  }
+  return median(cost)
+}
+function displacement(a,b,vx=0,vy=0){
+  const off=(a[2]-b[2])/2;
+  return Math.hypot(a[0]-b[0]+off+vx,a[1]-b[1]+off+vy)/Math.max(a[2],b[2])
+}
+// Fit a short history of box centres. Very short or erratic motion is not predictive.
+// Video only. Never change the cues used for assigning visitor IDs.
+function videoQuality(p,previous,t,step){
+  const base=Number.isFinite(p.quality)?Math.max(0,Math.min(1,p.quality)):1;
+  if(!previous)return base;
+  if(step!==previous.step+1||t-previous.last>700)return base*.25;
+  const [x,y,s]=p.box,[u,v,z]=previous.box;
+  const delta=Math.hypot(x-u+(s-z)*.5,y-v+(s-z)*.5)/Math.max(s,z);
+  const zoom=Math.abs(Math.log(s/z));
+  if(delta>.65||zoom>.36)return base*.28;
+  return base*(delta>.32||zoom>.2?.68:1);
+}
+function decisionBand(age){return age<20?0:age<=30?1:age<=60?2:3}
+// Assign numbers on the first confirmation. A probe can expire without consuming an ID.
+function numberVisit(book,tr){
+  if(tr.confirmedAt!==null && tr.id===null)tr.id=book.next++;
+}
+function scoreOK(p){
+  return Number.isFinite(p.score)&&p.score>=0&&p.score<=1&&p.label===Number(p.score>=.5);
+}
+function sampleEvidence(pool){
+  let sum=0,weight=0,yes=0,no=0,views=[0,0],mass=[0,0];
+  for(const r of pool){
+    const delta=Math.max(-.35,Math.min(.35,r.score-.5)), w=.35+.65*r.q;
+    sum+=delta*w;weight+=w;
+    const i=r.wide?1:0;
+    views[i]+=delta*w;mass[i]+=w;
+    if(delta>=.08)yes++;else if(delta<=-.08)no++;
+  }
+  const label=Number(sum>0), votes=label?yes:no;
+  const conflict=mass.every(m=>m>=1)&&views[0]*views[1]<0&&views.every((s,i)=>Math.abs(s/mass[i])>=.08);
+  // Heuristics for review, not calibrated probabilities.
+  const weak=conflict||Math.abs(sum)<weight*.09||votes<3||votes<Math.ceil((yes+no)*.72);
+  return {label,weak,margin:Math.abs(sum)/weight}
+}
+function videoChoice(inputs,force){
+  const clear=inputs.filter(r=>r.q>=.32);
+  if(!inputs.length||(!force&&clear.length<TARGET))return null;
+  const pool=clear.length?clear:inputs.slice().sort((a,b)=>b.q-a.q).slice(0,3);
+  const ordered=pool.slice().sort((a,b)=>a.age-b.age||b.q-a.q);
+  const low=ordered[(ordered.length-1)>>1],high=ordered[ordered.length>>1];
+  const centre=low.q>=high.q?low:high;
+  const band=decisionBand(centre.age);
+  // Score evidence comes from all clear frames, independent of the age rule.
+  const evidence=sampleEvidence(pool);
+  const near=ordered.filter(r=>decisionBand(r.age)===band&&Math.abs(r.age-centre.age)<=5);
+  const supported=near.filter(r=>r.label===evidence.label&&Math.abs(r.score-.5)>=.08);
+  // Keep a real unrounded pair. A vote can never move the median across a decision cutoff.
+  const selected=supported.sort((a,b)=>Math.abs(a.age-centre.age)-Math.abs(b.age-centre.age)||b.q-a.q)[0];
+  const labelReview=evidence.weak||!selected||clear.length<3;
+  const ageReview=clear.length<5||near.length<Math.ceil(.8*clear.length)||
+    ordered.some(r=>decisionBand(r.age)!==band)||ordered.at(-1).age-ordered[0].age>12;
+  if(!force&&(ageReview||labelReview))return null;
+  const raw=labelReview?centre:selected;
+  return {age:raw.age,label:raw.label,labelReview,ageReview,review:ageReview||labelReview,n:inputs.length};
+}
+function presentation(r,hair){
+  const rule=route(r.age,r.label,hair);
+  const uncertain=rule.branch==='base'&&r.labelReview;
+  return {task1:uncertain?null:rule.label,checkLabel:!!r.labelReview};
+}
+function logSnapshot(book,tr){
+  const f=tr.fixed;
+  const summary=presentation(f,tr.hair||'Unclear');
+  const meta=[+f.ageReview,+tr.ambiguous,tr.returns,tr.longest,f.n,+f.labelReview,summary.task1];
+  if(String(book.audit.get(tr.id))!==String(meta))book.revision++;
+  if(book.audit.get(tr.id)?.[5]!==meta[5])book.csvVersion=(book.csvVersion||0)+1;
+  book.audit.set(tr.id,meta);
+  if(f.review)book.review.add(tr.id);
+}
+function exportVisits(book,rows){
+  return rows.map(([id,time,age,label])=>{
+    const m=book.audit.get(id);
+    if(!m||![0,1].includes(m[5]))throw Error('data');
+    return [id,time,age,label,m[5]]
+  });
+}
+// Coarse local contrast on a grid. No video frames in the visit book.
+function appearance(pixels,w,h,box){
+  const [x,y,s]=box,n=12,g=[],v=[];
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+    const a=x+(.076+j*.077)*s,b=y+(.076+i*.077)*s;
+    let total=0;
+    for(const u of [-.018,.018])for(const z of [-.018,.018]){
+      const k=4*(Math.min(w-1,Math.round(a+u*s))+w*Math.min(h-1,Math.round(b+z*s)));
+      total+=pixels[k]+2*pixels[k+1]+pixels[k+2]
+    }
+    g.push(total/16)
+  }
+  let norm=0;
+  for(let i=1;i<n-1;i++)for(let j=1;j<n-1;j++){
+    const k=i*n+j;
+    const z=g[k]-(g[k-1]+g[k+1]+g[k-n]+g[k+n]+g[k-n-1]+g[k+n+1]+g[k-n+1]+g[k+n-1])/8;
+    const c=Math.max(-50,Math.min(50,z));
+    v.push(c);norm+=c*c
+  }
+  if(norm<900)return null;
+  const scale=120/Math.sqrt(norm);
+  return v.map(q=>Math.round(q*scale))
+}
+function textureDiff(a,b){
+  if(!a||!b)return null;
+  let dot=0,aa=0,bb=0;
+  for(let i=0;i<100;i++){dot+=a[i]*b[i];aa+=a[i]*a[i];bb+=b[i]*b[i]}
+  return 1-dot/Math.sqrt(Math.max(1,aa*bb))
+}
+function memoCue(p){
+  return {v:p.v?.slice()||null,shirt:p.shirt?.slice()||null,cap:p.cap?.slice()||null}
+}
+function remember(tr,p){
+  if(!p.v&&!p.shirt&&!p.cap)return;
+  const q=p.quality??1;
+  if(!tr.best||q>tr.best.q)tr.best={q,cue:memoCue(p)};
+  if(q<.32||tr.fixed||!p.v)return;
+  if(tr.views.some(c=>(textureDiff(c.v,p.v)??1)<.065))return;
+  if(tr.views.length<4)tr.views.push(memoCue(p))
+}
+function cues(tr){
+  return tr.best?[tr.best.cue,...tr.views]:tr.views
+}
+function compareCue(c,p){
+  const cloth=shadeCost(c.shirt,p.shirt),cap=shadeCost(c.cap,p.cap),tex=textureDiff(c.v,p.v);
+  const sameCloth=cloth!==null&&cloth<=32,sameCap=cap!==null&&cap<=27;
+  const clash=(cloth!==null&&cloth>85)||(cap!==null&&cap>78);
+  const both=sameCloth&&sameCap;
+  const strong=tex!==null&&(tex<.16||(tex<.31&&!clash&&(sameCloth||sameCap))||
+               (tex<.47&&both&&cloth<22));
+  const possible=strong||(!clash&&((tex!==null&&tex<.43)||both||
+                 (sameCloth&&tex!==null&&tex<.64)||(tex===null&&(sameCloth||sameCap))));
+  const cost=(tex??.82)+.24*(cloth===null?.55:Math.min(1.6,cloth/70))+
+    .14*(cap===null?.55:Math.min(1.6,cap/60));
+  return {cost,strong,possible,clash,tex,both}
+}
+function separateBoxes(boxes){
+  const kept=[];
+  for(const b of [...boxes].sort((a,b)=>b[2]-a[2])){
+    if(!kept.some(k=>displacement(k,b)<.46))kept.push(b)
+  }
+  return kept.sort((a,b)=>a[0]-b[0])
+}
+function compareVisit(tr,p,t,step){
+  const gap=tr.last===null?Infinity:t-tr.last,elapsed=step-tr.step;
+  const live=elapsed===1&&gap<=1650;
+  const short=elapsed<=15&&gap<=3600;
+  const near=short?displacement(tr.box,p.box):Infinity;
+  const motion=live?displacement(tr.box,p.box,tr.vx,tr.vy):Infinity;
+  const dist=Math.min(near,.78*motion+.22*near);
+  const scores=cues(tr).map(c=>compareCue(c,p));
+  if(short&&tr.latest)scores.push(compareCue(tr.latest,p));
+  const strong=scores.filter(c=>c.strong).sort((a,b)=>a.cost-b.cost)[0];
+  const seen=scores.sort((a,b)=>a.cost-b.cost)[0];
+  const clash=seen?.clash&&(seen.tex==null||seen.tex>.50);
+  const scaled=short&&Math.abs(Math.log(p.box[2]/tr.box[2]))<.46;
+  const smooth=live&&scaled&&!clash&&(
+      dist<.37&&(seen?.tex==null||seen.tex<.96||seen.both)||
+      dist<1.05&&seen&&(seen.possible||seen.tex!==null&&seen.tex<.63));
+  const localReturn=!live&&scaled&&!clash&&near<.82&&seen?.possible&&
+      (seen.both&&seen.tex!==null&&seen.tex<.80||seen.tex!==null&&seen.tex<.42);
+  let cost=Infinity;
+  if(strong)cost=strong.cost+(live?.29*Math.min(1.6,dist):.08);
+  if(smooth)cost=Math.min(cost,.38*dist+.48*(seen?.cost??.94));
+  if(localReturn)cost=Math.min(cost,.34+.24*near+.43*seen.cost);
+  const blank=!p.v&&!p.shirt&&!p.cap;
+  const possible=Number.isFinite(cost)||scores.some(c=>c.possible)||
+    blank||!seen||((p.quality??1)<.22&&!clash)||
+    (short&&near<.84&&!clash&&seen.tex!==null&&seen.tex<.84);
+  return {tr,cost,possible,strong:!!strong,review:localReturn&&!strong}
+}
+function assignVisitors(tracks,people,t,step,sameGroup){
+  const lists=people.map(p=>tracks.map(tr=>compareVisit(tr,p,t,step))
+    .filter(a=>a.possible).sort((a,b)=>a.cost-b.cost));
+  const matched=new Map(),taken=new Set(),pending=new Set(),check=new Set();
+  // Resolve unambiguous pairs first, then reconsider the remaining alternatives.
+  for(let round=0;round<people.length;round++){
+    const best=[];
+    for(const [j,list] of lists.entries()){
+      if(matched.has(j))continue;
+      const free=list.filter(a=>!taken.has(a.tr)&&Number.isFinite(a.cost));
+      if(!free.length||free[1]&&free[1].cost-free[0].cost<.072)continue;
+      best.push({j,...free[0]})
+    }
+    let changed=false;
+    for(const a of best.sort((a,b)=>a.cost-b.cost)){
+      if(taken.has(a.tr)||best.some(b=>b!==a&&b.tr===a.tr&&b.cost-a.cost<.072))continue;
+      matched.set(a.j,a.tr);taken.add(a.tr);changed=true;
+      if(a.review)check.add(a.j)
+    }
+    if(!changed)break
+  }
+  // A stored profile is not an occupant until actually seen in this session.
+  const missing=tracks.some(tr=>tr.confirmedAt!==null&&!taken.has(tr));
+  for(const [j,list] of lists.entries()){
+    const selected=matched.get(j);
+    if(selected?.confirmedAt!=null)continue;
+    if(sameGroup&&missing){pending.add(j);continue}
+    if(selected)continue;
+    if(list.some(a=>!taken.has(a.tr)&&(a.tr.id!==null||Number.isFinite(a.cost)))){
+      pending.add(j);continue
+    }
+    // A box already paired to an ID cannot claim another detection at the same time.
+    if([...matched.keys()].some(k=>displacement(people[j].box,people[k].box)<.60))pending.add(j)
+  }
+  return {matched,pending,check}
+}
+function makeVisitor(){
+  return {id:null,confirmedAt:null,hits:[],last:null,step:-1,first:0,began:null,lockMs:null,box:null,draw:null,
+    logged:false,views:[],best:null,latest:null,readings:[],votes:[],hair:null,fixed:null,
+    longest:0,returns:0,ambiguous:false,reused:false,vx:0,vy:0}
+}
+function viewOf(tr){
+  const r=tr.fixed||tr.readings[0]||{};
+  return {id:tr.id,box:tr.draw,age:r.age??null,label:r.label??null,hair:tr.hair||'Unclear',
+    locked:!!tr.fixed,confirmed:tr.id!==null,review:!!r.review,labelReview:!!r.labelReview,
+    reused:tr.reused,uncertain:!!tr.ambiguous,samples:Math.min(TARGET,tr.readings.filter(a=>a.q>=.32).length)}
+}
+function pendingView(p){return {id:null,pending:true,locked:false,samples:3,box:p.box}}
+function fixVisitor(tr,force){
+  if(tr.fixed||tr.id===null||!tr.readings.length)return;
+  const due=force||tr.readings.length>=7||tr.last-tr.first>=1500||
+    (tr.began!==null&&performance.now()-tr.began>=1350);
+  const f=videoChoice(tr.readings,due);
+  if(!f)return;
+  tr.fixed=Object.freeze(f);
+  tr.lockMs=Math.round(performance.now()-tr.began);
+  tr.hair=tr.hair||'Unclear';
+  tr.readings=[];tr.votes=[];
+}
+function hairVote(tr,value){
+  if(value==='Long'||value==='Short')tr.votes.push(value);
+  const n=tr.votes.length;
+  const yes=tr.votes.filter(v=>v==='Long').length;
+  if(n>=3&&Math.max(yes,n-yes)>=Math.ceil(.75*n))tr.hair=yes>n/2?'Long':'Short'
+}
+class VisitBook{
+  constructor(sameGroup=false,loaded=[]){
+    this.sameGroup=sameGroup;this.rows=[];this.time=-1;this.step=0;
+    this.next=1;this.tracks=[];this.waiting=[];this.audit=new Map();this.review=new Set();
+    this.excluded=new Set();this.revision=0;this.csvVersion=0;this.reuses=0;this.occupancy=[];this.times=new Map();
+    for(const saved of loaded){
+      const tr=makeVisitor();
+      tr.id=saved.id;tr.fixed=Object.freeze({...saved.fixed});tr.hair=saved.hair;
+      tr.views=saved.views;this.tracks.push(tr);this.next=Math.max(this.next,tr.id+1)
+    }
+  }
+  record(tr,force=false){
+    fixVisitor(tr,force);
+    if(!tr.fixed||tr.confirmedAt===null)return;
+    if(!tr.logged){
+      if(this.rows.length>=10000)throw Error('limit');
+      if(tr.lockMs!==null)this.times.set(tr.id,tr.lockMs);
+      let k=this.rows.length;
+      while(k>0&&this.rows[k-1][1]>tr.confirmedAt)k--;
+      this.rows.splice(k,0,[tr.id,tr.confirmedAt,tr.fixed.age,tr.fixed.label]);tr.logged=true
+    }
+    logSnapshot(this,tr)
+  }
+  plan(people,t,started=performance.now()){
+    if(!Number.isSafeInteger(t)||t<=this.time||t>604800000||people.length>8)throw Error('time');
+    const step=this.step+1;
+    const tracks=this.tracks.filter(tr=>tr.id!==null||step-tr.step<=3&&t-tr.last<=1650);
+    const {matched,pending,check}=assignVisitors(tracks,people,t,step,this.sameGroup);
+    const picks=people.map((p,j)=>pending.has(j)?null:matched.get(j)||makeVisitor());
+    const needs=[],settle=new Set();
+    picks.forEach((tr,j)=>{
+      if(!tr||tr.fixed)return;
+      if(tr.id!==null&&tr.readings.length>=3&&(tr.step!==step-1||t-tr.last>850||
+          performance.now()-tr.began>=1350))settle.add(tr);
+      else needs.push(j)
+    });
+    return {people,t,step,tracks,picks,needs,started,check,settle};
+  }
+  preview(plan){
+    return plan.picks.map((tr,j)=>{
+      if(!tr?.fixed)return pendingView(plan.people[j]);
+      return {...viewOf(tr),reused:tr.reused||tr.step!==this.step,box:plan.people[j].box}
+    })
+  }
+  apply(plan,results,hair){
+    const {people,t,step,tracks,picks,needs}=plan;
+    if(step!==this.step+1||results.length!==needs.length)throw Error('data');
+    for(let i=0;i<needs.length;i++){
+      const p=people[needs[i]],r=results[i];
+      if(!r||!scoreOK(r)||!Number.isFinite(r.age)||r.age<0||r.age>150||
+        !Array.isArray(r.box)||r.box.length!==3||p.box.some((a,k)=>r.box[k]!==a))throw Error('data')
+    }
+    this.step=step;this.time=t;this.tracks=tracks;
+    // Sustained simultaneous occupancy, independent of age, labels or raw track IDs.
+    this.occupancy.push(people.length);
+    if(this.occupancy.length>5)this.occupancy.shift();
+    const capacity=this.sameGroup?Math.min(people.length,[...this.occupancy].sort((a,b)=>b-a)[2]||0):Infinity;
+    let present=this.rows.length+tracks.filter(tr=>tr.confirmedAt!==null&&!tr.logged).length;
+    const allow=new Set();
+    // Confirm the longest supported candidates first. A tentative box cannot add
+    // another visit over the simultaneous count when a group member turns away.
+    // An imported, uniquely matched visitor already has a confirmed result.
+    for(const tr of picks.filter(tr=>tr?.fixed&&tr.confirmedAt===null)) {
+      if(!this.sameGroup||present<people.length){allow.add(tr);present++}
+    }
+    const candidates=picks.filter(tr=>tr&&tr.id===null&&tr.hits.filter(s=>step-s<=4).length>=2);
+    for(const tr of candidates.sort((a,b)=>b.hits.length-a.hits.length||a.first-b.first||a.box[0]-b.box[0])){
+      if(present<capacity){allow.add(tr);present++}
+    }
+    for(const tr of plan.settle)this.record(tr,true);
+    const output=[];let next=0;this.waiting=[];
+    for(const [j,tr] of picks.entries()){
+      const p=people[j];
+      if(!tr||tr.fixed&&tr.confirmedAt===null&&!allow.has(tr)){const pending=pendingView(p);output.push(pending);this.waiting.push(pending);continue}
+      const known=!!tr.fixed,first=tr.last===null,back=first||tr.step!==step-1||t-tr.last>850;
+      const q=videoQuality(p,first?null:tr,t,step);
+      if(first){
+        if(!known){this.tracks.push(tr);tr.first=t;tr.began=plan.started}
+        else tr.confirmedAt=t
+      }
+      if(plan.check.has(j))tr.ambiguous=true;
+      if(back&&known){
+        tr.reused=true;tr.returns++;this.reuses++;
+        if(!first)tr.longest=Math.max(tr.longest,t-tr.last)
+      }
+      if(!back){tr.vx=.6*(p.box[0]-tr.box[0])+.4*tr.vx;tr.vy=.6*(p.box[1]-tr.box[1])+.4*tr.vy}
+      else tr.vx=tr.vy=0;
+      tr.draw=back?p.box.slice():p.box.map((v,i)=>.8*v+.2*tr.draw[i]);
+      tr.step=step;tr.last=t;tr.box=p.box.slice();
+      if((p.quality??1)>=.32)tr.latest=memoCue(p);
+      if(!known){
+        const raw=results[next++];
+        remember(tr,p);
+        tr.hits.push(step);tr.hits=tr.hits.filter(s=>step-s<=4);
+        if(tr.id===null&&tr.hits.length>=3&&allow.has(tr)){
+          tr.confirmedAt=t;numberVisit(this,tr)
+        }
+        tr.readings.push({age:raw.age,label:raw.label,score:raw.score,wide:raw.wide,q,t});
+        if(tr.readings.length>9)tr.readings.shift();
+        if(q>=.32&&!tr.hair)hairVote(tr,p.hair??hair?.(p.box))
+      }
+      this.record(tr);output.push(viewOf(tr))
+    }
+    for(const tr of this.tracks)if(tr.step!==step&&!tr.fixed&&tr.id!==null)this.record(tr,true);
+    return output.sort((a,b)=>(a.id??Infinity)-(b.id??Infinity))
+  }
+  observe(people,t,hair){
+    const plan=this.plan(people,t);
+    return this.apply(plan,plan.needs.map(i=>people[i]),hair)
+  }
+  held(){return this.tracks.filter(tr=>tr.logged&&tr.step!==this.step).map(tr=>tr.id).slice(-8)}
+  finalize(){for(const tr of this.tracks)this.record(tr,true)}
+  included(){return this.rows.filter(r=>!this.excluded.has(r[0]))}
+  exportRows(rows){return exportVisits(this,rows)}
+  profiles(){
+    return this.tracks.filter(t=>t.fixed&&!this.excluded.has(t.id)&&cues(t).some(c=>c.v))
+      .map(t=>({id:t.id,fixed:t.fixed,hair:t.hair,views:cues(t).filter(c=>c.v).slice(0,5)}))
+  }
+}
+
+// User controlled, local export. Only typed data is restored.
+function validateRecords(items){
+  if(!Array.isArray(items)||!items.length||items.length>1000)throw Error('memory');
+  const ids=new Set();
+  const vec=(xs,n,lo,hi)=>Array.isArray(xs)&&xs.length===n&&xs.every(v=>Number.isInteger(v)&&v>=lo&&v<=hi);
+  const colour=xs=>xs===null||vec(xs,9,0,255);
+  return items.map(({id,hair,fixed,views})=>{
+    if(!Number.isSafeInteger(id)||id<1||id>1000000||ids.has(id)||!['Long','Short','Unclear'].includes(hair)||
+       !Number.isFinite(fixed.age)||fixed.age<0||fixed.age>150||![0,1].includes(fixed.label)||
+       !Number.isInteger(fixed.n)||fixed.n<1||fixed.n>9||typeof fixed.labelReview!=='boolean'||
+       typeof fixed.ageReview!=='boolean'||!Array.isArray(views)||!views.length||views.length>5)throw Error('memory');
+    ids.add(id);
+    const {age,label,n,labelReview,ageReview}=fixed;
+    return {id,hair,fixed:{age,label,n,labelReview,ageReview,review:labelReview||ageReview},
+      views:views.map(({v,cap,shirt})=>{
+        if(!vec(v,100,-120,120)||!colour(cap)||!colour(shirt)||
+           Math.abs(Math.hypot(...v)-120)>6)throw Error('memory');
+        return {v,cap,shirt}
+      })}
+  })
+}
+async function memoryFile(pass,input,open){
+  const codec=new TextEncoder(),magic=codec.encode('P1MEM640');
+  if(pass.length<12||pass.length>256)throw Error('pass');
+  if(open&&(input.length<53||input.length>6000000||magic.some((n,i)=>input[i]!==n)))throw Error('memory');
+  const salt=open?input.slice(8,24):crypto.getRandomValues(new Uint8Array(16));
+  const iv=open?input.slice(24,36):crypto.getRandomValues(new Uint8Array(12));
+  const secret=await crypto.subtle.importKey('raw',codec.encode(pass),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt},
+    secret,{name:'AES-GCM',length:256},false,[open?'decrypt':'encrypt']);
+  const mode={name:'AES-GCM',iv,additionalData:magic};
+  if(open){
+    const plain=await crypto.subtle.decrypt(mode,key,input.subarray(36));
+    return validateRecords(JSON.parse(new TextDecoder().decode(plain)))
+  }
+  const bytes=codec.encode(JSON.stringify(validateRecords(input)));
+  const encrypted=await crypto.subtle.encrypt(mode,key,bytes);
+  const result=new Uint8Array(36+encrypted.byteLength);
+  result.set(magic);result.set(salt,8);result.set(iv,24);result.set(new Uint8Array(encrypted),36);
+  return result
+}
+
+// End shared tracking
+
+const $=id=>document.getElementById(id);
+const text=(id,value)=>{$(id).textContent=String(value)};
+const show=(id,on)=>{$(id).hidden=!on};
+const message=(s,error=false)=>{text('message',s);$('message').className=error?'error':''};
+const srcNames={sample:'Sample',camera:'Camera',video:'Video'};
+const names=['Male','Female'];
+const visitId=n=>n==null?'…':'V'+String(n).padStart(3,'0');
+function ageText(age){
+  const r=+age.toFixed(2);
+  if(r===60&&age!==60)return age>60?'>60':'<60';
+  if(r===20&&age<20)return '<20';
+  if(r===30&&age>30)return '>30';
+  return String(r)
+}
+function duration(ms){
+  const p=n=>String(n).padStart(2,'0');
+  return [p(Math.floor(ms/3600000)),p(Math.floor(ms/60000)%60),p(Math.floor(ms/1000)%60)].join(':')+'.'+String(ms%1000).padStart(3,'0')
+}
+function stamp(time){return new Date(time).toLocaleString(undefined,{hour12:false})+'.'+String(time%1000).padStart(3,'0')}
+function validate(people,w,h){
+  if(!Array.isArray(people)||people.length>8)throw Error('data');
+  for(const person of people){
+    if(!person||!Number.isFinite(person.age)||person.age<0||person.age>150||
+       ![0,1].includes(person.label)||!scoreOK(person)||typeof person.wide!=='boolean'||!Array.isArray(person.box)||person.box.length!==3||
+       !person.box.every(Number.isInteger))throw Error('data');
+    const [x,y,s]=person.box;
+    if(x<0||y<0||s<36||x+s>w||y+s>h)throw Error('data')
+  }
+  return people
+}
+const player=$('feed'), screenCanvas=$('display'), buf=document.createElement('canvas');
+const ctx=buf.getContext('2d',{willReadFrequently:true}), view=screenCanvas.getContext('2d');
+const tab='V'+Array.from(crypto.getRandomValues(new Uint32Array(3))).join('-');
+let mode='camera',ready=false,availability='Starting your saved model. Try the sample while you wait.';
+let run=null,session=null,seq=0,saving=false,manualOnly=false;
+function portraitSource(source){
+  if(!run&&!saving&&okayToClear())location.assign('./portrait.html#'+source)
+}
+function sourceTab(source){
+  if(manualOnly)return portraitSource(source);
+  idle(source)
+}
+let loadedProfiles=[],chosenFile=null;
+function memoryButtons(){
+  const busy=!!run||saving;
+  $('openMemory').disabled=busy;
+  $('writeMemory').disabled=busy||!session||session.source==='sample'||!session.book.rows.length;
+  $('forgetMemory').hidden=!loadedProfiles.length;
+  $('forgetMemory').disabled=busy;
+}
+function requestMemory(file){
+  if(run||saving)return;
+  if(file){
+    loadedProfiles=[];
+    text('memoryState','No saved profiles selected. Open a protected file to reuse earlier results.');
+    memoryButtons()
+  }
+  chosenFile=file;
+  text('memoryTitle',file?'Open visitor memory':'Save visitor memory');
+  text('commitMemory',file?'Open for next session':'Save protected file');
+  $('keyText').value='';$('consented').checked=false;
+  $('keyText').autocomplete=file?'current-password':'new-password';
+  text('memoryError','');$('memoryBox').showModal();$('keyText').focus()
+}
+$('openMemory').onclick=()=>{$('memFile').value='';$('memFile').click()};
+$('memFile').onchange=()=>{const f=$('memFile').files[0];if(f)requestMemory(f)};
+$('writeMemory').onclick=()=>requestMemory(null);
+$('forgetMemory').onclick=()=>{loadedProfiles=[];memoryButtons();text('memoryState','Next session starts fresh. Saved files stay on your PC.')};
+$('memCancel').onclick=()=>$('memoryBox').close();
+$('memoryBox').onclose=()=>{$('keyText').value='';chosenFile=null;$('memFile').value=''};
+$('memoryBox').oncancel=e=>{if(saving)e.preventDefault()};
+$('memoryForm').onsubmit=async e=>{
+  e.preventDefault();if(run||saving||!$('consented').checked)return;
+  const file=chosenFile,pass=$('keyText').value;
+  if(!file&&!session?.book.profiles().length){text('memoryError','No confirmed visitor had a clear enough view to save.');return}
+  saving=true;$('commitMemory').disabled=$('memCancel').disabled=true;
+  text('memoryError','Working locally…');buttonState();
+  try{
+    if(file){
+      if(file.size>6000000)throw Error('size');
+      loadedProfiles=await memoryFile(pass,new Uint8Array(await file.arrayBuffer()),true);
+      text('memoryState',loadedProfiles.length+' saved profiles ready for your next camera or video session.')
+    }else{
+      const profiles=session.book.profiles();
+      const bytes=await memoryFile(pass,profiles,false);
+      const url=URL.createObjectURL(new Blob([bytes],{type:'application/octet-stream'}));
+      const link=document.createElement('a');link.href=url;link.download='P1_Visitors_'+Date.now()+'.p1mem';
+      link.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+      text('memoryState','Download requested for '+profiles.length+' profiles. Use Open memory before the next session.')
+    }
+    $('memoryBox').close()
+  }catch{ text('memoryError',file?'Check your passphrase and the P1 memory file. No profiles were added.':'Unable to save. Use 12–256 characters and up to 1,000 profiles.') }
+  finally{saving=false;$('commitMemory').disabled=$('memCancel').disabled=false;buttonState()}
+}
+
+const active=r=>r===run&&!r.controller.signal.aborted;
+function buttonState(){
+  memoryButtons();
+  show('reviewResult',!!session?.reviewNote);
+  show('sealGroup',!!run&&!!session?.book.once&&!session.book.once.closed&&session.book.rows.length>0);
+  const running=!!run;
+  const demo=session?.source==='sample';
+  $('sample').setAttribute('aria-pressed',String(demo));
+  for(const key of ['camera','clip'])$(key).setAttribute('aria-pressed',String(!demo&&mode===(key==='clip'?'video':'camera')));
+  show('testCase',demo);
+  $('case').disabled=saving;$('another').disabled=running||saving;
+  if(demo)session.saved=session.book.rows.length;
+  $('start').disabled=!ready||running||saving;
+  for(const id of ['photo','camera','clip','sample','reset'])$(id).disabled=running||saving;
+  $('reset').disabled=running||saving||!session;
+  $('recorded').disabled=running||saving;
+  $('group').disabled=running||saving;
+  show('groupMode',!manualOnly&&!demo);
+  text('hint',run&&session.book.once?.closed?'Group locked. New estimates are off.':(run?session.book.sameGroup:$('group').checked)?'Keep the group in view. Clear returns keep their first result.':'Arrivals enabled. Clear matches reuse the saved result. Each confirmed visitor gets one row.');
+  $('filter').disabled=saving;
+  for(const b of document.querySelectorAll('.reviewBtn'))b.disabled=saving;
+  $('save').disabled=saving||!filtered().length;
+  $('portrait').setAttribute('aria-disabled',String(running||saving));
+  show('actions',running);show('stamp',!manualOnly&&mode==='video'&&!running&&session?.source!=='sample');
+  show('pause',running&&mode==='video'&&run.loaded);
+  text('pause',running&&run.paused?'Resume':'Pause');
+}
+function visibleRows(){return (session?.book.rows||[]).filter(r=>$('filter').value!=='senior'||r[2]>60)}
+function filtered(){return visibleRows().filter(r=>!session.book.excluded.has(r[0]))}
+function unsaved(){return !!session&&session.source!=='sample'&&(session.book.rows.length>session.saved||session.book.csvVersion>(session.savedVersion??0))}
+function okayToClear(){return !unsaved()||confirm('Discard the unsaved visit rows? Saved CSV files will stay on this PC.')}
+function makeCell(tag,value,cls=''){
+  const cell=document.createElement(tag);cell.textContent=value;cell.className=cls;return cell
+}
+function renderRows(){
+  const all=session?.book.included()||[], selected=filtered(), visible=visibleRows();
+  text('total',all.length);text('seniors',all.filter(row=>row[2]>60).length);
+  const body=$('rows');body.replaceChildren();
+  if(!visible.length){
+    const tr=document.createElement('tr');
+    const note=makeCell('td',all.length?'No senior visits in this session.':'Confirmed visits will appear here.','note');
+    note.colSpan=8;tr.append(note);body.append(tr)
+  }else{
+    for(const [id,t,age,label] of visible.slice(-75)){
+      const tr=document.createElement('tr'),badge=document.createElement('td');
+      badge.append(makeCell('span',age>60?'Senior':'No',age>60?'pill senior':'pill'));
+      const info=session.book.audit.get(id);
+      const raw=makeCell('td',info[5]?'Review':names[label]);
+      if(info[5]){
+        raw.className='reviewFlag';
+        const note=makeCell('small','Raw output · '+names[label]);
+        note.style.display='block';raw.append(note)
+      }
+      const name=makeCell('td',visitId(id)), ms=session.book.times.get(id);
+      if(session.reviewed?.has(id))name.append(makeCell('small','Manually added','checkedVisit'));
+      if(ms!=null||info[2]){
+        const line=makeCell('small', [ms!=null?(ms/1000).toFixed(2)+' s to lock':'Imported', info[2]?'Reused':''].filter(Boolean).join(' · '));
+        line.style.cssText='display:block;color:#535970;font-size:12px';name.append(line)
+      }
+      tr.append(name,makeCell('td',ageText(age)),makeCell('td',names[info[6]]??'Review'),raw,badge,
+        makeCell('td',session.start===null?duration(t):stamp(session.start+t)),makeCell('td',srcNames[session.source]));
+      const review=makeCell('td','');
+      const book=session.book,skip=book.excluded.has(id);
+      if(skip)tr.className='skip';
+      if(info[0])review.append(makeCell('span','Check age','reviewFlag'));
+      if(info[5])review.append(makeCell('span',(review.childNodes.length?' · ':'')+'Check label','reviewFlag'));
+      if(book.audit.get(id)?.[1])review.append(makeCell('span',(review.childNodes.length?' · ':'')+'Check ID','reviewFlag'));
+      if(!run&&session.source!=='sample'){
+        const opt=makeCell('button',skip?'Restore':'Exclude','reviewBtn');
+        opt.setAttribute('aria-label',(skip?'Restore ':'Exclude ')+visitId(id));
+        opt.title=skip?'Return this visit to the count and CSV':'Remove this visit from totals and future exports';
+        opt.onclick=()=>{
+          if(run||saving||book!==session?.book)return;
+          if(skip)book.excluded.delete(id);else book.excluded.add(id);
+          session.saved=0;show('saved',false);
+          renderRows();
+          text('summary',$('total').textContent+' included visits · '+$('seniors').textContent+' over 60');
+          message('Log updated. Save a new CSV to keep these changes. Existing files stay unchanged.');
+        };
+        review.append(opt)
+      }else if(!review.childNodes.length)review.textContent='—';
+      tr.append(review);body.append(tr)
+    }
+  }
+  if(session?.saved&&session?.source!=='sample'&&unsaved()&&!saving){text('saved','Visits or label flags changed. Save a fresh CSV.');show('saved',true)}
+  text('logNote',(session?.source==='sample'?'Simulated rows. ':'')+(session?.source==='video'&&session.start===null?'Times are clip offsets. ':'')+
+       (visible.length>75?'Latest 75 shown. ':'')+(session?.book.excluded.size?session.book.excluded.size+' excluded. ':'')+(visible.length?selected.length+(selected.length===1?' row':' rows')+' selected for CSV.':'Original age and label at confirmation.'));
+  buttonState()
+}
+function showPeople(people){
+  text('count',people.length);
+  const out=$('people'),previous=out.scrollTop;
+  out.replaceChildren();
+  for(const p of people){
+    if(p.pending){
+      const row=document.createElement('section');row.className='person pending';
+      row.append(makeCell('b','…','track'));
+      const details=makeCell('div','','reading');
+      details.append(makeCell('strong',p.samples<3?'Matching…':'Check ID'),makeCell('span','Waiting for a clear match'));
+      row.append(details,makeCell('span','—','course'));out.append(row);continue
+    }
+    const result=route(p.age,p.label,p.hair);
+    const row=document.createElement('section');
+    row.className='person'+(!p.locked?' pending':p.age>60?' older':'');
+    const tile=makeCell('b',visitId(p.id),'track');
+    const summary=makeCell('div','','reading');
+    const detail=result.branch==='base'?'Original label'+(p.hair!=='Unclear'?' · '+p.hair+' hair':''):p.hair==='Unclear'?'Check hair':p.hair+' hair';
+    summary.append(makeCell('strong',p.locked?ageText(p.age)+' years':'Measuring…'),makeCell('span',
+      p.locked?(p.reused?'Saved result · ':'')+(p.review?'Check estimate':'Locked')+' · '+detail:'Finding a clear view'));
+    const value=makeCell('span',p.locked?(names[presentation(p,p.hair).task1]??'Review'):p.samples>=TARGET?'Checking':p.samples+' / 5','course');
+    row.append(tile,summary,value);out.append(row)
+  }
+  out.scrollTop=previous;
+}
+function clearView(){
+  show('another',false);show('holding',false);
+  screenCanvas.width=buf.width=1;screenCanvas.height=buf.height=1;
+  show('summary',false);show('display',false);show('playback',false);show('progress',false);
+  $('art').style.display='';$('exampleBoxes').style.display='none';$('figures').style.opacity='.62';
+  show('empty',true);text('frame','');text('elapsed','Waiting for input');text('speed','');showPeople([])
+}
+function idle(next){
+  if(run||saving||!okayToClear())return;
+  if(mode!==next)$('group').checked=false;
+  mode=next;session=null;$('recorded').value='';
+  $('camera').setAttribute('aria-pressed',String(mode==='camera'));$('clip').setAttribute('aria-pressed',String(mode==='video'));
+  $('filter').value='all';show('saved',false);clearView();text('session','Idle');
+  text('start',manualOnly?'Open manual '+(mode==='camera'?'camera':'video'):mode==='camera'?'Start camera':'Choose video');
+  text('prompt',mode==='camera'?'Use only with permission from everyone on camera.':'Choose a local MP4 or WebM with permission.');
+  message(availability,!ready&&availability.includes('unavailable'));renderRows()
+}
+function newSession(source,start){
+  $('recorded').value='';
+  session={source,book:new VisitBook(source!=='sample'&&$('group').checked,source==='sample'?[]:loadedProfiles),start,zone:-new Date(start??Date.now()).getTimezoneOffset(),saved:0};
+  if(source==='video'&&session.book.sameGroup){
+    session.book.once=new FirstResult();session.reviewed=session.book.once.added
+  }
+  if(source!=='sample'){
+    const count=loadedProfiles.length;loadedProfiles=[];
+    text('memoryState',count?count+' profiles loaded for this session only.':'Active for this session. A clear match reuses the stored result.')
+  }
+  $('filter').value='all';show('saved',false);clearView();renderRows();
+  show('empty',false);show('playback',true);
+}
+function sample(){
+  if(run||saving||!okayToClear())return;
+  newSession('sample',null);
+  const age=Number($('case').value);
+  const people=[{box:[150,56,176],age,label:1,score:.9,wide:false,hair:'Short'},{box:[476,92,178],age:68.5,label:1,score:.9,wide:false,hair:'Short'}];
+  text('sampleAge','V001 · '+age+' yrs');
+  for(let i=0;i<TARGET;i++)showPeople(session.book.observe(people,i*250));
+  renderRows();
+  $('figures').style.opacity='1';$('exampleBoxes').style.display='';
+  text('session','Sample');text('frame','Illustrated example');show('playback',false);
+  text('elapsed','Simulated · 00:00:00.500');text('speed','No model used');
+  message('These are invented values. '+(age<=30?'V001 changes to Male in Task 1. The visit log keeps the original Female label.':age===60?'An age of exactly 60 does not count as over 60.':age>60?'Both ages are above 60, so both visits count.':'Both results use the original model label.'))
+  session.saved=2
+}
+function paint(here,when,w,h){
+  screenCanvas.width=w;screenCanvas.height=h;
+  view.drawImage(buf,0,0);
+  const font=Math.max(14,Math.round(w*.020)),ht=font+11;
+  view.font='600 '+font+'px "Segoe UI",sans-serif';view.textBaseline='middle';
+  for(const p of here){
+    const [x,y,s]=p.box,senior=p.locked&&p.age>60;
+    const title=p.pending?(p.samples<3?'Matching…':'Check ID'):!p.confirmed?'Confirming…':visitId(p.id)+(p.locked?' · '+ageText(p.age)+' yrs'+(senior?' · Senior':''):' · …');
+    view.lineWidth=Math.max(2,w/265);view.strokeStyle=senior?'#54f7c0':'#c8bcff';
+    view.setLineDash(p.locked?[]:[6,4]);view.strokeRect(x,y,s,s);
+    const width=Math.min(w,Math.ceil(view.measureText(title).width)+14);
+    const xx=Math.min(x,w-width),yy=y>=ht?y-ht:Math.min(h-ht,y+s);
+    view.fillStyle=senior?'#066044':'#423391';view.fillRect(xx,yy,width,ht);
+    view.fillStyle='#fff';view.fillText(title,xx+7,yy+ht/2,width-14)
+  }
+  $('art').style.display='none';show('display',true);
+  text('frame',duration(when));text('playback',mode==='camera'?'Camera · sampled':'Clip · sampled');
+  showPeople(here);
+  const held=session.book.held();
+  if(here.some(p=>p.pending)){
+    show('holding',true);
+    text('holding','Checking returning visitors. Uncertain matches keep their original visit records.');
+    return
+  }
+  show('holding',held.length>0);
+  if(held.length)text('holding','Saved for returns · '+held.map(visitId).join(', '))
+}
+function stopFeed(){
+  const r=run;if(!r)return;
+  run=null;r.controller.abort();clearTimeout(r.timer);
+  player.onended=player.onerror=player.onwaiting=player.onstalled=null;
+  if(r.stream)r.stream.getTracks().forEach(track=>{track.onended=null;track.stop()});
+  player.pause();player.srcObject=null;player.removeAttribute('src');player.load();
+  if(r.url)URL.revokeObjectURL(r.url)
+}
+function finish(r,note,bad=false,ended=false){
+  if(!active(r))return;
+  const retain=ended&&!bad&&mode==='video'&&r.frames>0;
+  stopFeed();
+  show('holding',false);
+  try{
+    if(!bad){
+      session.book.finalize();
+      if(retain&&r.lastSample){
+        const {time,w,h}=r.lastSample;
+        const current=session.book.tracks.filter(tr=>tr.step===session.book.step&&tr.fixed).map(viewOf);
+        paint(current.sort((a,b)=>a.id-b.id).concat(session.book.waiting),time,w,h);
+        show('holding',false)
+      }
+    }
+  }catch{note=errors.limit;bad=true}
+  if(session.book.once)session.book.once.probes=[];
+  session.book.tracks=session.book.tracks.filter(t=>t.fixed);
+  if(retain){
+    buf.width=buf.height=1;
+    text('playback','Last sampled frame');show('progress',false);
+    show('another',true);text('speed','Clip finished');
+  }else clearView();
+  text('elapsed',r.frames+' frames checked');text('session',bad?'Interrupted':'Ended');
+  if(!bad&&r.frames>0){
+    const count=session.book.rows.length, senior=session.book.rows.filter(row=>row[2]>60).length;
+    text('summary',count+' confirmed visit'+(count===1?'':'s')+' · '+senior+' over 60');
+    show('summary',!retain);
+    if(retain)note+=' '+$('summary').textContent+'.';
+    if(session.book.reuses)note+=' Saved results restored '+session.book.reuses+' time'+(session.book.reuses===1?'':'s')+'.';
+    if(!count)note+=' A visit needs three matching samples. Try a longer, clearer frontal view.';
+    if(session.book.review.size)note+=' Review flagged age or model label estimates in the log.';
+    if(session.book.once?.held||session.book.waiting.length||[...session.book.audit.values()].some(row=>row[1]))note+=' Some IDs remain uncertain. Review the original visits before saving.';
+  }
+  message(note+(session.book.rows.length?' Save CSV before starting another session.':''),bad);renderRows();
+  show('stamp',mode==='video')
+}
+const errors={
+ gap:'Camera samples were over five seconds apart. Review this log before restarting.',
+ camera:'Camera unavailable. Grant access or close other camera apps.',
+ source:'Video unavailable. Try a decodable local MP4 or WebM.',
+ clock:'Enter a valid local recording time or leave it blank.',
+ time:'The source timing was invalid or exceeded seven days.',
+ limit:'The 10,000 visit limit was reached. Save this log and start a new session.',
+ slow:'Prediction timed out. Reopen the local app if the problem persists.',
+ data:'No usable prediction was returned. Check the model and camera.',
+ connection:'Local connection failed. Keep Start P1 v7.0.0.cmd open.',
+ detector:'OpenCV face detection is unavailable in this environment.',
+ stalled:'No new frames arrived. Check the source and start again.',
+ model:'The predictor could not complete this frame. Close other P1 sessions and retry.'
+};
+function failed(r,e){if(active(r))finish(r,errors[e?.message]||errors.source,true)}
+function waitEvent(r,name){
+  return new Promise((resolve,reject)=>{
+    const signal=r.controller.signal;
+    function end(e){clearTimeout(timeout);player.removeEventListener(name,ok);signal.removeEventListener('abort',cancel);e?reject(e):resolve()}
+    const ok=()=>end(),cancel=()=>end(Error('cancelled')),timeout=setTimeout(()=>end(Error('stalled')),12000);
+    player.addEventListener(name,ok,{once:true});signal.addEventListener('abort',cancel,{once:true})
+  })
+}
+async function send(r,w,h,rgba,rects=null){
+  const abort=new AbortController(),cancel=()=>abort.abort(),sig=r.controller.signal;
+  sig.addEventListener('abort',cancel,{once:true});
+  const timeout=setTimeout(cancel,24000);
+  let answer;
+  try{
+    const headers={'Content-Type':'application/octet-stream','X-P1':SESSION,'X-Size':w+'x'+h,
+      'X-Seq':String(++seq),'X-Tab':tab,'X-View':!session?.book.once&&r.frames%2?'wide':'normal'};
+    if(rects)headers['X-Crops']=rects;
+    const res=await fetch('/visits/frame',{method:'POST',headers,signal:abort.signal,cache:'no-store',body:rgba});
+    if(!res.ok)throw Error();
+    answer=await res.json()
+  }catch{throw Error(abort.signal.aborted?'slow':'connection')}
+  finally{clearTimeout(timeout);sig.removeEventListener('abort',cancel)}
+  if(answer?.state!==(rects?'visits':'boxes'))throw Error(answer?.error?.startsWith('V01')?'detector':'model');
+  if(rects)validate(answer.people,w,h);
+  else{
+    if(!Array.isArray(answer.boxes)||answer.boxes.length>8)throw Error('data');
+    for(const b of answer.boxes){
+      if(!Array.isArray(b)||b.length!==3||!b.every(Number.isInteger)||b[0]<0||b[1]<0||
+         b[2]<36||b[0]+b[2]>w||b[1]+b[2]>h)throw Error('data')
+    }
+  }
+  return answer
+}
+function next(r,delay){
+  if(!active(r)||r.paused)return;
+  clearTimeout(r.timer);
+  r.timer=setTimeout(()=>step(r).catch(e=>failed(r,e)),delay)
+}
+async function step(r){
+  if(!active(r)||r.paused||r.busy)return;
+  r.busy=true;
+  try{
+    if(mode==='video'){
+      if(r.offset>=r.length){finish(r,'Video review complete.',false,true);return}
+      if(r.offset>0&&Math.abs(player.currentTime-r.offset/1000)>.0005){
+        const pending=waitEvent(r,'seeked');
+        player.currentTime=r.offset/1000;
+        await pending
+      }
+    }
+    if(!active(r))return;
+    if(player.readyState<2||mode==='camera'&&player.currentTime<=r.lastVideo){
+      if(performance.now()-r.progressAt>6000)throw Error('stalled');
+      next(r,80);return
+    }
+    const t0=performance.now();
+    const when=mode==='camera'?Math.round(t0-r.anchor):r.offset;
+    const w0=player.videoWidth,h0=player.videoHeight;
+    if(!w0||!h0)throw Error('source');
+    const scale=Math.min(1,960/Math.max(w0,h0)),w=Math.round(scale*w0),h=Math.round(scale*h0);
+    if(Math.min(w,h)<96)throw Error('source');
+    r.lastVideo=player.currentTime;
+    buf.width=w;buf.height=h;ctx.drawImage(player,0,0,w,h);
+    const rgba=ctx.getImageData(0,0,w,h).data;
+    const reply=await send(r,w,h,rgba);
+    if(!active(r))return;
+    const book=session.book,n=book.rows.length,flags=book.revision;
+    const people=separateBoxes(reply.boxes).map(box=>({box,...frameCues(rgba,w,h,box),v:appearance(rgba,w,h,box)}));
+    r.reviewDelay=0;
+    let here,predictions=0;
+    if(book.once){
+      const state=book.once;
+      $('sealGroup').disabled=true;
+      const result=await state.process(book,{people,t:when,rgba,w,h,started:t0,waited:state.timeOut},{
+        active:()=>active(r)&&session?.book===book,
+        ask:(plan,j,available)=>chooseVisit(r,{j,available},plan,buf,w,h),
+        wait:delay=>{r.reviewDelay+=delay},
+        hair:(frame,box)=>inspectHair(frame.rgba,frame.w,frame.h,box).hair,
+        predict:async(frame,mask)=>(await send(r,frame.w,frame.h,frame.rgba,mask)).people
+      });
+      if(!result||!active(r)||session?.book!==book)return;
+      here=result.here;predictions=result.count;
+      updateLock(book);
+    }else{
+      const plan=book.plan(people,when,t0);
+      let fresh=[];
+      if(plan.needs.length){
+        const preview=book.preview(plan);
+        if(preview.some(p=>p.locked))paint(preview,when,w,h);
+        const rects=people.map((p,j)=>[+plan.needs.includes(j),...p.box].join(',')).join('|');
+        const batch=await send(r,w,h,rgba,rects);
+        if(!active(r)||session?.book!==book)return;
+        fresh=batch.people
+      }
+      here=book.apply(plan,fresh,box=>{
+        try{return inspectHair(rgba,w,h,box).hair}catch{return 'Unclear'}
+      });
+      predictions=fresh.length
+    }
+    r.progressAt=performance.now();
+    r.lastSample={time:when,w,h};
+    r.frames++;
+    paint(here,when,w,h);
+    if(n!==session.book.rows.length||flags!==session.book.revision)renderRows();
+    const elapsed=Math.max(0,Math.round(performance.now()-t0-r.reviewDelay));
+    text('speed',elapsed+' ms · '+r.frames+' frames · '+predictions+' new predictions');
+    text('elapsed',mode==='camera'?duration(when):duration(when)+' / '+duration(r.length));
+    message(reply.limited?'Showing the eight largest faces. Others were skipped.':
+      !here.length?'No clear frontal face in this sample. Move closer or improve the lighting.':
+      here.some(p=>p.pending)?'Matching returning visitors. Uncertain boxes stay unassigned.':
+      here.some(p=>!p.locked)?'Hold a clear view for a moment while the estimates settle.':
+      here.some(p=>p.reused)?'Saved result reused. No additional visit for a returning ID.':
+      here.some(p=>p.review)?'Some estimates need review. Check the visit log before saving.':
+      'Estimates locked for this visit. Brief turns keep the same ID when the match is clear.');
+    if(mode==='video'){
+      r.offset+=250;$('progress').value=Math.min(r.offset/r.length,1);
+      if(r.offset>=r.length){finish(r,'Reached the end of the recording.',false,true);return}
+    }
+    next(r,mode==='video'?0:Math.max(0,250-elapsed))
+  }finally{r.busy=false}
+}
+async function start(file){
+  if(run||!ready||saving)return;
+  if(manualOnly)return portraitSource(mode);
+  if(mode==='video'&&!file)return;
+  const ref=mode==='video'?recordingStart():null;
+  if(ref===undefined)return;
+  if(!okayToClear())return;
+  newSession(mode,ref);
+  const r=run={controller:new AbortController(),paused:false,frames:0,lastVideo:-1,offset:0,loaded:false};
+  text('session','Opening');text('playback','Connecting');buttonState();
+  player.onerror=()=>finish(r,errors.source,true);
+  try{
+    if(mode==='camera'){
+      message('Allow this tab to use the camera. Audio stays off.');
+      let s;
+      try{s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:'user'},audio:false})}
+      catch{throw Error('camera')}
+      if(!active(r)){s.getTracks().forEach(t=>t.stop());return}
+      r.stream=s;
+      for(const t of s.getVideoTracks())t.onended=()=>finish(r,'The camera disconnected.',true);
+      player.srcObject=s;player.muted=true;await player.play()
+    }else{
+      message('Opening this recording on your PC…');
+      const head=new Uint8Array(await file.slice(0,16).arrayBuffer());
+      if(!active(r))return;
+      const format=head.length>11&&new DataView(head.buffer).getUint32(4)===0x66747970?'video/mp4':
+        head.length>11&&new DataView(head.buffer).getUint32(0)===0x1a45dfa3?'video/webm':null;
+      if(!format)throw Error('source');
+      r.url=URL.createObjectURL(file.slice(0,file.size,format));
+      const readyFrame=waitEvent(r,'loadeddata');
+      player.preload='auto';player.src=r.url;player.load();await readyFrame;
+      if(!active(r))return;
+      r.length=Math.round(player.duration*1000);
+      if(!Number.isFinite(r.length)||r.length<=0||r.length>604800000)throw Error('source');
+      show('progress',true);$('progress').value=0
+    }
+    if(!active(r))return;
+    r.loaded=true;r.anchor=r.progressAt=performance.now();
+    if(mode==='camera'){session.start=Date.now();session.zone=-new Date().getTimezoneOffset()}
+    text('session','Running');text('playback','First sample');message('Checking the first frame…');buttonState();next(r,0)
+  }catch(e){failed(r,e)}
+}
+async function save(){
+  if(saving||!session||!filtered().length)return;
+  const s=session,rows=s.book.exportRows(filtered()),all=$('filter').value==='all',atVersion=s.book.csvVersion,atSize=s.book.rows.length;
+  saving=true;buttonState();show('saved',true);text('saved','Saving locally…');$('saved').className='';
+  try{
+    verifyLog(s.book,rows);
+    if(!local){
+      if(s.source!=='sample')throw Error();
+      const body=['visit_id,age_estimate_years,gender_model_label,senior_over_60,visit_time,elapsed,time_basis,source,model_label_review',...rows.map(([id,t,a,y,review])=>[visitId(id),a,names[y],a>60?'Yes':'No',duration(t),duration(t),'Simulated offset','sample',review?'Yes':'No'].join(','))].join('\r\n');
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(new Blob([body],{type:'text/csv;charset=utf-8'}));
+      link.download='P1_sample.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+      text('saved','Sample CSV download requested.');return;
+    }
+    const res=await fetch('/save-visits',{method:'POST',headers:{'X-P1':SESSION,'Content-Type':'application/json'},
+      body:JSON.stringify({source:s.source,zone:s.zone,start:s.start,rows})});
+    const body=await res.json();
+    if(!res.ok||body.count!==rows.length||!/^((sample)|(visits))_[0-9]{8}_[0-9]{6}_[a-f0-9]{6}\.csv$/.test(body.name))throw Error();
+    if(body.checked!==true)throw Error('data');
+    if(all||rows.length===s.book.included().length){s.saved=atSize;s.savedVersion=atVersion}
+    text('saved','Saved and verified '+rows.length+(rows.length===1?' row':' rows')+' in C:\\P1\\P1_private_visits\\'+body.name)
+  }catch{
+    text('saved','Could not confirm the save. Check P1_private_visits before trying again. Your log is still here.');$('saved').className='error'
+  }finally{saving=false;buttonState()}
+}
+async function check(){
+  try{
+    const res=await fetch('/state',{headers:{'X-P1':SESSION},cache:'no-store'});
+    if(!res.ok)throw Error();
+    const result=await res.json();
+    if(result.videoVersion!=='7.0.0')throw Error();
+    if(result.state==='loading'){setTimeout(check,800);return}
+    ready=result.state==='ready';
+    manualOnly=ready&&result.auto!==true;
+    text('ready',ready?(manualOnly?'Epoch 5 · Manual framing':'Epoch 5 ready'):'Model unavailable');
+    $('ready').className=ready?'status good':'status warn';
+    availability=!ready?result.message||'Model unavailable. Check your P1 environment.':
+      manualOnly?'Your model is ready. Use the manual face box for a photo, video or camera. Automatic visit counts need face detection.':
+      'Use clear, front-facing views. Up to eight faces per frame. Save the visit log before leaving.';
+    if(manualOnly&&location.hash!=='#visits'&&!session&&!saving){
+      location.replace('./portrait.html#'+(sourcePicked?mode:'photo'));return
+    }
+    if(ready&&!session){
+      const recorded=$('recorded').value;
+      idle(mode);
+      if(mode==='video')$('recorded').value=recorded
+    }
+  }catch{
+    availability='Local server unavailable. Open Start P1 v7.0.0.cmd and use the new tab.';
+    text('ready','Server offline');$('ready').className='status warn'
+  }
+  if(!session)message(availability,!ready);
+  if(!ready||manualOnly){$('ready').title=availability; text('notice',availability);show('notice',true)}
+  buttonState()
+}
+function distinctBoxes(a,b){
+  const [x,y,s]=a,[u,v,z]=b;
+  const overlap=Math.max(0,Math.min(x+s,u+z)-Math.max(x,u))*Math.max(0,Math.min(y+s,v+z)-Math.max(y,v));
+  return displacement(a,b)>=.65 && overlap<.30*Math.min(s,z)**2;
+}
+// Fixed-group video files only. A sighting is never a request for an age estimate.
+function uniquePairs(left,right,score,margin){
+  const edges=[];
+  for(const a of left)for(const b of right){
+    const cost=score(a,b);
+    if(Number.isFinite(cost))edges.push({a,b,cost})
+  }
+  const best=new Map(),second=new Map();
+  for(const e of edges)for(const key of [e.a,e.b]){
+    if(!best.has(key)||e.cost<best.get(key).cost){
+      second.set(key,best.get(key)?.cost??Infinity);best.set(key,e)
+    }else second.set(key,Math.min(second.get(key),e.cost))
+  }
+  const map=new Map();
+  for(const e of edges)if([e.a,e.b].every(k=>best.get(k)===e&&second.get(k)-e.cost>=margin))map.set(e.a,e.b);
+  return map
+}
+function storedMatch(p,tr,step){
+  if(!p.v||p.quality<.32)return Infinity;
+  const live=tr.last!==null&&step-tr.step===1;
+  const d=live?displacement(tr.box,p.box):0;
+  const refs=cues(tr).slice();
+  if(tr.linkedView)refs.push(tr.linkedView);
+  const measurements=refs.map(c=>compareCue(c,p));
+  const strong=measurements.filter(c=>c.strong&&(!c.clash||c.tex<.12));
+  // After a gap, position and clothing alone never restore an ID.
+  if(strong.length)return Math.min(...strong.map(c=>c.cost))+(live?.06*Math.min(d,1):0);
+  if(live&&d<.38&&tr.latest&&measurements.some(c=>c.possible&&!c.clash)){
+    const c=compareCue(tr.latest,p);
+    if(!c.clash&&c.tex!=null&&c.tex<.55)return .58+.25*c.cost+.1*d
+  }
+  return Infinity
+}
+function probeMatch(p,a,step){
+  const gap=step-a.last,prev=a.tail,d=displacement(prev.box,p.box);
+  if(gap<1||gap>3||d>.85||Math.abs(Math.log(prev.box[2]/p.box[2]))>.38)return Infinity;
+  const c=compareCue(prev,p);
+  if(c.clash&&!c.strong)return Infinity;
+  if(!c.strong&&!(gap===1&&d<.34&&c.possible&&c.tex!=null&&c.tex<.64))return Infinity;
+  return c.cost+.25*d
+}
+function clearApart(p,people){
+  if(!p.v||!Number.isFinite(p.quality)||p.quality<.32)return false;
+  return people.every(q=>p===q||distinctBoxes(p.box,q.box))
+}
+class FirstResult {
+  constructor(){
+    this.probes=[];this.calls=0;this.relinks=0;this.held=0;this.closed=false;
+    this.added=new Set();this.timeOut=0;this.running=false;
+  }
+  closeGroup(){
+    this.closed=true;this.probes=[];
+  }
+  describe(book){
+    return (this.closed?'Group locked':'First result saved per ID')+' · '+this.calls+' new estimates · '+book.reuses+
+      ' saved returns · '+this.relinks+' manual matches · '+this.held+' samples with unresolved boxes';
+  }
+  stage(book,frame){
+    const {people,t}=frame;
+    if(!Number.isSafeInteger(t)||t<=book.time||people.length>8)throw Error('time');
+    const step=book.step+1;
+    const clear=people.filter(p=>clearApart(p,people));
+    const stored=book.tracks.filter(tr=>tr.fixed&&tr.id!=null);
+    const assigned=uniquePairs(clear,stored,(p,tr)=>storedMatch(p,tr,step),.10);
+    const picks=people.map(p=>assigned.get(p)||null);
+    const hidden=stored.filter(tr=>!picks.includes(tr));
+    const free=clear.filter(p=>!assigned.has(p));
+    const candidates=[];
+    if(!this.closed){
+      this.probes=this.probes.filter(a=>step-a.last<=3&&t-a.time<=1650&&
+        !a.done&&!clear.some(p=>assigned.has(p)&&Number.isFinite(probeMatch(p,a,step))));
+      const matches=uniquePairs(free,this.probes,(p,a)=>probeMatch(p,a,step),.085);
+      for(const p of free){
+        const j=people.indexOf(p);
+        let a=matches.get(p);
+        if(!a){
+          if(this.probes.some(b=>Number.isFinite(probeMatch(p,b,step))))continue;
+          a={history:[],skip:false};this.probes.push(a)
+        }
+        a.last=step;a.time=t;a.tail={...memoCue(p),box:p.box.slice()};
+        if(a.skip)continue;
+        a.history=a.history.filter(h=>step-h.step<5);
+        a.history.push({step,frame,j});
+        if(a.history.length>=3)candidates.push({j,a})
+      }
+    }
+    return {step,t,picks,hidden,candidates,first:!stored.length,people,frame}
+  }
+  async process(book,frame,io){
+    if(this.running)throw Error('data');
+    this.running=true;
+    try{
+      const plan=this.stage(book,frame);
+      const {step,t,picks,hidden,candidates,first,people}=plan;
+      const valid=()=>io.active()&&book.step===step-1&&book.time<t;
+      const approved=[],linked=new Set();
+      for(const {j,a} of candidates){
+        if(!valid())return null;
+        if(this.closed)break;
+        const available=hidden.filter(tr=>!picks.includes(tr));
+        let decision='add';
+        if(!first){
+          const before=performance.now();
+          decision=await io.ask(plan,j,available);
+          const delay=performance.now()-before;
+          this.timeOut+=delay;io.wait(delay);
+          if(!valid()||decision==='abort')return null;
+        }
+        if(decision==='add'){
+          const shot=a.history.reduce((x,y)=>y.frame.people[y.j].quality>=x.frame.people[x.j].quality?y:x);
+          approved.push({a,j,shot,manual:!first});
+        }else if(available.some(tr=>tr.id===decision)){
+          picks[j]=available.find(tr=>tr.id===decision);a.done=true;linked.add(j)
+        }else{
+          a.skip=true;a.history=[]
+        }
+      }
+      if(book.rows.length+approved.length+picks.filter(tr=>tr&&tr.confirmedAt===null).length>10000)throw Error('limit');
+      if(!valid())return null;
+      // Only an initial group or an explicit new-person approval can request a crop.
+      const batches=new Map();
+      for(const e of approved){
+        if(!batches.has(e.shot.frame))batches.set(e.shot.frame,[]);
+        batches.get(e.shot.frame).push(e)
+      }
+      for(const [f,batch] of batches){
+        if(!valid())return null;
+        batch.sort((x,y)=>x.shot.j-y.shot.j);
+        const chosen=new Set(batch.map(e=>e.shot.j));
+        if(chosen.size!==batch.length)throw Error('data');
+        const mask=f.people.map((q,k)=>[+chosen.has(k),...q.box].join(',')).join('|');
+        const answers=await io.predict(f,mask);
+        if(!valid())return null;
+        if(!Array.isArray(answers)||answers.length!==batch.length)throw Error('data');
+        for(const [k,e] of batch.entries()){
+          const p=f.people[e.shot.j],x=answers[k];
+          if(!x||!scoreOK(x)||!Number.isFinite(x.age)||x.age<0||x.age>150||
+             !Array.isArray(x.box)||x.box.length!==3||p.box.some((v,i)=>v!==x.box[i]))throw Error('data');
+          e.raw=x
+        }
+      }
+      if(!valid())return null;
+      for(const {a,j,shot,raw,manual} of approved){
+        const tr=makeVisitor(),start=a.history[0].frame;
+        tr.first=start.t;tr.confirmedAt=t;
+        tr.lockMs=Math.max(0,Math.round(performance.now()-start.started-(this.timeOut-start.waited)));
+        for(const h of a.history){
+          const p=h.frame.people[h.j];
+          remember(tr,p);
+          try{hairVote(tr,io.hair(h.frame,p.box))}catch{}
+        }
+        tr.hair=tr.hair||'Unclear';
+        // A single prediction has no multi-frame agreement evidence.
+        tr.fixed=Object.freeze({age:raw.age,label:raw.label,n:1,ageReview:true,labelReview:true,review:true});
+        numberVisit(book,tr);book.tracks.push(tr);
+        if(manual)this.added.add(tr.id);
+        picks[j]=tr;a.done=true;this.calls++;
+      }
+      this.probes=this.probes.filter(a=>!a.done);
+      book.step=step;book.time=t;book.waiting=[];
+      const here=[];
+      for(const [j,p] of people.entries()){
+        const tr=picks[j];
+        if(!tr){
+          const pending=pendingView(p);
+          const a=this.probes.find(x=>x.last===step&&x.history.at(-1)?.j===j);
+          if(a)pending.samples=Math.min(3,a.history.length);
+          here.push(pending);book.waiting.push(pending);continue
+        }
+        const imported=tr.confirmedAt===null;
+        if(imported)tr.confirmedAt=t;
+        if(imported||tr.last!==null&&tr.step!==step-1){
+          tr.reused=true;tr.returns++;book.reuses++;
+          if(tr.last!==null)tr.longest=Math.max(tr.longest,t-tr.last)
+        }
+        tr.box=p.box.slice();tr.draw=p.box.slice();tr.step=step;tr.last=t;
+        tr.latest=memoCue(p);
+        // A manually confirmed alternate view is kept only in this clip.
+        if(linked.has(j)){tr.linkedView=memoCue(p);this.relinks++}
+        book.record(tr);here.push(viewOf(tr))
+      }
+      if(book.waiting.some(p=>p.samples>=3))this.held++;
+      return {here:here.sort((a,b)=>(a.id??Infinity)-(b.id??Infinity)),count:approved.length}
+    }finally{this.running=false}
+  }
+}
+function chooseVisit(r,item,plan,frame,w,h){
+  const dialog=$('visitCheck'),screen=$('checkFrame'),sig=r.controller.signal;
+  if(!active(r)||dialog.open)return Promise.resolve('abort');
+  screen.width=w;screen.height=h;
+  const g=screen.getContext('2d');
+  g.drawImage(frame,0,0,w,h);
+  const [x,y,s]=plan.people[item.j].box;
+  const size=Math.max(13,Math.round(w/48));
+  g.fillStyle='rgba(8,14,33,.32)';g.fillRect(0,0,w,h);
+  g.drawImage(frame,x,y,s,s,x,y,s,s);
+  g.font='bold '+size+'px sans-serif';g.textBaseline='top';
+  for(const [k,p] of plan.people.entries()){
+    const mark=k===item.j,id=plan.picks[k]?.id;
+    if(!mark&&id==null)continue;
+    const [u,v,z]=p.box, label=mark?'?':visitId(id);
+    const tw=Math.ceil(g.measureText(label).width)+12, th=size+7;
+    const xx=Math.max(0,Math.min(w-tw,u)),yy=v>=th?v-th:v;
+    g.lineWidth=mark?4:2;
+    g.fillStyle=g.strokeStyle=mark?'#ffdc48':'#d7e6ff';
+    g.strokeRect(u,v,z,z);g.fillRect(xx,yy,tw,th);
+    g.fillStyle='#101830';g.fillText(label,xx+6,yy+3)
+  }
+  text('checkAt',duration(plan.t));
+  const menu=$('pickSaved'),link=$('linkSaved');
+  text('checkEvidence','Paused at '+duration(plan.t)+'. Review the yellow box before requesting a new estimate.');
+  show('reuseChoice',item.available.length>0);
+  menu.replaceChildren(new Option('Select an ID',''));
+  for(const tr of item.available)menu.add(new Option(visitId(tr.id)+(tr.last===null?' · imported':' · last seen '+duration(tr.last)),String(tr.id)));
+  link.disabled=true;
+  menu.onchange=()=>{link.disabled=!menu.value};
+  return new Promise(resolve=>{
+    let done=false;
+    const finish=choice=>{
+      if(done)return;
+      done=true;
+      sig.removeEventListener('abort',cancel);
+      dialog.oncancel=null;link.onclick=null;menu.onchange=null;menu.replaceChildren();
+      for(const id of ['checkAdd','checkKnown','checkSkip'])$(id).onclick=null;
+      if(dialog.open)dialog.close();
+      screen.width=screen.height=1;
+      resolve(choice)
+    };
+    const cancel=()=>finish('abort');
+    sig.addEventListener('abort',cancel,{once:true});
+    dialog.oncancel=e=>{e.preventDefault();finish('unsure')};
+    $('checkSkip').onclick=()=>finish('unsure');
+    $('checkKnown').onclick=()=>finish('known');
+    link.onclick=()=>{if(menu.value&&item.available.some(tr=>tr.id===Number(menu.value)))finish(Number(menu.value))};
+    $('checkAdd').onclick=()=>finish('add');
+    dialog.showModal();
+    $('checkSkip').focus()
+  });
+}
+function updateLock(book){
+  const state=book.once;
+  if(!state||session?.book!==book)return;
+  session.reviewNote=state.describe(book);
+  text('reviewResult',session.reviewNote);
+  show('reviewResult',true);
+  show('sealGroup',!!run&&!state.closed&&book.rows.length>0);
+  $('sealGroup').disabled=state.running;
+  if(!state.closed)text('sealGroup','Lock group ('+book.rows.length+')')
+}
+$('sealGroup').onclick=()=>{
+  const book=session?.book;
+  if(!run||!book?.once||book.once.closed||book.once.running||!book.rows.length)return;
+  book.once.closeGroup();updateLock(book);
+  text('hint','Group locked for this clip. Uncertain boxes stay unassigned. New estimates are off.')
+};
+function verifyLog(book,rows){
+  if(!book.once)return;
+  const ids=new Set(),saved=new Map(book.tracks.map(tr=>[tr.id,tr]));
+  for(const [id,t,age,label,flag] of rows){
+    const tr=saved.get(id);
+    if(ids.has(id)||!tr?.fixed||!tr.logged||tr.confirmedAt!==t||tr.fixed.age!==age||
+        tr.fixed.label!==label||+tr.fixed.labelReview!==flag||book.excluded.has(id))throw Error('data');
+    ids.add(id)
+  }
+}
+
+$('group').onchange=buttonState;
+$('case').onchange=sample;
+$('sample').onclick=sample;
+$('photo').onclick=()=>portraitSource('photo');
+function recordingStart(){
+  const field=$('recorded'),val=field.value?new Date(field.value).getTime():null;
+  if(!field.validity.valid||val!==null&&(!Number.isSafeInteger(val)||val<0||val>=4102444800000)){
+    message(errors.clock+(session?' The log below still belongs to the previous clip.':''),true);
+    field.focus();return undefined
+  }
+  return val
+}
+function openClip(){
+  if(run||saving||!ready||recordingStart()===undefined)return;
+  $('file').value='';$('file').click()
+}
+$('start').onclick=()=>{if(manualOnly)return portraitSource(mode);if(mode==='camera')start();else openClip()};
+$('another').onclick=openClip;
+$('file').onchange=()=>{const f=$('file').files[0];$('file').value='';if(f)start(f)};
+let sourcePicked=false;
+$('camera').onclick=()=>{sourcePicked=true;sourceTab('camera')};$('clip').onclick=()=>{sourcePicked=true;sourceTab('video')};
+$('stop').onclick=()=>{if(run)finish(run,'Session ended.')};
+$('pause').onclick=()=>{
+  if(!run||mode!=='video'||!run.loaded)return;
+  run.paused=!run.paused;
+  if(run.paused)clearTimeout(run.timer);else if(!run.busy)next(run,0);
+  text('session',run.paused?'Paused':'Running');buttonState()
+};
+$('filter').onchange=renderRows;$('save').onclick=save;
+$('reset').onclick=()=>idle(mode);
+$('openHelp').onclick=()=>$('info').showModal();$('closeHelp').onclick=()=>$('info').close();
+$('portrait').onclick=e=>{if(run||saving){e.preventDefault();message('End your session and finish saving before switching tasks.')}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&run&&mode==='camera')finish(run,'Camera released because this tab was hidden.')});
+window.addEventListener('beforeunload',e=>{if(saving||unsaved()){e.preventDefault();e.returnValue=''}});
+window.addEventListener('pagehide',()=>{stopFeed();clearView();session=null;loadedProfiles=[]});
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+idle('video');
+if(local){if(location.hash==='#visits')sample();check()}
+else{
+  sample();
+  text('ready','Example only');$('ready').className='status';
+  availability='For camera or video, open P1_Video_643_Test.cmd on your PC.';
+  text('folder','Sample CSVs contain simulated data and download to your browser.');
+  $('portrait').href='./portrait.html';
+}
+
+</script>
+</body>
+</html>

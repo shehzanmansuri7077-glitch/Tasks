@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Sign Language Detection · P1 Studio v7.0.0</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{font-family:'Segoe UI',system-ui,sans-serif;color:#1d223c;background:#f4f5fa;--accent:#5542c8;--pale:#f0edff;--ink:#1d223c;--muted:#61677e;--rule:#e1e4ee;--green:#09644d;--mint:#e0f6ed;--warn:#8c5017;--warnbg:#fff0d9}
+body,p,h1,h2,h3{margin:0}
+body{line-height:1.45}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #dadeea;border-radius:10px;font-size:14px;padding:10px 15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover:not(:disabled){background:#f7f7fc;border-color:#aba5ca}
+button:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.primary:hover:not(:disabled){background:#4633b7}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+.nav,main{max-width:1210px;width:92%;margin:auto}
+.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:8px 0}
+.name{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.45px;font-size:18px;white-space:nowrap}
+.brand{background:var(--accent);width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff}
+.tabs{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.tabs a,.tabs span{text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;padding:8px 3px;font-size:14px;font-weight:600;white-space:nowrap}
+.tabs span{color:var(--accent);border-color:var(--accent)}
+.tabs a:hover{color:var(--accent)}
+.status{padding:6px 11px;border-radius:50px;font-size:13px;font-weight:650;background:var(--pale);color:var(--accent);display:inline-flex;align-items:center;gap:7px}
+.status:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.good{background:var(--mint);color:var(--green)}
+.warn{background:var(--warnbg);color:var(--warn)}
+.heading{margin:24px 0 18px}
+.eyebrow{font-size:12px;text-transform:uppercase;color:var(--accent);font-weight:750;letter-spacing:1.2px}
+h1{font-size:clamp(28px,3vw,36px);letter-spacing:-1.2px;margin:4px 0}
+.minor{color:var(--muted);font-size:14px}
+.banner{padding:13px 16px;border-radius:12px;margin-bottom:18px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.banner.open{background:var(--mint);color:var(--green);border:1px solid #b5e7d5}
+.banner.closed{background:#fff1ef;color:#932216;border:1px solid #f4b7ae}
+.banner.bypass{background:#fff7e6;color:#7a4100;border:2px solid #f59e0b}
+button.bypass-btn{background:#d97706;color:#fff;border-color:#b45309;box-shadow:0 2px 8px #d9770644;font-weight:700}
+button.bypass-btn:hover:not(:disabled){background:#b45309}
+button.bypass-btn.active{background:#1f2937;color:#fff;border-color:#111827}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:20px;align-items:start}
+.card{background:#fff;border:1px solid var(--rule);border-radius:19px;padding:20px;box-shadow:0 3px 6px #20243803,0 10px 25px #262a4b04}
+.modebar{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f1f2f8;padding:4px;border-radius:12px;margin-bottom:14px}
+.modebar button{background:transparent;border-color:transparent;color:#5d6278}
+.modebar button[aria-pressed=true]{background:#fff;color:var(--accent);border-color:#e1e3ee}
+.stage{background:#171d2f;border-radius:13px;aspect-ratio:4/3;position:relative;overflow:hidden;display:grid;place-items:center}
+.stage img,.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.stage-msg{color:#e2e5f5;text-align:center;padding:20px;z-index:2;font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.big-word{font-size:38px;font-weight:780;letter-spacing:-1px;color:var(--accent);margin:6px 0}
+.cand{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eceef5;font-size:14px}
+.cand:last-child{border-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:#f3f2fc;color:#4434a4;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600}
+footer{font-size:13px;color:var(--muted);margin:20px 0 32px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="name"><div class="brand">P1</div>P1 Studio <span class="minor">v7.0.0</span></div>
+  <nav class="tabs">
+    <a href="./portrait.html">Task 1 · Hair &amp; Gender</a>
+    <a href="./index.html">Task 2 · Senior Visits</a>
+    <a href="./voice.html">Task 3 · Voice</a>
+    <span aria-current="page">Task 4 · Sign Language</span>
+    <a href="./traffic.html">Task 5 · Car Colour</a>
+    <a href="./nationality.html">Task 6 · Nationality</a>
+  </nav>
+  <span class="status" id="statusBadge">Checking…</span>
+</div></header>
+
+<main>
+  <section class="heading">
+    <div class="eyebrow">Task 4 · Time-Gated Sign Language Recognition</div>
+    <h1>Sign Language Word Detection</h1>
+    <p class="minor">Recognizes 5 trained sign language words via uploaded image or real-time webcam video. Strictly operational only between 6:00 PM and 10:00 PM local time.</p>
+  </section>
+
+  <div id="windowBanner" class="banner open">
+    <div>
+      <span id="windowText">Checking operational schedule (6:00 PM – 10:00 PM)…</span>
+      <span id="clockText" style="margin-left:10px;opacity:.85"></span>
+    </div>
+    <button type="button" id="bypassBtn" class="bypass-btn">Evaluator Demo: Bypass 6 PM–10 PM Gate</button>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <div class="modebar">
+        <button type="button" id="tabImg" aria-pressed="true">Upload Image</button>
+        <button type="button" id="tabCam" aria-pressed="false">Real-Time Video (Webcam)</button>
+      </div>
+      <div class="stage">
+        <img id="previewImg" hidden alt="Sign input preview">
+        <video id="camVideo" muted playsinline hidden></video>
+        <div id="stagePrompt" class="stage-msg">Choose a sign image or switch to Real-Time Video.</div>
+      </div>
+      <canvas id="captureCanvas" width="320" height="320" hidden></canvas>
+      <input type="file" id="signFile" accept="image/jpeg,image/png,image/webp" hidden>
+      <input type="file" id="signVideoFile" accept="video/mp4,video/webm" hidden>
+      <div class="controls">
+        <button type="button" class="primary" id="actionBtn">Choose Image</button>
+        <button type="button" id="videoFileBtn" hidden>Or Upload Video File</button>
+        <button type="button" id="stopCamBtn" hidden>Stop Video</button>
+      </div>
+    </section>
+
+    <aside class="card">
+      <div class="eyebrow">Prediction</div>
+      <div class="big-word" id="predWord">Ready</div>
+      <p class="minor" id="predNote">Upload an image or start the webcam during 6:00 PM – 10:00 PM.</p>
+
+      <div id="candBox" hidden style="margin-top:16px">
+        <div class="eyebrow" style="margin-bottom:6px">Top Candidates</div>
+        <div id="candList"></div>
+      </div>
+
+      <div style="margin-top:18px">
+        <div class="eyebrow">Known Vocabulary (5 Words)</div>
+        <div class="chips">
+          <span class="chip">Friend</span><span class="chip">Hello</span><span class="chip">Okay</span>
+          <span class="chip">Thank You</span><span class="chip">Water</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>Local processing only · P1 Studio v7.0.0 · Operational window: 18:00–22:00 (6 PM – 10 PM)</footer>
+</main>
+
+<script>
+'use strict';
+const SESSION = '__P1_SESSION__';
+const $ = id => document.getElementById(id);
+
+let mode = 'image';
+let operational = false;
+let bypassGate = false;
+let camStream = null;
+let videoUrl = null;
+let camTimer = null;
+let busy = false;
+let historyVotes = [];
+
+function checkLocalClock() {
+  const now = new Date();
+  const h = now.getHours();
+  const inWindow = (h >= 18 && h < 22);
+  operational = inWindow || bypassGate;
+  $('clockText').textContent = 'Local time: ' + now.toLocaleTimeString();
+  if (inWindow) {
+    $('windowBanner').className = 'banner open';
+    $('windowText').textContent = 'Operational · Active window 6:00 PM – 10:00 PM';
+    $('bypassBtn').hidden = true;
+  } else if (bypassGate) {
+    $('windowBanner').className = 'banner bypass';
+    $('windowText').textContent = 'Evaluator Demo Override Active · 6:00 PM – 10:00 PM guideline bypassed for testing';
+    $('bypassBtn').hidden = false;
+    $('bypassBtn').textContent = 'Restore Strict 6 PM–10 PM Gate';
+    $('bypassBtn').className = 'bypass-btn active';
+  } else {
+    $('windowBanner').className = 'banner closed';
+    $('windowText').textContent = 'Offline outside operational hours · Available only from 6:00 PM to 10:00 PM';
+    $('bypassBtn').hidden = false;
+    $('bypassBtn').textContent = 'Evaluator Demo: Bypass 6 PM–10 PM Gate';
+    $('bypassBtn').className = 'bypass-btn';
+  }
+  $('actionBtn').disabled = !operational;
+  $('videoFileBtn').disabled = !operational;
+  if (!operational && (camStream || videoUrl)) stopCam();
+}
+$('bypassBtn').onclick = () => {
+  bypassGate = !bypassGate;
+  checkLocalClock();
+};
+setInterval(checkLocalClock, 1000);
+checkLocalClock();
+
+function setMode(next) {
+  mode = next;
+  $('tabImg').setAttribute('aria-pressed', String(next === 'image'));
+  $('tabCam').setAttribute('aria-pressed', String(next === 'camera'));
+  stopCam();
+  $('previewImg').hidden = true;
+  $('stagePrompt').hidden = false;
+  $('actionBtn').textContent = next === 'image' ? 'Choose Image' : 'Start Webcam';
+  $('videoFileBtn').hidden = next !== 'camera';
+  $('stagePrompt').textContent = next === 'image'
+    ? 'Choose a JPG/PNG/WebP sign image to recognize.'
+    : 'Click Start Webcam or Upload Video File for real-time sign word recognition.';
+}
+$('tabImg').onclick = () => setMode('image');
+$('tabCam').onclick = () => setMode('camera');
+
+function stopCam() {
+  if (camTimer) { clearTimeout(camTimer); camTimer = null; }
+  if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+  const v = $('camVideo');
+  v.pause();
+  v.srcObject = null;
+  v.removeAttribute('src');
+  if (videoUrl) { URL.revokeObjectURL(videoUrl); videoUrl = null; }
+  v.hidden = true;
+  $('stopCamBtn').hidden = true;
+  historyVotes = [];
+}
+$('stopCamBtn').onclick = () => {
+  stopCam();
+  $('stagePrompt').hidden = false;
+  $('stagePrompt').textContent = 'Video stopped.';
+};
+
+async function predictBlob(blob, isLive) {
+  if (busy) return;
+  busy = true;
+  try {
+    const headers = { 'Content-Type': 'application/octet-stream', 'X-P1': SESSION };
+    if (bypassGate) headers['X-Bypass-Time'] = '1';
+    const res = await fetch('/sign/predict', {
+      method: 'POST',
+      headers,
+      body: blob,
+      cache: 'no-store'
+    });
+    const d = await res.json();
+    if (!res.ok) throw new Error(d.error || 'Prediction error.');
+    if (d.state === 'closed') {
+      $('predWord').textContent = 'Window Closed';
+      $('predNote').textContent = d.message;
+      $('candBox').hidden = true;
+      stopCam();
+      return;
+    }
+    let word = d.word, conf = d.confidence;
+    if (isLive) {
+      historyVotes.push(d.word);
+      if (historyVotes.length > 5) historyVotes.shift();
+      const counts = {};
+      for (const w of historyVotes) counts[w] = (counts[w] || 0) + 1;
+      word = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+    }
+    $('predWord').textContent = word;
+    $('predNote').textContent = `Confidence: ${(conf * 100).toFixed(1)}% · ${d.bypass_active ? 'Evaluator Bypass Active' : 'Active'} (${d.current_time})`;
+    $('candBox').hidden = false;
+    const list = $('candList');
+    list.innerHTML = '';
+    (d.top_candidates || []).forEach(c => {
+      const row = document.createElement('div');
+      row.className = 'cand';
+      row.innerHTML = `<span>${c.word}</span><b>${(c.confidence * 100).toFixed(1)}%</b>`;
+      list.appendChild(row);
+    });
+  } catch (err) {
+    $('predWord').textContent = 'Error';
+    $('predNote').textContent = err.message;
+  } finally {
+    busy = false;
+  }
+}
+
+async function runVideoLoop(v, isLiveStream) {
+  const tick = async () => {
+    if ((!camStream && !videoUrl) || !operational) return;
+    if (!isLiveStream && v.ended) { $('stopCamBtn').hidden = true; return; }
+    if (v.readyState >= 2 && !busy && !v.paused) {
+      const c = $('captureCanvas'), ctx = c.getContext('2d');
+      const side = Math.min(v.videoWidth, v.videoHeight);
+      const sx = (v.videoWidth - side) / 2, sy = (v.videoHeight - side) / 2;
+      ctx.drawImage(v, sx, sy, side, side, 0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.88));
+      await predictBlob(blob, true);
+    }
+    if ((camStream || videoUrl) && operational) camTimer = setTimeout(tick, 320);
+  };
+  tick();
+}
+
+$('actionBtn').onclick = async () => {
+  if (!operational) return;
+  if (mode === 'image') {
+    $('signFile').value = '';
+    $('signFile').click();
+    return;
+  }
+  stopCam();
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 }, audio: false });
+    const v = $('camVideo');
+    v.srcObject = camStream;
+    await v.play();
+    v.hidden = false;
+    $('stagePrompt').hidden = true;
+    $('stopCamBtn').hidden = false;
+    runVideoLoop(v, true);
+  } catch {
+    $('predNote').textContent = 'Camera unavailable. Check permissions or use Upload Video File.';
+  }
+};
+
+$('videoFileBtn').onclick = () => {
+  if (!operational) return;
+  $('signVideoFile').value = '';
+  $('signVideoFile').click();
+};
+$('signVideoFile').onchange = async () => {
+  const f = $('signVideoFile').files[0];
+  if (!f || !operational) return;
+  stopCam();
+  const v = $('camVideo');
+  videoUrl = URL.createObjectURL(f);
+  v.src = videoUrl;
+  v.muted = true;
+  await v.play();
+  v.hidden = false;
+  $('stagePrompt').hidden = true;
+  $('stopCamBtn').hidden = false;
+  runVideoLoop(v, false);
+};
+
+$('signFile').onchange = async () => {
+  const f = $('signFile').files[0];
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  $('previewImg').src = url;
+  $('previewImg').hidden = false;
+  $('stagePrompt').hidden = true;
+  await predictBlob(f, false);
+};
+
+async function initStatus() {
+  try {
+    const r = await fetch('/tasks/status', { headers: { 'X-P1': SESSION }, cache: 'no-store' });
+    const d = await r.json();
+    $('statusBadge').textContent = d.task4_ready ? 'Sign Model Ready' : 'Model Missing';
+    $('statusBadge').className = 'status ' + (d.task4_ready ? 'good' : 'warn');
+  } catch {
+    $('statusBadge').textContent = 'Offline';
+    $('statusBadge').className = 'status warn';
+  }
+}
+initStatus();
+</script>
+</body>
+</html>

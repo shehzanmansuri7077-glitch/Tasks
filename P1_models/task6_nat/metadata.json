@@ -1,0 +1,30 @@
+{
+  "nationality_model": {
+    "dataset": "UTKFace (course dataset)",
+    "classes": [
+      "African",
+      "Indian",
+      "Other",
+      "United States"
+    ],
+    "train_samples": 10200,
+    "val_samples": 1800,
+    "val_accuracy": 0.6633
+  },
+  "emotion_model": {
+    "dataset": "abhilash88/fer2013-enhanced",
+    "classes": [
+      "Angry",
+      "Disgust",
+      "Fear",
+      "Happy",
+      "Sad",
+      "Surprise",
+      "Neutral"
+    ],
+    "train_samples": 25117,
+    "test_samples": 5390,
+    "test_accuracy": 0.5642
+  },
+  "age_model": "P1_private_baseline_v1/training/epoch_005.keras"
+}

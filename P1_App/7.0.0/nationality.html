@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Nationality &amp; Emotion Detection · P1 Studio v7.0.0</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{font-family:'Segoe UI',system-ui,sans-serif;color:#1d223c;background:#f4f5fa;--accent:#5542c8;--pale:#f0edff;--ink:#1d223c;--muted:#61677e;--rule:#e1e4ee;--green:#09644d;--mint:#e0f6ed;--warn:#8c5017;--warnbg:#fff0d9}
+body,p,h1,h2,h3{margin:0}
+body{line-height:1.45}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:#fff;border:1px solid #dadeea;border-radius:10px;font-size:14px;padding:10px 15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover:not(:disabled){background:#f7f7fc;border-color:#aba5ca}
+button:disabled{opacity:.48;cursor:default}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.primary:hover:not(:disabled){background:#4633b7}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+.nav,main{max-width:1210px;width:92%;margin:auto}
+.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:8px 0}
+.name{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.45px;font-size:18px;white-space:nowrap}
+.brand{background:var(--accent);width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff}
+.tabs{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.tabs a,.tabs span{text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;padding:8px 3px;font-size:14px;font-weight:600;white-space:nowrap}
+.tabs span{color:var(--accent);border-color:var(--accent)}
+.tabs a:hover{color:var(--accent)}
+.status{padding:6px 11px;border-radius:50px;font-size:13px;font-weight:650;background:var(--pale);color:var(--accent);display:inline-flex;align-items:center;gap:7px}
+.status:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.good{background:var(--mint);color:var(--green)}
+.warn{background:var(--warnbg);color:var(--warn)}
+.heading{margin:24px 0 18px}
+.eyebrow{font-size:12px;text-transform:uppercase;color:var(--accent);font-weight:750;letter-spacing:1.2px}
+h1{font-size:clamp(28px,3vw,36px);letter-spacing:-1.2px;margin:4px 0}
+.minor{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(330px,1fr);gap:20px;align-items:start}
+.card{background:#fff;border:1px solid var(--rule);border-radius:19px;padding:20px;box-shadow:0 3px 6px #20243803,0 10px 25px #262a4b04}
+.stage{background:#171d2f;border-radius:13px;min-height:360px;position:relative;overflow:hidden;display:grid;place-items:center}
+.stage canvas{max-width:100%;max-height:520px;display:block}
+.stage-msg{color:#e2e5f5;padding:24px;text-align:center;font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.out-banner{background:var(--pale);border:1px solid #dbd5fb;border-radius:14px;padding:16px;margin:12px 0;color:#2f2278}
+.out-banner h3{font-size:28px;letter-spacing:-.8px;margin:4px 0}
+.kv{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #eceef5;font-size:15px}
+.kv:last-child{border-bottom:0}
+.rule-note{background:#f7f7fc;border:1px solid var(--rule);border-radius:12px;padding:12px;font-size:13px;color:var(--muted);margin-top:14px}
+footer{font-size:13px;color:var(--muted);margin:20px 0 32px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="name"><div class="brand">P1</div>P1 Studio <span class="minor">v7.0.0</span></div>
+  <nav class="tabs">
+    <a href="./portrait.html">Task 1 · Hair &amp; Gender</a>
+    <a href="./index.html">Task 2 · Senior Visits</a>
+    <a href="./voice.html">Task 3 · Voice</a>
+    <a href="./sign.html">Task 4 · Sign Language</a>
+    <a href="./traffic.html">Task 5 · Car Colour</a>
+    <span aria-current="page">Task 6 · Nationality</span>
+  </nav>
+  <span class="status" id="statusBadge">Checking…</span>
+</div></header>
+
+<main>
+  <section class="heading">
+    <div class="eyebrow">Task 6 · Nationality, Emotion, Age &amp; Dress Colour</div>
+    <h1>Nationality Detection Model</h1>
+    <p class="minor">Predicts nationality and facial emotion from an uploaded portrait, then conditionally outputs age and/or dress colour based on nationality.</p>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Input Image Preview</h2>
+      <div class="stage" style="margin-top:12px">
+        <canvas id="natCanvas" hidden></canvas>
+        <div id="stagePrompt" class="stage-msg">Upload a portrait image (JPG, PNG, or WebP) with face and upper attire visible.</div>
+      </div>
+      <input type="file" id="imgFile" accept="image/jpeg,image/png,image/webp" hidden>
+      <div class="controls">
+        <button type="button" class="primary" id="pickBtn">Upload Image</button>
+        <span class="minor" id="fileStatus">No image selected.</span>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h2>Output Section</h2>
+      <div class="out-banner">
+        <div class="eyebrow">Predicted Nationality &amp; Emotion</div>
+        <h3 id="natTitle">Ready</h3>
+        <p class="minor" id="natSub">Upload an image to view conditional predictions.</p>
+      </div>
+
+      <div id="fieldsBox" hidden>
+        <div class="kv"><span>Nationality</span><b id="outNat">—</b></div>
+        <div class="kv"><span>Emotion</span><b id="outEmo">—</b></div>
+        <div class="kv" id="rowAge" hidden><span>Age (Course Model)</span><b id="outAge">—</b></div>
+        <div class="kv" id="rowDress" hidden><span>Dress Colour</span><b id="outDress">—</b></div>
+      </div>
+
+      <div class="rule-note">
+        <b>Conditional Output Rules:</b><br>
+        • <b>Indian:</b> Nationality + Emotion + Age + Dress Colour<br>
+        • <b>United States:</b> Nationality + Emotion + Age<br>
+        • <b>African:</b> Nationality + Emotion + Dress Colour<br>
+        • <b>Other:</b> Nationality + Emotion only
+      </div>
+    </aside>
+  </div>
+
+  <footer>Local processing only · P1 Studio v7.0.0 · Built on UTKFace baseline + FER2013 Emotion CNN</footer>
+</main>
+
+<script>
+'use strict';
+const SESSION = '__P1_SESSION__';
+const $ = id => document.getElementById(id);
+
+function drawBoxes(img, data) {
+  const c = $('natCanvas'), ctx = c.getContext('2d');
+  c.width = img.naturalWidth || img.width;
+  c.height = img.naturalHeight || img.height;
+  ctx.drawImage(img, 0, 0);
+  c.hidden = false;
+  $('stagePrompt').hidden = true;
+
+  const lw = Math.max(2, Math.round(Math.max(c.width, c.height) / 220));
+  if (data.face_box) {
+    const [x, y, w, h] = data.face_box;
+    ctx.strokeStyle = '#5542c8';
+    ctx.lineWidth = lw;
+    ctx.strokeRect(x, y, w, h);
+  }
+  if (data.dress_box) {
+    const [x, y, w, h] = data.dress_box;
+    ctx.save();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = '#09644d';
+    ctx.lineWidth = lw;
+    ctx.strokeRect(x, y, w, h);
+    ctx.restore();
+  }
+}
+
+$('pickBtn').onclick = () => { $('imgFile').value = ''; $('imgFile').click(); };
+$('imgFile').onchange = async () => {
+  const f = $('imgFile').files[0];
+  if (!f) return;
+  $('fileStatus').textContent = 'Running nationality & emotion models…';
+  const url = URL.createObjectURL(f);
+  const img = new Image();
+  img.onload = async () => {
+    const c = $('natCanvas');
+    c.width = img.naturalWidth; c.height = img.naturalHeight;
+    c.getContext('2d').drawImage(img, 0, 0);
+    c.hidden = false; $('stagePrompt').hidden = true;
+
+    try {
+      const res = await fetch('/nationality/predict', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/octet-stream', 'X-P1': SESSION },
+        body: f,
+        cache: 'no-store'
+      });
+      const d = await res.json();
+      if (!res.ok) throw new Error(d.error || 'Prediction failed.');
+      drawBoxes(img, d);
+
+      $('natTitle').textContent = `${d.nationality} · ${d.emotion}`;
+      $('natSub').textContent = `Showing: ${d.displayed_fields.join(', ')}`;
+      $('fieldsBox').hidden = false;
+      $('outNat').textContent = `${d.nationality} (${(d.nationality_confidence * 100).toFixed(1)}%)`;
+      $('outEmo').textContent = `${d.emotion} (${(d.emotion_confidence * 100).toFixed(1)}%)`;
+
+      if (d.age !== null && d.age !== undefined) {
+        $('rowAge').hidden = false;
+        $('outAge').textContent = `${d.age} years`;
+      } else {
+        $('rowAge').hidden = true;
+      }
+      if (d.dress_color) {
+        $('rowDress').hidden = false;
+        $('outDress').textContent = d.dress_color;
+      } else {
+        $('rowDress').hidden = true;
+      }
+      $('fileStatus').textContent = f.name + ' · Done';
+    } catch (err) {
+      $('fileStatus').textContent = err.message;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  };
+  img.src = url;
+};
+
+async function initStatus() {
+  try {
+    const r = await fetch('/tasks/status', { headers: { 'X-P1': SESSION }, cache: 'no-store' });
+    const d = await r.json();
+    $('statusBadge').textContent = d.task6_ready ? 'Nationality & Emotion Ready' : 'Models Missing';
+    $('statusBadge').className = 'status ' + (d.task6_ready ? 'good' : 'warn');
+  } catch {
+    $('statusBadge').textContent = 'Offline';
+    $('statusBadge').className = 'status warn';
+  }
+}
+initStatus();
+</script>
+</body>
+</html>

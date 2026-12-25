@@ -1,0 +1,15 @@
+{
+  "dataset": "Angirekula/isl-isolated-40words (5-word subset)",
+  "words": [
+    "friend",
+    "hello",
+    "okay",
+    "thank_you",
+    "water"
+  ],
+  "train_frames": 984,
+  "val_frames": 248,
+  "val_frame_accuracy": 0.6331,
+  "val_clip_accuracy": 0.7097,
+  "operational_window_local": "18:00 - 22:00 (6 PM - 10 PM)"
+}

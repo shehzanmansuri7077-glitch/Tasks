@@ -1,0 +1,1 @@
+{"age_mae":8.022495125109671,"checkpoint":"epoch_004.keras","epoch":4,"label_accuracy":0.8478555304740406,"majority_accuracy":0.5110609480812641,"median_age_mae":14.877200902934538,"nonzero_ages":2004,"optimizer_steps":9240,"reload_max_difference":0.0,"seconds_this_session":1130.14,"validation_rows":2215}
